@@ -37,6 +37,8 @@ const projects = (await getCollection("projects"))
               <span class="tag" aria-hidden="true">
                 GitHub ↗
               </span>
+            ) : project.status === "coming-soon" ? (
+              <span class="tag pending">Coming soon</span>
             ) : (
               <span class="tag internal">Internal</span>
             )}
@@ -131,6 +133,10 @@ const projects = (await getCollection("projects"))
     color: var(--muted);
     background: color-mix(in oklab, var(--muted) 12%, transparent);
   }
+  .tag.pending {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent);
+  }
   .build .meta {
     font-size: 15px;
     line-height: 1.6;
@@ -144,6 +150,9 @@ const projects = (await getCollection("projects"))
   @media (min-width: 640px) {
     .builds {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .build:first-child:nth-last-child(odd) {
+      grid-column: 1 / -1;
     }
   }
   @media (min-width: 760px) {
@@ -167,9 +176,17 @@ const projects = (await getCollection("projects"))
       grid-column: 2;
     }
   }
+  /* Five builds: the two database-operations agents share the first row, the three public
+     samples the second. */
   @media (min-width: 1160px) {
     .builds {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .build {
+      grid-column: span 2;
+    }
+    .builds > .build:nth-child(-n + 2) {
+      grid-column: span 3;
     }
   }
 </style>

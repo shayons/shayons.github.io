@@ -57,10 +57,15 @@ export const caseStudySchema = z.strictObject({
   metrics: z.array(copy).min(1).max(3),
 });
 
-export const projectSchema = z.strictObject({
-  id,
-  order: z.number().int().positive(),
-  name: copy,
-  description: copy,
-  url: httpsUrl.optional(),
-});
+export const projectSchema = z
+  .strictObject({
+    id,
+    order: z.number().int().positive(),
+    name: copy,
+    description: copy,
+    url: httpsUrl.optional(),
+    status: z.enum(["coming-soon"]).optional(),
+  })
+  .refine((project) => !(project.url && project.status), {
+    message: "a project with a public url cannot also be coming soon",
+  });

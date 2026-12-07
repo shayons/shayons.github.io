@@ -109,3 +109,21 @@ describe("talkSchema", () => {
     assert.equal(talkSchema.safeParse({ ...valid, date: "Sep 30 2026" }).success, false);
   });
 });
+
+describe("projectSchema", () => {
+  const valid = { id: "p", order: 1, name: "Name", description: "Description" };
+
+  it("accepts an unlinked project and a coming-soon project", () => {
+    assert.ok(projectSchema.safeParse(valid).success);
+    assert.ok(projectSchema.safeParse({ ...valid, status: "coming-soon" }).success);
+  });
+
+  it("rejects unknown statuses", () => {
+    assert.equal(projectSchema.safeParse({ ...valid, status: "beta" }).success, false);
+  });
+
+  it("rejects a public url on a coming-soon project", () => {
+    const both = { ...valid, url: "https://github.com/x/y", status: "coming-soon" };
+    assert.equal(projectSchema.safeParse(both).success, false);
+  });
+});
