@@ -13,17 +13,19 @@ test.describe("home hero", () => {
     await expect(page.locator("h1")).toHaveText("Agents, retrieval, evals and PostgreSQL.");
   });
 
-  test("states the role once and backs it with linked counts", async ({ page }) => {
-    await expect(page.locator(".hero")).toContainText("Principal Solutions Architect");
+  test("states the role once and closes the bio with linked counts", async ({ page }) => {
     const hero = (await page.locator(".hero").textContent()) ?? "";
     expect(hero.match(/Principal Solutions Architect/g)).toHaveLength(1);
     expect(hero.match(/tech lead/g)).toHaveLength(1);
-    const proof = page.locator(".hero .proof a");
-    await expect(proof).toHaveText([
-      `${talks.length} sessions on stage`,
-      `${posts.length} AWS articles`,
+    await expect(page.locator(".hero .bio-copy")).toContainText(
+      `I’ve given ${talks.length} talks and workshops and written ${posts.length} posts for AWS blogs.`,
+    );
+    const counts = page.locator(".hero .bio-copy a");
+    await expect(counts).toHaveText([
+      `${talks.length} talks and workshops`,
+      `${posts.length} posts for AWS blogs`,
     ]);
-    expect(await proof.evaluateAll((links) => links.map((l) => l.getAttribute("href")))).toEqual([
+    expect(await counts.evaluateAll((links) => links.map((l) => l.getAttribute("href")))).toEqual([
       "/talks/",
       "/blog/",
     ]);
