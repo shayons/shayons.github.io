@@ -14,6 +14,8 @@ export const NAV = [
   { label: "Contact", href: "/#contact" },
 ] as const;
 
+export const EMAILS = ["shayons@amazon.com", "shayon.sanyal@gmail.com"] as const;
+
 export const SOCIALS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/shayonsanyal/" },
   { label: "GitHub", href: "https://github.com/shayons" },

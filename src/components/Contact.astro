@@ -1,5 +1,5 @@
 ---
-import { SOCIALS } from "@/lib/site";
+import { EMAILS, SOCIALS } from "@/lib/site";
 ---
 
 <section id="contact" class="container contact" aria-labelledby="contact-title">
@@ -7,13 +7,22 @@ import { SOCIALS } from "@/lib/site";
     <h2 id="contact-title">
       Let’s talk PostgreSQL, data, <em>and AI.</em>
     </h2>
-    <ul class="socials" role="list">
-      {SOCIALS.map((social) => (
-        <li>
-          <a href={social.href}>{social.label}</a>
-        </li>
-      ))}
-    </ul>
+    <div class="reach">
+      <ul class="emails" role="list">
+        {EMAILS.map((email) => (
+          <li>
+            <a href={`mailto:${email}`}>{email}</a>
+          </li>
+        ))}
+      </ul>
+      <ul class="socials" role="list">
+        {SOCIALS.map((social) => (
+          <li>
+            <a href={social.href}>{social.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -41,6 +50,26 @@ import { SOCIALS } from "@/lib/site";
   }
   em {
     color: var(--accent);
+  }
+  .reach {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+  .emails {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: clamp(17px, 1.6vw, 20px);
+    font-weight: 500;
+  }
+  .emails a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+    text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent);
   }
   .socials {
     display: flex;
@@ -73,7 +102,7 @@ import { SOCIALS } from "@/lib/site";
       justify-content: space-between;
       gap: 48px;
     }
-    .socials {
+    .reach {
       flex: none;
     }
   }
