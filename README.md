@@ -24,6 +24,12 @@ databases. Talks, writing, and code live at **[shayons.github.io](https://shayon
 - **Production work.** [Case studies](https://shayons.github.io/#work) on large migrations,
   retrieval at 100B+ embeddings, and multi-region PostgreSQL design.
 
+## Contact
+
+Email [shayons@amazon.com](mailto:shayons@amazon.com) or
+[shayon.sanyal@gmail.com](mailto:shayon.sanyal@gmail.com), or find me on
+[LinkedIn](https://www.linkedin.com/in/shayonsanyal/) and [GitHub](https://github.com/shayons).
+
 ## Develop
 
 Astro on Node.js 26. Content lives in [src/data](src/data), with schemas in
