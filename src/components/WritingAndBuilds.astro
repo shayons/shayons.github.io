@@ -35,7 +35,7 @@ const projects = (await getCollection("projects"))
             )}
             {project.url ? (
               <span class="tag" aria-hidden="true">
-                GitHub ↗
+                GitHub <span class="arrow">↗</span>
               </span>
             ) : project.status === "coming-soon" ? (
               <span class="tag pending">Coming soon</span>
@@ -141,10 +141,18 @@ const projects = (await getCollection("projects"))
     font-size: 15px;
     line-height: 1.6;
   }
+  .tag .arrow {
+    display: inline-block;
+    transition: transform var(--duration-state) var(--ease-out);
+  }
   @media (prefers-reduced-motion: no-preference) {
     .build.linked:hover,
     .build.linked:focus-within {
       transform: translateY(-3px);
+    }
+    .build.linked:hover .tag .arrow,
+    .build.linked:focus-within .tag .arrow {
+      transform: translate(2px, -2px);
     }
   }
   @media (min-width: 640px) {
