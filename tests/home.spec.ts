@@ -93,7 +93,7 @@ test.describe("selected work", () => {
     await expect(studies).toHaveCount(5);
     await expect(studies.first().locator(".industry")).toHaveText("Global media company");
     await expect(studies.last().locator(".industry")).toHaveText("Global bank");
-    for (const term of ["Challenge", "What I did", "Result"]) {
+    for (const term of ["Challenge", "Approach", "Result"]) {
       await expect(page.locator("#work dt", { hasText: term })).toHaveCount(5);
     }
   });
