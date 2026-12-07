@@ -30,7 +30,6 @@ export const talkSchema = z.strictObject({
     .string()
     .regex(/^[A-Z]{3}\d{3}$/)
     .optional(),
-  coPresenters: z.array(copy).min(1).optional(),
   links: z.strictObject({
     video: httpsUrl.optional(),
     page: httpsUrl.optional(),

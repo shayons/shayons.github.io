@@ -108,6 +108,11 @@ describe("talkSchema", () => {
     assert.equal(talkSchema.safeParse({ ...valid, format: "keynote" }).success, false);
     assert.equal(talkSchema.safeParse({ ...valid, date: "Sep 30 2026" }).success, false);
   });
+
+  it("rejects a co-presenters field", () => {
+    const shared = { ...valid, coPresenters: ["Someone Else"] };
+    assert.equal(talkSchema.safeParse(shared).success, false);
+  });
 });
 
 describe("projectSchema", () => {
