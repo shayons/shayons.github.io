@@ -20,7 +20,7 @@ const items = talks.map((talk) => ({
 }));
 ---
 
-<ol class="timeline" role="list">
+<ol class="timeline" role="list" data-rule>
   {items.map(({ talk, links, formatLabel }, index) => (
     <li class:list={["talk", index % 2 === 0 ? "above" : "below"]} data-reveal="scroll">
       <span class="dot" aria-hidden="true" />
@@ -70,6 +70,7 @@ const items = talks.map((talk) => ({
     width: var(--axis-width);
     border-radius: var(--radius-pill);
     background: linear-gradient(to bottom, var(--axis), transparent);
+    transform-origin: top center;
   }
   .talk {
     position: relative;
@@ -161,6 +162,20 @@ const items = talks.map((talk) => ({
       width: auto;
       height: var(--axis-width);
       background: linear-gradient(to right, var(--axis), transparent);
+      transform-origin: left center;
+    }
+    /* Sessions arrive left to right as the line draws through them. */
+    .talk:nth-child(2) {
+      --reveal-step: 1;
+    }
+    .talk:nth-child(3) {
+      --reveal-step: 2;
+    }
+    .talk:nth-child(4) {
+      --reveal-step: 3;
+    }
+    .talk:nth-child(5) {
+      --reveal-step: 4;
     }
     .talk {
       grid-row: 1 / span 3;
@@ -202,6 +217,13 @@ const items = talks.map((talk) => ({
     .talk:hover .card,
     .talk:focus-within .card {
       border-left-color: var(--accent);
+    }
+  }
+
+  /* On narrow screens the line runs down the page, so it draws downward. */
+  @media screen and (prefers-reduced-motion: no-preference) and (max-width: 999px) {
+    .timeline::before {
+      animation-name: axis-draw;
     }
   }
 
