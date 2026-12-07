@@ -13,7 +13,8 @@ const links = (Object.keys(LINK_LABELS) as Array<keyof typeof LINK_LABELS>).flat
   return href ? [{ label: LINK_LABELS[key], href }] : [];
 });
 const details = [talk.event, talk.location].join(", ");
-const withWhom = talk.coPresenters ? `, with ${talk.coPresenters.join(" and ")}` : "";
+const names = new Intl.ListFormat("en", { type: "conjunction" });
+const withWhom = talk.coPresenters ? `, with ${names.format(talk.coPresenters)}` : "";
 const formatLabel = (FORMAT_LABELS as Record<string, string>)[talk.format];
 ---
 
