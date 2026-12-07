@@ -14,8 +14,10 @@ test.describe("/talks/", () => {
   });
 
   test("credits co-presenters and labels links with their talk", async ({ page }) => {
-    const row = page.locator(".talk", { hasText: "Rinisha Marar" });
-    await expect(row).toHaveCount(1);
+    const row = page
+      .locator(".talk", { hasText: "Postgres Conference 2026" })
+      .filter({ has: page.getByRole("heading", { name: /^Hybrid Search in PostgreSQL/ }) });
+    await expect(row).toContainText("Rinisha Marar");
     await expect(row.getByRole("link", { name: /^Session page for Hybrid Search/ })).toHaveCount(1);
   });
 

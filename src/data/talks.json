@@ -1,5 +1,55 @@
 [
   {
+    "id": "reinvent-2026-workshop-dat432",
+    "title": "Build eval-driven skills for Aurora PostgreSQL operations",
+    "event": "AWS re:Invent 2026",
+    "format": "workshop",
+    "date": "2026-12-03",
+    "location": "Las Vegas, NV",
+    "sessionId": "DAT432",
+    "coPresenters": ["Maxym Kharchenko"],
+    "links": {}
+  },
+  {
+    "id": "reinvent-2026-chalk-talk-dat307",
+    "title": "Build stateful agentic AI workflows with Aurora, MCP, and AgentCore",
+    "event": "AWS re:Invent 2026",
+    "format": "chalk-talk",
+    "date": "2026-11-30",
+    "location": "Las Vegas, NV",
+    "sessionId": "DAT307",
+    "coPresenters": ["Aditya Samant"],
+    "links": {
+      "code": "https://github.com/aws-samples/sample-stateful-agentic-ai-workflows-aurora-mcp-agentcore"
+    }
+  },
+  {
+    "id": "reinvent-2026-builder-dat410",
+    "title": "Build agentic hybrid retrieval with Amazon Aurora PostgreSQL",
+    "event": "AWS re:Invent 2026",
+    "format": "builder-session",
+    "date": "2026-11-30",
+    "location": "Las Vegas, NV",
+    "sessionId": "DAT410",
+    "coPresenters": ["Radwan Deeb", "Rinisha Marar", "Sudhir Amin", "Kanishka Chaturvedi"],
+    "links": {
+      "code": "https://github.com/aws-samples/sample-agentic-hybrid-retrieval-aurora-postgresql"
+    }
+  },
+  {
+    "id": "reinvent-2026-workshop-dat416",
+    "title": "Build governed agentic AI search with Aurora, RDS, & Bedrock AgentCore",
+    "event": "AWS re:Invent 2026",
+    "format": "workshop",
+    "date": "2026-11-30",
+    "location": "Las Vegas, NV",
+    "sessionId": "DAT416",
+    "coPresenters": ["Aditya Samant"],
+    "links": {
+      "code": "https://github.com/aws-samples/sample-pellier-agentic-search-apg/tree/governed"
+    }
+  },
+  {
     "id": "pgconfeu-2026-hybrid-search",
     "title": "Hybrid Search in PostgreSQL: Combining Vector and Full-Text for Real-World Applications",
     "event": "PGConf.EU 2026",
