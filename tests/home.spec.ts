@@ -11,9 +11,22 @@ test.describe("home hero", () => {
     await expect(page).toHaveTitle("Shayon Sanyal | PostgreSQL, Data & AI");
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toHaveText("Agents, retrieval, evals and PostgreSQL.");
-    await expect(page.locator(".hero .role")).toHaveText(
-      "Agentic AI tech lead for databases at AWS",
-    );
+  });
+
+  test("states the role once and backs it with linked counts", async ({ page }) => {
+    await expect(page.locator(".hero")).toContainText("Principal Solutions Architect");
+    const hero = (await page.locator(".hero").textContent()) ?? "";
+    expect(hero.match(/Principal Solutions Architect/g)).toHaveLength(1);
+    expect(hero.match(/tech lead/g)).toHaveLength(1);
+    const proof = page.locator(".hero .proof a");
+    await expect(proof).toHaveText([
+      `${talks.length} sessions on stage`,
+      `${posts.length} AWS articles`,
+    ]);
+    expect(await proof.evaluateAll((links) => links.map((l) => l.getAttribute("href")))).toEqual([
+      "/talks/",
+      "/blog/",
+    ]);
   });
 
   test("shows the portrait with alt text and modern formats", async ({ page }) => {
@@ -50,13 +63,13 @@ for (const viewport of [
   { width: 1440, height: 900 },
   { width: 390, height: 844 },
 ]) {
-  test(`hero headline and role leave no word alone on a last line at ${viewport.width}px`, async ({
+  test(`hero headline and intro leave no word alone on a last line at ${viewport.width}px`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
     await page.goto("/");
     const stranded = await page.evaluate(() =>
-      [...document.querySelectorAll(".hero h1 span, .hero .role")]
+      [...document.querySelectorAll(".hero h1 span, .hero .lede")]
         .filter((element) => {
           // Words share a line when their vertical centres sit within half a line of each
           // other. Comparing tops would split a line whose words mix roman and italic faces.
@@ -159,6 +172,14 @@ test.describe("writing, builds, and contact", () => {
       "GitHub ↗",
       "GitHub ↗",
     ]);
+  });
+
+  test("offers both email addresses as mail links", async ({ page }) => {
+    await page.goto("/");
+    const hrefs = await page
+      .locator("#contact .emails a")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    expect(hrefs).toEqual(["mailto:shayons@amazon.com", "mailto:shayon.sanyal@gmail.com"]);
   });
 
   test("offers three contact links", async ({ page }) => {

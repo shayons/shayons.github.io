@@ -4,7 +4,6 @@ export const SITE = {
   title: "Shayon Sanyal | PostgreSQL, Data & AI",
   description:
     "The portfolio of Shayon Sanyal, an applied AI builder in New York. Agents, retrieval, evals and PostgreSQL, built for production.",
-  role: "Principal Solutions Architect, Amazon Web Services",
   ogImage: "/og.png",
 } as const;
 
@@ -14,6 +13,8 @@ export const NAV = [
   { label: "Writing", href: "/blog/" },
   { label: "Contact", href: "/#contact" },
 ] as const;
+
+export const EMAILS = ["shayons@amazon.com", "shayon.sanyal@gmail.com"] as const;
 
 export const SOCIALS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/shayonsanyal/" },
