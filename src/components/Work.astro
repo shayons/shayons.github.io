@@ -58,8 +58,9 @@ const studies = (await getCollection("caseStudies"))
       grid-column: span 3;
     }
   }
-  /* An opened case study takes the full row so its detail has room. */
-  .grid > li:has(details[open]) {
-    grid-column: 1 / -1;
+  /* An opened case study grows in place, so no card moves and no row is left half empty.
+     Its neighbours keep their own height instead of stretching to match it. */
+  .grid:has(details[open]) {
+    align-items: start;
   }
 </style>
