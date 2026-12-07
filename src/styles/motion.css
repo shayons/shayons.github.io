@@ -43,6 +43,14 @@
   }
 }
 
+@keyframes header-frost {
+  to {
+    background-color: color-mix(in oklab, var(--bg) 74%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow: 0 1px 0 var(--line);
+  }
+}
+
 @keyframes portrait-settle {
   from {
     transform: scale(1);
