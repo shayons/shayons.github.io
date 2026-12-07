@@ -1,47 +1,52 @@
-# shayons.github.io
+# Shayon Sanyal
 
-[![Deploy](https://github.com/shayons/shayons.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/shayons/shayons.github.io/actions/workflows/deploy.yml)
+[![Visit Shayon Sanyal’s site. Agents, retrieval, evals and PostgreSQL.](public/og.png)](https://shayons.github.io/)
 
-Personal site of Shayon Sanyal: [shayons.github.io](https://shayons.github.io).
+I’m a Principal Solutions Architect at AWS. I work on PostgreSQL systems that search billions of
+embeddings and on AI agents that help people operate databases. I keep my talks, articles, and
+sample projects at [shayons.github.io](https://shayons.github.io/).
 
-## Stack
+## Around the site
 
-Astro 7 with static output, self-hosted variable fonts, and GitHub Pages. The only client-side
-JavaScript is a small inline controller for the saved color-theme preference.
+- [Talks and workshops](https://shayons.github.io/talks/) include my four re:Invent 2026 sessions on
+  hybrid retrieval, governed search, stateful workflows, and testing agent skills for Aurora
+  PostgreSQL.
+- [Writing](https://shayons.github.io/blog/) collects my AWS articles on PostgreSQL, from tuning
+  pgvector queries to running semantic video search at scale.
+- [Sample projects](https://shayons.github.io/#builds-title) include a searchable product catalog
+  and an agent that can resume a workflow after an interruption.
+- [Case studies](https://shayons.github.io/#work) describe the tradeoffs behind production
+  migrations, retrieval systems, and database operations.
 
-Light and dark palettes follow the system automatically through CSS. The header's sun, moon, and
-system icons save an override and apply it before the page paints. With JavaScript disabled,
-automatic theming and all content still work. Print uses the light palette. The build checks allow
-only the exact theme controller and reject other scripts or JavaScript assets.
+## Run the site locally
 
-The presentation uses the existing Newsreader and Inter Tight typefaces, a restrained color
-accent, expandable case-study rows, a vertical speaking chronology, and distinct writing and
-project layouts. Content is visible immediately, including with JavaScript disabled. Only the
-hero heading has a brief entrance; reduced-motion and print views remain static.
+The site uses Astro and Node.js 26. From the repository root, start the development server and open
+[localhost:4321](http://localhost:4321/).
 
-## Develop
+```sh
+nvm use
+npm ci
+npm run dev
+```
 
-Requires Node 26 (`nvm use` reads `.nvmrc`).
+## Edit and verify
 
-    npm ci
-    npm run dev
+The four collections live in [src/data](src/data). Edit [talks.json](src/data/talks.json) to add a
+session, its co-presenters, and any public recording, session page, or code. The
+[content schemas](src/content/schemas.mjs) define the fields for each collection.
 
-`npm ci` also points git at `.githooks/`, so every commit runs the format check and unit tests.
+Install Chromium once for the browser tests, then run the same checks used in CI.
 
-## Content
+```sh
+npx playwright install chromium
+npm run verify
+```
 
-Talks, writing, case studies, and builds live in `src/data/*.json`. The schemas in
-`src/content/schemas.mjs` validate them at build time. To add a talk, add an entry to
-`src/data/talks.json` that links to its public event page.
+Verification covers formatting, types, unit tests, the static build, browser behavior, and
+accessibility. Run `npm run links:external` to check outbound links separately.
 
-## Checks
+To update the preview image above, edit the [card template](scripts/og-card.html) and run
+`npm run og`. After editing [favicon.svg](public/favicon.svg), run `npm run icons`.
 
-    npm run verify          # formatting, types, unit tests, build, output checks, Playwright and axe
-    npm run links:external  # optional: check outbound links
-    npm run og              # regenerate public/og.png after changing the headline or portrait
-    npm run icons           # regenerate favicon.ico and apple-touch-icon.png from public/favicon.svg
-
-## Deploy
-
-Pushing to `main` runs every check and deploys to GitHub Pages. A weekly scheduled build keeps
-date-based labels such as "Upcoming" current.
+The [Pages workflow](.github/workflows/deploy.yml) verifies and publishes each change to `main`. A
+weekly rebuild keeps the upcoming session labels current.
