@@ -68,6 +68,104 @@
     }
   },
   {
+    "id": "data-ai-day-london-2026-semantic-layer",
+    "title": "Data for the Semantic Layer: Building search that understands intent",
+    "event": "AWS Data for AI Day 2026",
+    "format": "talk",
+    "date": "2026-09-14",
+    "location": "London, UK",
+    "links": { "page": "https://aws-experience.com/emea/smb/e/a38ca/data--ai-day-london" }
+  },
+  {
+    "id": "data-ai-day-london-2026-pgvector-lab",
+    "title": "Data for Agentic Search: Hands-on with pgvector",
+    "event": "AWS Data for AI Day 2026",
+    "format": "workshop",
+    "date": "2026-09-14",
+    "location": "London, UK",
+    "links": { "page": "https://aws-experience.com/emea/smb/e/a38ca/data--ai-day-london" }
+  },
+  {
+    "id": "summit-dc-2026-chalk-talk-ops403",
+    "title": "Build a cost-effective RAG-based gen AI application with Amazon Aurora",
+    "event": "AWS Summit 2026",
+    "format": "chalk-talk",
+    "date": "2026-07-01",
+    "location": "Washington, DC",
+    "sessionId": "OPS403",
+    "links": {}
+  },
+  {
+    "id": "summit-dc-2026-chalk-talk-ops301",
+    "title": "Build agentic workflows with Aurora and MCP",
+    "event": "AWS Summit 2026",
+    "format": "chalk-talk",
+    "date": "2026-07-01",
+    "location": "Washington, DC",
+    "sessionId": "OPS301",
+    "links": {}
+  },
+  {
+    "id": "summit-dc-2026-builder-ops402",
+    "title": "Build agentic AI-powered search with Amazon Aurora and Amazon RDS",
+    "event": "AWS Summit 2026",
+    "format": "builder-session",
+    "date": "2026-06-30",
+    "location": "Washington, DC",
+    "sessionId": "OPS402",
+    "links": {}
+  },
+  {
+    "id": "summit-nyc-2026-workshop-dat403",
+    "title": "Build a multi-agent AI solution with Amazon Aurora & Bedrock AgentCore",
+    "event": "AWS Summit 2026",
+    "format": "workshop",
+    "date": "2026-06-17",
+    "location": "New York, NY",
+    "sessionId": "DAT403",
+    "links": {}
+  },
+  {
+    "id": "summit-nyc-2026-builder-dat405",
+    "title": "Unlock intelligent AI with MCP powered agentic Neptune graph reasoning",
+    "event": "AWS Summit 2026",
+    "format": "builder-session",
+    "date": "2026-06-17",
+    "location": "New York, NY",
+    "sessionId": "DAT405",
+    "links": {}
+  },
+  {
+    "id": "summit-la-2026-builder-dat402",
+    "title": "Build a multi-agent AI solution with Amazon Aurora & Bedrock AgentCore",
+    "event": "AWS Summit 2026",
+    "format": "builder-session",
+    "date": "2026-06-10",
+    "location": "Los Angeles, CA",
+    "sessionId": "DAT402",
+    "links": {}
+  },
+  {
+    "id": "summit-toronto-2026-workshop-dat402",
+    "title": "Build a multi-agent AI solution with Amazon Aurora & Bedrock AgentCore",
+    "event": "AWS Summit 2026",
+    "format": "workshop",
+    "date": "2026-06-03",
+    "location": "Toronto, Canada",
+    "sessionId": "DAT402",
+    "links": {}
+  },
+  {
+    "id": "summit-toronto-2026-chalk-talk-dat301",
+    "title": "Build agentic workflows with Aurora and MCP",
+    "event": "AWS Summit 2026",
+    "format": "chalk-talk",
+    "date": "2026-06-03",
+    "location": "Toronto, Canada",
+    "sessionId": "DAT301",
+    "links": {}
+  },
+  {
     "id": "pgconf-2026-hybrid-search",
     "title": "Hybrid Search in PostgreSQL: Combining Vector and Full-Text for Real-World Applications",
     "event": "Postgres Conference 2026",
