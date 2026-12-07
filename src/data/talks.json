@@ -7,7 +7,6 @@
     "date": "2026-12-03",
     "location": "Las Vegas, NV",
     "sessionId": "DAT432",
-    "coPresenters": ["Maxym Kharchenko"],
     "links": {}
   },
   {
@@ -18,7 +17,6 @@
     "date": "2026-11-30",
     "location": "Las Vegas, NV",
     "sessionId": "DAT307",
-    "coPresenters": ["Aditya Samant"],
     "links": {
       "code": "https://github.com/aws-samples/sample-stateful-agentic-ai-workflows-aurora-mcp-agentcore"
     }
@@ -31,7 +29,6 @@
     "date": "2026-11-30",
     "location": "Las Vegas, NV",
     "sessionId": "DAT410",
-    "coPresenters": ["Radwan Deeb", "Rinisha Marar", "Sudhir Amin", "Kanishka Chaturvedi"],
     "links": {
       "code": "https://github.com/aws-samples/sample-agentic-hybrid-retrieval-aurora-postgresql"
     }
@@ -44,7 +41,6 @@
     "date": "2026-11-30",
     "location": "Las Vegas, NV",
     "sessionId": "DAT416",
-    "coPresenters": ["Aditya Samant"],
     "links": {
       "code": "https://github.com/aws-samples/sample-pellier-agentic-search-apg/tree/governed"
     }
@@ -78,7 +74,6 @@
     "format": "talk",
     "date": "2026-04-22",
     "location": "San Jose, CA",
-    "coPresenters": ["Rinisha Marar"],
     "links": {
       "page": "https://postgresconf.org/conferences/postgresconf_2026/program/proposals/hybrid-search-in-postgresql-combining-vector-and-full-text-for-real-world-applications"
     }
@@ -90,7 +85,6 @@
     "format": "talk",
     "date": "2026-04-22",
     "location": "San Jose, CA",
-    "coPresenters": ["Sameer Malik"],
     "links": {
       "page": "https://postgresconf.org/conferences/postgresconf_2026/program/proposals/replacing-oracle-s-advanced-features-in-postgresql-high-availability-advanced-functions-and-extensibility-6860d01c-2cfd-4f75-b510-07df7e81784e"
     }
@@ -214,7 +208,6 @@
     "format": "talk",
     "date": "2024-04-18",
     "location": "San Jose, CA",
-    "coPresenters": ["Sundar Raghavan"],
     "links": {
       "page": "https://postgresconf.org/conferences/2024/program/proposals/supporting-genai-workloads-in-postgresql"
     }
@@ -264,7 +257,6 @@
     "format": "talk",
     "date": "2022-04-08",
     "location": "San Jose, CA",
-    "coPresenters": ["Sukhpreet Bedi"],
     "links": {
       "page": "https://postgresconf.org/conferences/SV2022/program/proposals/using-global-database-in-amazon-aurora-postgresql"
     }

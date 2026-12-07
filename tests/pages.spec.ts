@@ -13,19 +13,15 @@ test.describe("/talks/", () => {
     await expect(page.locator("h2.year")).toHaveText(groupByYear(talks).map((g) => g.year));
   });
 
-  test("credits co-presenters and labels links with their talk", async ({ page }) => {
+  test("labels links with their talk", async ({ page }) => {
     const row = page
       .locator(".talk", { hasText: "Postgres Conference 2026" })
       .filter({ has: page.getByRole("heading", { name: /^Hybrid Search in PostgreSQL/ }) });
-    await expect(row).toContainText("Rinisha Marar");
     await expect(row.getByRole("link", { name: /^Session page for Hybrid Search/ })).toHaveCount(1);
   });
 
-  test("lists three or more co-presenters as a comma-separated series", async ({ page }) => {
-    const row = page.locator(".talk", { hasText: "DAT410" }).filter({ hasText: "2026" });
-    await expect(row.locator(".what .meta")).toContainText(
-      "with Radwan Deeb, Rinisha Marar, Sudhir Amin, and Kanishka Chaturvedi",
-    );
+  test("credits no co-presenters, since the site is about one speaker", async ({ page }) => {
+    await expect(page.locator(".talk .what .meta", { hasText: /, with / })).toHaveCount(0);
   });
 
   test("shows session codes on their own, not inside the location line", async ({ page }) => {
