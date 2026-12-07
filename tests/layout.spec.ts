@@ -44,3 +44,26 @@ test("nav, hero, and contact links are at least 44px tall on a phone", async ({ 
   expect(heights).toHaveLength(13);
   for (const height of heights) expect(height).toBeGreaterThanOrEqual(44);
 });
+
+test.describe("sticky header on wide screens", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("stays in view and leaves anchor targets uncovered", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const hash of ["#work", "#on-stage-title", "#builds-title", "#contact"]) {
+      await page.goto(`/${hash}`);
+      const header = await page.locator(".site-header").boundingBox();
+      const target = await page.locator(hash).boundingBox();
+      expect(header?.y, `${hash}: header top`).toBe(0);
+      expect(target?.y ?? 0, `${hash}: target top`).toBeGreaterThanOrEqual(header?.height ?? 0);
+    }
+  });
+
+  test("scrolls away on phones", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/#contact");
+    const header = await page.locator(".site-header").boundingBox();
+    expect(header?.y ?? 0).toBeLessThan(0);
+  });
+});

@@ -23,7 +23,7 @@ const studies = (await getCollection("caseStudies"))
 </section>
 <style>
   .work {
-    scroll-margin-top: 24px;
+    scroll-margin-top: calc(24px + var(--header-clearance));
   }
   .note {
     max-width: 72ch;

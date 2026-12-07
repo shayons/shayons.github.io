@@ -75,6 +75,52 @@ const currentHref = current === "talks" || current === "blog" ? CURRENT_HREF[cur
   .nav-list a[aria-current="page"] {
     color: var(--accent);
   }
+  .nav-list a {
+    position: relative;
+  }
+  .nav-list a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 10px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+  .nav-list a:hover::after,
+  .nav-list a[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-list a::after {
+      transition: transform var(--duration-state) var(--ease-out);
+    }
+  }
+  /* Wide screens keep the header in reach: clear at the top of the page, frosted once the
+     page moves under it. Without scroll-driven animation it is simply solid. */
+  @media screen and (min-width: 800px) {
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--bg);
+      box-shadow: 0 1px 0 var(--line);
+    }
+  }
+  @media screen and (min-width: 800px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .site-header {
+        background: transparent;
+        box-shadow: none;
+        animation-name: header-frost;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 72px;
+      }
+    }
+  }
   @media (min-width: 800px) {
     .bar {
       grid-template-columns: auto minmax(0, 1fr) auto;

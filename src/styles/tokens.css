@@ -23,6 +23,14 @@
   --ease-reveal: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration-state: 320ms;
   --measure: 68ch;
+  --header-clearance: 0px;
+}
+
+/* The header sticks to the top on wide screens, so in-page targets stop below it. */
+@media screen and (min-width: 800px) {
+  :root {
+    --header-clearance: 76px;
+  }
 }
 
 @media screen {
