@@ -21,6 +21,13 @@ test.describe("/talks/", () => {
     await expect(row.getByRole("link", { name: /^Session page for Hybrid Search/ })).toHaveCount(1);
   });
 
+  test("lists three or more co-presenters as a comma-separated series", async ({ page }) => {
+    const row = page.locator(".talk", { hasText: "DAT410" }).filter({ hasText: "2026" });
+    await expect(row.locator(".what .meta")).toContainText(
+      "with Radwan Deeb, Rinisha Marar, Sudhir Amin, and Kanishka Chaturvedi",
+    );
+  });
+
   test("shows session codes on their own, not inside the location line", async ({ page }) => {
     const row = page.locator(".talk", { hasText: "DAT314" });
     await expect(row.locator(".session")).toHaveText("DAT314");
