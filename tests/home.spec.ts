@@ -142,15 +142,23 @@ test.describe("writing, builds, and contact", () => {
     );
   });
 
-  test("lists YADA first and unlinked, then the public repositories", async ({ page }) => {
+  test("lists the unlinked builds first, then the public repositories", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#writing .builds .name")).toHaveText([
       "YADA",
+      "AgentEats",
       "Pellier",
       "Mosaic",
       "Meridian",
     ]);
-    await expect(page.locator("#writing .builds span.name")).toHaveText(["YADA"]);
+    await expect(page.locator("#writing .builds span.name")).toHaveText(["YADA", "AgentEats"]);
+    await expect(page.locator("#writing .builds .tag")).toHaveText([
+      "Internal",
+      "Coming soon",
+      "GitHub ↗",
+      "GitHub ↗",
+      "GitHub ↗",
+    ]);
   });
 
   test("offers three contact links", async ({ page }) => {
