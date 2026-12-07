@@ -1,7 +1,12 @@
 ---
+import { getCollection } from "astro:content";
 import { Picture } from "astro:assets";
 import portrait from "@/assets/portrait.jpg";
-import { SITE } from "@/lib/site";
+
+const proof = [
+  { count: (await getCollection("talks")).length, label: "sessions on stage", href: "/talks/" },
+  { count: (await getCollection("posts")).length, label: "AWS articles", href: "/blog/" },
+];
 ---
 
 <section class="hero container" aria-labelledby="hero-title">
@@ -33,11 +38,18 @@ import { SITE } from "@/lib/site";
         loading="eager"
         fetchpriority="high"
       />
-      <figcaption class="meta">{SITE.role}</figcaption>
     </figure>
   </div>
   <div class="profile-note" data-reveal="scroll">
-    <p class="role">Agentic AI tech lead for databases at AWS</p>
+    <ul class="proof" role="list">
+      {proof.map((item) => (
+        <li>
+          <a href={item.href}>
+            {item.count} {item.label}
+          </a>
+        </li>
+      ))}
+    </ul>
     <p class="bio-copy">
       My work spans vector search at 100B+ embeddings, hyper-personalized multi-tenant semantic data
       layers, and autonomous DBA agents that act only with human approval and verify every change
@@ -138,22 +150,32 @@ import { SITE } from "@/lib/site";
     object-fit: cover;
     object-position: 50% 30%;
   }
-  figcaption {
-    max-width: 24ch;
-    font-size: 12px;
-    line-height: 1.6;
-  }
   .profile-note {
     display: grid;
     gap: 12px;
     margin-top: clamp(48px, 6vw, 88px);
   }
-  .role {
-    text-wrap: balance;
+  .proof {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
     font-size: 14px;
     font-weight: 550;
     line-height: 1.5;
+  }
+  .proof a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--accent);
+    font-variant-numeric: lining-nums tabular-nums;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--duration-state) var(--ease-out);
+  }
+  .proof a:hover {
+    text-decoration-color: currentColor;
   }
   .bio-copy {
     max-width: var(--measure);
@@ -167,6 +189,13 @@ import { SITE } from "@/lib/site";
       grid-template-columns: 180px minmax(0, 1fr);
       gap: 32px;
     }
+    .proof {
+      flex-direction: column;
+      align-self: start;
+    }
+    .proof a {
+      min-height: 32px;
+    }
   }
   @media (min-width: 900px) {
     .hero-main {
@@ -178,10 +207,6 @@ import { SITE } from "@/lib/site";
     }
     figure :global(picture) {
       border-radius: var(--radius-lg);
-    }
-    figcaption {
-      margin-top: 12px;
-      max-width: none;
     }
   }
 </style>
