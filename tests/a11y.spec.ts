@@ -22,3 +22,16 @@ for (const path of PAGES) {
     }
   }
 }
+
+test("names every home page section by a visible heading", async ({ page }) => {
+  await page.goto("/");
+  const unnamed = await page.locator("main section").evaluateAll((sections) =>
+    sections
+      .filter((section) => {
+        const heading = document.getElementById(section.getAttribute("aria-labelledby") ?? "");
+        return !heading?.textContent?.trim();
+      })
+      .map((section) => section.id || section.className),
+  );
+  expect(unnamed).toEqual([]);
+});

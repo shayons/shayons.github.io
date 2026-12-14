@@ -159,15 +159,15 @@ test.describe("writing, builds, and contact", () => {
 
   test("lists the internal build first, then the public repositories", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#writing .builds .name")).toHaveText([
+    await expect(page.locator("#builds .builds .name")).toHaveText([
       "YADA",
       "AgentEats",
       "Pellier",
       "Mosaic",
       "Meridian",
     ]);
-    await expect(page.locator("#writing .builds span.name")).toHaveText(["YADA"]);
-    await expect(page.locator("#writing .builds .tag")).toHaveText([
+    await expect(page.locator("#builds .builds span.name")).toHaveText(["YADA"]);
+    await expect(page.locator("#builds .builds .tag")).toHaveText([
       "Internal",
       "GitHub ↗",
       "GitHub ↗",
