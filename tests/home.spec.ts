@@ -157,7 +157,7 @@ test.describe("writing, builds, and contact", () => {
     );
   });
 
-  test("lists the unlinked builds first, then the public repositories", async ({ page }) => {
+  test("lists the internal build first, then the public repositories", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#writing .builds .name")).toHaveText([
       "YADA",
@@ -166,10 +166,10 @@ test.describe("writing, builds, and contact", () => {
       "Mosaic",
       "Meridian",
     ]);
-    await expect(page.locator("#writing .builds span.name")).toHaveText(["YADA", "AgentEats"]);
+    await expect(page.locator("#writing .builds span.name")).toHaveText(["YADA"]);
     await expect(page.locator("#writing .builds .tag")).toHaveText([
       "Internal",
-      "Coming soon",
+      "GitHub ↗",
       "GitHub ↗",
       "GitHub ↗",
       "GitHub ↗",
