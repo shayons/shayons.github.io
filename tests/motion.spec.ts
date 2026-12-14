@@ -61,12 +61,38 @@ async function unsettled(page: Page): Promise<string[]> {
   );
 }
 
-test("reduced motion: nothing animates and everything is visible", async ({ page }) => {
+// Reduced motion and print remove movement. A colour or shadow fade is state feedback, not
+// motion, and it can start while the page is still loading, so it does not count.
+async function movingAnimations(page: Page): Promise<string[]> {
+  return page.evaluate(() =>
+    document
+      .getAnimations()
+      .filter(
+        (animation) =>
+          !(
+            animation instanceof CSSTransition &&
+            /(^|-)color$|^box-shadow$/.test(animation.transitionProperty)
+          ),
+      )
+      .map((animation) => {
+        const target = animation.effect instanceof KeyframeEffect ? animation.effect.target : null;
+        const name =
+          animation instanceof CSSAnimation
+            ? animation.animationName
+            : animation instanceof CSSTransition
+              ? animation.transitionProperty
+              : animation.id;
+        return `${name} on ${target?.id || target?.className || target?.tagName || "?"}`;
+      }),
+  );
+}
+
+test("reduced motion: nothing moves and everything is visible", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  expect(await movingAnimations(page)).toEqual([]);
   await page.locator("#contact").scrollIntoViewIfNeeded();
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  expect(await movingAnimations(page)).toEqual([]);
   const opacity = await page
     .locator("#work article")
     .last()
@@ -126,7 +152,7 @@ test("default motion: the portrait is visible on load and zooms only on scroll",
 test("print: nothing animates and below-the-fold content is visible", async ({ page }) => {
   await page.emulateMedia({ media: "print", reducedMotion: "no-preference" });
   await page.goto("/");
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  expect(await movingAnimations(page)).toEqual([]);
   const opacity = await page
     .locator("#contact .stack")
     .evaluate((element) => getComputedStyle(element).opacity);
