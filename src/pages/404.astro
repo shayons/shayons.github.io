@@ -1,14 +1,52 @@
 ---
 import Base from "@/layouts/Base.astro";
+
+const DESTINATIONS = [
+  { label: "Selected work", href: "/#work" },
+  { label: "Talks", href: "/talks/" },
+  { label: "Writing", href: "/blog/" },
+  { label: "Home page", href: "/" },
+];
 ---
 
 <Base title="Page not found | Shayon Sanyal" description="This page does not exist." noindex>
   <div class="container page">
     <header class="page-head">
       <h1>Page not found</h1>
-      <p>
-        The page you were looking for does not exist. <a href="/">Go to the home page</a>.
-      </p>
+      <p>That query returned 0 rows. The page may have moved, or it never existed.</p>
     </header>
+    <nav class="destinations" aria-label="Pages to try">
+      <ul role="list">
+        {DESTINATIONS.map((destination) => (
+          <li>
+            <a href={destination.href}>{destination.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </div>
 </Base>
+
+<style>
+  .destinations ul {
+    display: grid;
+    max-width: 32rem;
+    border-top: 1px solid var(--line);
+  }
+  .destinations li {
+    border-bottom: 1px solid var(--line);
+  }
+  .destinations a {
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 2.4vw, 30px);
+    font-weight: 450;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .destinations a:hover {
+    color: var(--accent);
+  }
+</style>
