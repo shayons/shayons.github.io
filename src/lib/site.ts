@@ -3,7 +3,7 @@ export const SITE = {
   url: "https://shayons.github.io",
   title: "Shayon Sanyal | PostgreSQL, Data & AI",
   description:
-    "The portfolio of Shayon Sanyal, an applied AI builder in New York. Agents, retrieval, evals and PostgreSQL, built for production.",
+    "Shayon Sanyal, Principal Solutions Architect and agentic AI tech lead at AWS, in New York. Agents, retrieval, evals and PostgreSQL, built for production.",
   ogImage: "/og.png",
 } as const;
 
