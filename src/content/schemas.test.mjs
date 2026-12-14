@@ -118,17 +118,12 @@ describe("talkSchema", () => {
 describe("projectSchema", () => {
   const valid = { id: "p", order: 1, name: "Name", description: "Description" };
 
-  it("accepts an unlinked project and a coming-soon project", () => {
+  it("accepts an unlinked project and a linked one", () => {
     assert.ok(projectSchema.safeParse(valid).success);
-    assert.ok(projectSchema.safeParse({ ...valid, status: "coming-soon" }).success);
+    assert.ok(projectSchema.safeParse({ ...valid, url: "https://github.com/x/y" }).success);
   });
 
-  it("rejects unknown statuses", () => {
-    assert.equal(projectSchema.safeParse({ ...valid, status: "beta" }).success, false);
-  });
-
-  it("rejects a public url on a coming-soon project", () => {
-    const both = { ...valid, url: "https://github.com/x/y", status: "coming-soon" };
-    assert.equal(projectSchema.safeParse(both).success, false);
+  it("rejects a status field, since a build is either linked or internal", () => {
+    assert.equal(projectSchema.safeParse({ ...valid, status: "coming-soon" }).success, false);
   });
 });
