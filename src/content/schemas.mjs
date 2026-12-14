@@ -54,6 +54,7 @@ export const caseStudySchema = z.strictObject({
   action: copy,
   result: copy,
   metrics: z.array(copy).min(1).max(3),
+  writeUp: id.optional(),
 });
 
 export const projectSchema = z.strictObject({

@@ -45,6 +45,13 @@ describe("data files", () => {
     const text = JSON.stringify(await load("case-studies"));
     assert.doesNotMatch(text, /\b(Netflix|Ring)\b/);
   });
+
+  it("case studies cite only write-ups that this site already lists", async () => {
+    const posts = new Set((await load("posts")).map((post) => post.id));
+    for (const study of await load("case-studies")) {
+      if (study.writeUp) assert.ok(posts.has(study.writeUp), `${study.id}: ${study.writeUp}`);
+    }
+  });
 });
 
 const validCase = {
@@ -67,9 +74,10 @@ describe("caseStudySchema", () => {
     assert.equal(caseStudySchema.safeParse({ ...validCase, client: "Acme" }).success, false);
   });
 
-  it("rejects a link field", () => {
+  it("rejects a link field, so a study can cite only a post by its id", () => {
     const withUrl = { ...validCase, url: "https://example.com/" };
     assert.equal(caseStudySchema.safeParse(withUrl).success, false);
+    assert.ok(caseStudySchema.safeParse({ ...validCase, writeUp: "some-post" }).success);
   });
 
   it("rejects em dashes and middle dots in copy", () => {
