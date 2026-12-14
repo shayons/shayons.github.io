@@ -5,6 +5,7 @@ interface Props {
   writeUp?: CollectionEntry<"posts">["data"];
 }
 const { study, writeUp } = Astro.props;
+const rows = study.metrics.length;
 ---
 
 <article class="study">
@@ -16,17 +17,19 @@ const { study, writeUp } = Astro.props;
       <p class="industry" data-reveal="scroll" style="--reveal-step: 1">
         {study.industry}
       </p>
-      <ul
-        class="metrics"
-        role="list"
-        aria-label="Key results"
-        data-reveal="scroll"
-        style="--reveal-step: 2"
-      >
-        {study.metrics.map((metric) => (
-          <li>{metric}</li>
-        ))}
-      </ul>
+      <div class="result" data-reveal="scroll" style="--reveal-step: 2">
+        <span class="column" aria-hidden="true">
+          key_results
+        </span>
+        <ul class="metrics" role="list" aria-label="Key results">
+          {study.metrics.map((metric) => (
+            <li>{metric}</li>
+          ))}
+        </ul>
+        <span class="row-count" aria-hidden="true">
+          ({rows} {rows === 1 ? "row" : "rows"})
+        </span>
+      </div>
       <span class="toggle" aria-hidden="true">
         <span class="open-label">Read the case study</span>
         <span class="close-label">Close</span>
@@ -121,19 +124,36 @@ const { study, writeUp } = Astro.props;
     font-size: 13px;
     line-height: 1.5;
   }
-  .metrics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+  /* The key results print the way psql prints a one-column query: the column name centred
+     over a rule, one row per result, then the row count. The block is as wide as its
+     longest row, and rows wrap on narrow cards. */
+  .result {
+    display: grid;
+    width: fit-content;
+    max-width: 100%;
     padding-top: 4px;
+    font-family: var(--font-mono);
     font-size: 13px;
-    font-weight: 550;
-    line-height: 1.4;
+    line-height: 1.6;
   }
+  .column {
+    padding-inline: 1ch;
+    border-bottom: 1px solid color-mix(in oklab, var(--muted) 45%, transparent);
+    color: var(--muted);
+    text-align: center;
+  }
+  /* A row that wraps indents its continuation, so it never reads as a second row. */
   .metrics li {
-    padding: 5px 12px;
-    border-radius: var(--radius-pill);
-    background: color-mix(in oklab, var(--accent) 9%, transparent);
+    padding-inline: 3ch 1ch;
+    text-indent: -2ch;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .metrics li:first-child {
+    padding-top: 2px;
+  }
+  .row-count {
+    color: var(--muted);
   }
   .toggle {
     display: inline-flex;

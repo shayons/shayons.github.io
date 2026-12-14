@@ -10,6 +10,7 @@
   --accent: light-dark(#8a1c2b, #b08968);
   --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Inter Tight Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --container: 1280px;
   --gutter: clamp(20px, 4vw, 48px);
   --bleed: clamp(16px, 2.2vw, 28px);
