@@ -11,7 +11,8 @@ import { EMAILS, SOCIALS } from "@/lib/site";
       <ul class="emails" role="list">
         {EMAILS.map((email) => (
           <li>
-            <a href={`mailto:${email}`}>{email}</a>
+            <span class="kind">{email.label}</span>
+            <a href={`mailto:${email.address}`}>{email.address}</a>
           </li>
         ))}
       </ul>
@@ -63,6 +64,18 @@ import { EMAILS, SOCIALS } from "@/lib/site";
     gap: 2px;
     font-size: clamp(17px, 1.6vw, 20px);
     font-weight: 500;
+  }
+  .emails li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 16px;
+  }
+  .kind {
+    min-width: 5.5em;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 550;
   }
   .emails a {
     display: inline-flex;
