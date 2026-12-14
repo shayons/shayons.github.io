@@ -49,12 +49,13 @@ test.describe("/blog/", () => {
 });
 
 test.describe("404", () => {
-  test("explains and links home", async ({ page }) => {
+  test("explains and offers the main pages, home last", async ({ page }) => {
     await page.goto("/404.html");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
-    await expect(page.getByRole("link", { name: "Go to the home page" })).toHaveAttribute(
-      "href",
-      "/",
-    );
+    const hrefs = await page
+      .getByRole("navigation", { name: "Pages to try" })
+      .getByRole("link")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    expect(hrefs).toEqual(["/#work", "/talks/", "/blog/", "/"]);
   });
 });

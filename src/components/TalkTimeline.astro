@@ -51,6 +51,7 @@ const items = talks.map((talk) => ({
     --stem: color-mix(in oklab, var(--accent) 22%, var(--line));
     --dot: 12px;
     --axis-width: 1.5px;
+    --timeline-gap: 24px;
   }
 
   /* Phones and tablets: one vertical line on the left. */
@@ -126,7 +127,7 @@ const items = talks.map((talk) => ({
     font-weight: 450;
     line-height: 1.28;
     letter-spacing: -0.01em;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
   .how {
     display: flex;
@@ -145,12 +146,16 @@ const items = talks.map((talk) => ({
     color: var(--accent);
   }
 
-  /* Wide screens: a horizontal line, cards alternating above and below it. */
+  /* Wide screens: a horizontal line, cards alternating above and below it. Each card borrows
+     three quarters of the next column, so the last column is sized to hold a card that wide:
+     four columns of (100% - 5 gaps) / 5.75 leave exactly 1.75 columns plus a gap. */
   @media (min-width: 1000px) {
     .timeline {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns:
+        repeat(4, calc((100% - 5 * var(--timeline-gap)) / 5.75))
+        minmax(0, 1fr);
       grid-template-rows: 1fr 36px 1fr;
-      gap: 0 24px;
+      gap: 0 var(--timeline-gap);
       padding-left: 0;
       margin-top: 28px;
     }
@@ -198,8 +203,8 @@ const items = talks.map((talk) => ({
       border-left: 1.5px solid var(--stem);
       transition: border-color var(--duration-state) var(--ease-out);
       /* Cards on the same side sit two columns apart, so each can use the empty
-         column beside it. The last card stays inside the container. */
-      width: calc(175% + 24px);
+         column beside it. The last card fills its wider column instead. */
+      width: calc(175% + var(--timeline-gap));
     }
     .talk:last-child .card {
       width: auto;

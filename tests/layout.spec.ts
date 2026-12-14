@@ -37,7 +37,7 @@ test("nav, hero, and contact links are at least 44px tall on a phone", async ({ 
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/");
   const selector =
-    '.wordmark, nav[aria-label="Primary"] a, .hero .links a, #contact .emails a, #contact .socials a, #writing .builds a.name';
+    '.wordmark, nav[aria-label="Primary"] a, .hero .links a, #contact .emails a, #contact .socials a, #builds .builds a.name';
   const heights = await page
     .locator(selector)
     .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height));

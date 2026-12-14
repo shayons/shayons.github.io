@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { newestFirst } from "@/lib/dates.mjs";
-import { posts, talks } from "./support";
+import { caseStudies, posts, talks } from "./support";
 
 test.describe("home hero", () => {
   test.beforeEach(async ({ page }) => {
@@ -124,11 +124,19 @@ test.describe("selected work", () => {
     await expect(challenge).toBeHidden();
   });
 
-  test("names no customers and links nowhere", async ({ page }) => {
+  test("names no customers and links only to write-ups the site lists", async ({ page }) => {
     await page.goto("/");
     const text = await page.locator("#work").innerText();
     expect(text).not.toMatch(/\b(Netflix|Ring)\b/);
-    await expect(page.locator("#work a")).toHaveCount(0);
+    const hrefs = await page
+      .locator("#work a")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    const expected = [...caseStudies]
+      .sort((a, b) => a.order - b.order)
+      .flatMap((study) => posts.filter((post) => post.id === study.writeUp))
+      .map((post) => post.url);
+    expect(expected.length).toBeGreaterThan(0);
+    expect(hrefs).toEqual(expected);
   });
 });
 
@@ -159,15 +167,15 @@ test.describe("writing, builds, and contact", () => {
 
   test("lists the internal build first, then the public repositories", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#writing .builds .name")).toHaveText([
+    await expect(page.locator("#builds .builds .name")).toHaveText([
       "YADA",
       "AgentEats",
       "Pellier",
       "Mosaic",
       "Meridian",
     ]);
-    await expect(page.locator("#writing .builds span.name")).toHaveText(["YADA"]);
-    await expect(page.locator("#writing .builds .tag")).toHaveText([
+    await expect(page.locator("#builds .builds span.name")).toHaveText(["YADA"]);
+    await expect(page.locator("#builds .builds .tag")).toHaveText([
       "Internal",
       "GitHub ↗",
       "GitHub ↗",

@@ -45,6 +45,13 @@ describe("data files", () => {
     const text = JSON.stringify(await load("case-studies"));
     assert.doesNotMatch(text, /\b(Netflix|Ring)\b/);
   });
+
+  it("case studies cite only write-ups that this site already lists", async () => {
+    const posts = new Set((await load("posts")).map((post) => post.id));
+    for (const study of await load("case-studies")) {
+      if (study.writeUp) assert.ok(posts.has(study.writeUp), `${study.id}: ${study.writeUp}`);
+    }
+  });
 });
 
 const validCase = {
@@ -67,9 +74,10 @@ describe("caseStudySchema", () => {
     assert.equal(caseStudySchema.safeParse({ ...validCase, client: "Acme" }).success, false);
   });
 
-  it("rejects a link field", () => {
+  it("rejects a link field, so a study can cite only a post by its id", () => {
     const withUrl = { ...validCase, url: "https://example.com/" };
     assert.equal(caseStudySchema.safeParse(withUrl).success, false);
+    assert.ok(caseStudySchema.safeParse({ ...validCase, writeUp: "some-post" }).success);
   });
 
   it("rejects em dashes and middle dots in copy", () => {
@@ -118,17 +126,12 @@ describe("talkSchema", () => {
 describe("projectSchema", () => {
   const valid = { id: "p", order: 1, name: "Name", description: "Description" };
 
-  it("accepts an unlinked project and a coming-soon project", () => {
+  it("accepts an unlinked project and a linked one", () => {
     assert.ok(projectSchema.safeParse(valid).success);
-    assert.ok(projectSchema.safeParse({ ...valid, status: "coming-soon" }).success);
+    assert.ok(projectSchema.safeParse({ ...valid, url: "https://github.com/x/y" }).success);
   });
 
-  it("rejects unknown statuses", () => {
-    assert.equal(projectSchema.safeParse({ ...valid, status: "beta" }).success, false);
-  });
-
-  it("rejects a public url on a coming-soon project", () => {
-    const both = { ...valid, url: "https://github.com/x/y", status: "coming-soon" };
-    assert.equal(projectSchema.safeParse(both).success, false);
+  it("rejects a status field, since a build is either linked or internal", () => {
+    assert.equal(projectSchema.safeParse({ ...valid, status: "coming-soon" }).success, false);
   });
 });

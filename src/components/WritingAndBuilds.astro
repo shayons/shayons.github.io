@@ -9,52 +9,46 @@ const projects = (await getCollection("projects"))
   .sort((a, b) => a.order - b.order);
 ---
 
-<section id="writing" class="container writing-and-builds">
-  <div class="writing-shelf">
-    <SectionHeading id="writing-title" title="Writing">
-      <a href="/blog/">All writing</a>
-    </SectionHeading>
-    <ul class="home-posts" role="list">
-      {posts.map((post) => (
-        <PostRow post={post} />
-      ))}
-    </ul>
-  </div>
-  <div class="build-shelf">
-    <SectionHeading id="builds-title" title="Builds" />
-    <ul class="builds" role="list">
-      {projects.map((project) => (
-        <li class:list={["build", { linked: Boolean(project.url) }]} data-reveal="scroll">
-          <div class="build-head">
-            {project.url ? (
-              <a class="name" href={project.url}>
-                {project.name}
-              </a>
-            ) : (
-              <span class="name">{project.name}</span>
-            )}
-            {project.url ? (
-              <span class="tag" aria-hidden="true">
-                GitHub <span class="arrow">↗</span>
-              </span>
-            ) : project.status === "coming-soon" ? (
-              <span class="tag pending">Coming soon</span>
-            ) : (
-              <span class="tag internal">Internal</span>
-            )}
-          </div>
-          <p class="meta">{project.description}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
+<section id="writing" class="container shelf" aria-labelledby="writing-title">
+  <SectionHeading id="writing-title" title="Writing">
+    <a href="/blog/">All writing</a>
+  </SectionHeading>
+  <ul class="home-posts" role="list">
+    {posts.map((post) => (
+      <PostRow post={post} />
+    ))}
+  </ul>
+</section>
+<section id="builds" class="container shelf" aria-labelledby="builds-title">
+  <SectionHeading id="builds-title" title="Builds" />
+  <ul class="builds" role="list">
+    {projects.map((project) => (
+      <li class:list={["build", { linked: Boolean(project.url) }]} data-reveal="scroll">
+        <div class="build-head">
+          {project.url ? (
+            <a class="name" href={project.url}>
+              {project.name}
+            </a>
+          ) : (
+            <span class="name">{project.name}</span>
+          )}
+          {project.url ? (
+            <span class="tag" aria-hidden="true">
+              GitHub <span class="arrow">↗</span>
+            </span>
+          ) : (
+            <span class="tag internal">Internal</span>
+          )}
+        </div>
+        <p class="meta">{project.description}</p>
+      </li>
+    ))}
+  </ul>
 </section>
 <style>
-  .writing-and-builds {
+  .shelf {
     padding-top: var(--section-space);
-  }
-  .build-shelf {
-    padding-top: var(--section-space);
+    scroll-margin-top: calc(24px + var(--header-clearance));
   }
   .home-posts {
     display: grid;
@@ -132,10 +126,6 @@ const projects = (await getCollection("projects"))
   .tag.internal {
     color: var(--muted);
     background: color-mix(in oklab, var(--muted) 12%, transparent);
-  }
-  .tag.pending {
-    background: transparent;
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent);
   }
   .build .meta {
     font-size: 15px;

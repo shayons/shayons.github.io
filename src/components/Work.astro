@@ -5,18 +5,31 @@ import SectionHeading from "./SectionHeading.astro";
 const studies = (await getCollection("caseStudies"))
   .map((entry) => entry.data)
   .sort((a, b) => a.order - b.order);
+const posts = new Map((await getCollection("posts")).map((entry) => [entry.data.id, entry.data]));
+const writeUps = new Map(
+  studies.flatMap((study) => {
+    if (!study.writeUp) return [];
+    const post = posts.get(study.writeUp);
+    if (!post) {
+      throw new Error(
+        `Case study "${study.id}" cites write-up "${study.writeUp}", which src/data/posts.json does not list.`,
+      );
+    }
+    return [[study.id, post]];
+  }),
+);
 ---
 
 <section id="work" class="container work" aria-labelledby="work-title">
   <SectionHeading id="work-title" title="Selected work" />
   <p class="meta note" data-reveal="scroll">
     Selected engagements across data platforms and applied AI. Open a card for the full story.
-    Organizations are described by industry.
+    Organizations are described by industry, with a link to the public write-up where one exists.
   </p>
   <ol class="grid" role="list">
     {studies.map((study) => (
       <li>
-        <CaseStudy study={study} />
+        <CaseStudy study={study} writeUp={writeUps.get(study.id)} />
       </li>
     ))}
   </ol>
@@ -26,7 +39,7 @@ const studies = (await getCollection("caseStudies"))
     scroll-margin-top: calc(24px + var(--header-clearance));
   }
   .note {
-    max-width: 72ch;
+    max-width: 60ch;
     margin-bottom: 28px;
   }
   .grid {

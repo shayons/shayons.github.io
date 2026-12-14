@@ -13,3 +13,6 @@ output/playwright/
 NOTES.md
 .vscode/
 .idea/
+
+# Impeccable critique snapshots and local runtime state.
+.impeccable/

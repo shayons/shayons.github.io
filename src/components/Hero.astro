@@ -39,11 +39,12 @@ const postCount = (await getCollection("posts")).length;
     </figure>
   </div>
   <p class="bio-copy" data-reveal="scroll">
-    My work spans vector search at 100B+ embeddings, hyper-personalized multi-tenant semantic data
-    layers, and autonomous DBA agents that act only with human approval and verify every change they
-    make. For 16 years, I’ve worked alongside engineers and executives to ship systems their teams
-    can operate, extend, and own. I’ve given <a href="/talks/">{talkCount} talks and workshops</a>{" "}
-    and written <a href="/blog/">{postCount} posts for AWS blogs</a>.
+    My work spans PostgreSQL retrieval over 100–200 billion embeddings, semantic data layers with
+    the LLM at the edges and determinism in the core, and DBA agents that act only with human
+    approval and verify every change they make. For 16 years, I’ve worked alongside engineers and
+    executives to ship systems their teams can operate, extend, and own. I’ve given{" "}
+    <a href="/talks/">{talkCount} talks and workshops</a> and written{" "}
+    <a href="/blog/">{postCount} posts for AWS blogs</a>.
   </p>
 </section>
 
@@ -140,7 +141,7 @@ const postCount = (await getCollection("posts")).length;
   }
   .bio-copy {
     max-width: var(--measure);
-    margin-top: clamp(48px, 6vw, 88px);
+    margin-top: clamp(32px, 4vw, 56px);
     color: var(--ink-2);
     font-size: 16px;
     line-height: 1.7;

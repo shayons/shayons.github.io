@@ -3,15 +3,12 @@
     "id": "global-media-migration",
     "order": 1,
     "industry": "Global media company",
-    "headline": "From evaluation to full production adoption",
+    "headline": "From evaluation to production migration",
     "challenge": "Move production applications off a self-managed distributed SQL engine without disruption.",
-    "action": "Led the migration working group and cutover war room, then built the post-migration operating model (a two-day workshop, a runbook, and diagnostic queries) and handed ownership to the customer’s teams.",
-    "result": "100% production adoption, with the incumbent engine retired.",
-    "metrics": [
-      "100% production adoption",
-      "Up to 75% faster responses",
-      "28% lower cost than licensed pricing"
-    ]
+    "action": "Worked with the customer’s database team from evaluation through the migration to Aurora PostgreSQL.",
+    "result": "Up to 75% faster responses and 28% lower cost across critical applications.",
+    "metrics": ["Up to 75% faster responses", "28% lower cost than licensed pricing"],
+    "writeUp": "netflix-aurora-consolidation"
   },
   {
     "id": "consumer-devices-retrieval",
@@ -19,9 +16,10 @@
     "industry": "Consumer devices company",
     "headline": "Retrieval architecture for semantic video search",
     "challenge": "Search 100–200B embeddings, growing about 2B a day, across 9 AWS Regions.",
-    "action": "Advised on the production vector architecture and its operational tradeoffs, including replication and compute re-platforming.",
+    "action": "Advised on the production vector architecture and its operational tradeoffs.",
     "result": "In production on PostgreSQL and pgvector at about 150 TB, built and run by the customer’s teams.",
-    "metrics": ["100–200B embeddings", "About 150 TB across 9 Regions"]
+    "metrics": ["100–200B embeddings", "About 150 TB across 9 Regions"],
+    "writeUp": "ring-billion-scale-pgvector"
   },
   {
     "id": "construction-ai-search",
