@@ -12,10 +12,11 @@ databases. Talks, writing, and code live at **[shayons.github.io](https://shayon
   search (DAT416), eval-driven skills for Aurora PostgreSQL operations (DAT432), and stateful
   agentic AI workflows (DAT307). [All talks](https://shayons.github.io/talks/)
 - **Open-source builds.**
+  [AgentEats](https://github.com/aws-samples/sample-eval-driven-agent-skills-for-aurora-postgresql),
   [Pellier](https://github.com/aws-samples/sample-pellier-agentic-search-apg),
   [Mosaic](https://github.com/aws-samples/sample-agentic-hybrid-retrieval-aurora-postgresql), and
   [Meridian](https://github.com/aws-samples/sample-stateful-agentic-ai-workflows-aurora-mcp-agentcore)
-  on aws-samples, with AgentEats coming soon.
+  on aws-samples.
 - **Writing.** AWS Database Blog posts, including
   [Ring’s billion-scale semantic video search](https://aws.amazon.com/blogs/database/rings-billion-scale-semantic-video-search-with-amazon-rds-for-postgresql-and-pgvector/)
   and

@@ -10,7 +10,7 @@
     "order": 2,
     "name": "AgentEats",
     "description": "Eval-driven agent skills for Aurora PostgreSQL incidents: frozen rubrics, paired agent trials, calibrated graders, and proof the customer recovered.",
-    "status": "coming-soon"
+    "url": "https://github.com/aws-samples/sample-eval-driven-agent-skills-for-aurora-postgresql"
   },
   {
     "id": "pellier",

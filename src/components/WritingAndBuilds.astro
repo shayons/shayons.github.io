@@ -184,8 +184,8 @@ const projects = (await getCollection("projects"))
       grid-column: 2;
     }
   }
-  /* Five builds: the two database-operations agents share the first row, the three public
-     samples the second. */
+  /* Five builds: the two database-operations agents share the first row, the three search and
+     agent-state samples the second. */
   @media (min-width: 1160px) {
     .builds {
       grid-template-columns: repeat(6, minmax(0, 1fr));
