@@ -3,9 +3,9 @@
     "id": "global-media-migration",
     "order": 1,
     "industry": "Global media company",
-    "headline": "From evaluation to production migration",
+    "headline": "Production database migration from distributed SQL to Aurora PostgreSQL",
     "challenge": "Move production applications off a self-managed distributed SQL engine without disruption.",
-    "action": "Worked with the customer’s database team from evaluation through the migration to Aurora PostgreSQL.",
+    "action": "Worked with the customer’s database team from database selection through the migration to Aurora PostgreSQL.",
     "result": "Up to 75% faster responses and 28% lower cost across critical applications.",
     "metrics": ["Up to 75% faster responses", "28% lower cost than licensed pricing"],
     "writeUp": "netflix-aurora-consolidation"
