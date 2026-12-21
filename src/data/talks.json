@@ -9,7 +9,8 @@
     "sessionId": "DAT432",
     "links": {
       "code": "https://github.com/aws-samples/sample-eval-driven-agent-skills-for-aurora-postgresql"
-    }
+    },
+    "startHere": 2
   },
   {
     "id": "reinvent-2026-chalk-talk-dat307",
@@ -56,7 +57,8 @@
     "location": "Valencia, Spain",
     "links": {
       "page": "https://www.postgresql.eu/events/pgconfeu2026/sessions/session/8522-hybrid-search-in-postgresql-combining-vector-and-full-text-for-real-world-applications/"
-    }
+    },
+    "startHere": 3
   },
   {
     "id": "pgsummit-us-2026-hybrid-search",
@@ -76,7 +78,9 @@
     "format": "talk",
     "date": "2026-09-14",
     "location": "London, UK",
-    "links": { "page": "https://aws-experience.com/emea/smb/e/a38ca/data--ai-day-london" }
+    "links": {
+      "page": "https://aws-experience.com/emea/smb/e/a38ca/data--ai-day-london"
+    }
   },
   {
     "id": "data-ai-day-london-2026-pgvector-lab",
@@ -85,7 +89,9 @@
     "format": "workshop",
     "date": "2026-09-14",
     "location": "London, UK",
-    "links": { "page": "https://aws-experience.com/emea/smb/e/a38ca/data--ai-day-london" }
+    "links": {
+      "page": "https://aws-experience.com/emea/smb/e/a38ca/data--ai-day-london"
+    }
   },
   {
     "id": "summit-dc-2026-chalk-talk-ops403",
@@ -208,7 +214,10 @@
     "date": "2025-12-07",
     "location": "Las Vegas, NV",
     "sessionId": "DAT314",
-    "links": { "video": "https://www.youtube.com/watch?v=eCiR1mDe5Rw" }
+    "links": {
+      "video": "https://www.youtube.com/watch?v=eCiR1mDe5Rw"
+    },
+    "startHere": 1
   },
   {
     "id": "reinvent-2025-chalk-talk-dat428",
@@ -228,7 +237,9 @@
     "date": "2025-12-05",
     "location": "Las Vegas, NV",
     "sessionId": "DAT309",
-    "links": { "code": "https://github.com/aws-samples/sample-dat309-agentic-workflows-aurora-mcp" }
+    "links": {
+      "code": "https://github.com/aws-samples/sample-dat309-agentic-workflows-aurora-mcp"
+    }
   },
   {
     "id": "reinvent-2025-builder-dat409",
@@ -238,7 +249,9 @@
     "date": "2025-12-04",
     "location": "Las Vegas, NV",
     "sessionId": "DAT409",
-    "links": { "code": "https://github.com/aws-samples/sample-dat409-hybrid-search-aurora-mcp" }
+    "links": {
+      "code": "https://github.com/aws-samples/sample-dat409-hybrid-search-aurora-mcp"
+    }
   },
   {
     "id": "reinvent-2025-workshop-dat406",
@@ -259,7 +272,9 @@
     "format": "webinar",
     "date": "2025-08-21",
     "location": "Virtual",
-    "links": { "video": "https://www.youtube.com/live/IMAp3XRtR30" }
+    "links": {
+      "video": "https://www.youtube.com/live/IMAp3XRtR30"
+    }
   },
   {
     "id": "pgconf-2025-oracle-postgresql",
@@ -281,7 +296,9 @@
     "date": "2024-12-03",
     "location": "Las Vegas, NV",
     "sessionId": "DAT326",
-    "links": { "video": "https://www.youtube.com/watch?v=g5-hcwwuzn0" }
+    "links": {
+      "video": "https://www.youtube.com/watch?v=g5-hcwwuzn0"
+    }
   },
   {
     "id": "baffle-2024-vectordb-security",
@@ -290,7 +307,9 @@
     "format": "webinar",
     "date": "2024-12-01",
     "location": "Virtual",
-    "links": { "video": "https://info.baffle.io/webinar/2024/12/vectordb-datasecurity" }
+    "links": {
+      "video": "https://info.baffle.io/webinar/2024/12/vectordb-datasecurity"
+    }
   },
   {
     "id": "aurora-bedrock-rag",
@@ -299,7 +318,9 @@
     "format": "webinar",
     "date": "2024-08-10",
     "location": "Virtual",
-    "links": { "video": "https://www.youtube.com/watch?v=MpmV-MehtWs" }
+    "links": {
+      "video": "https://www.youtube.com/watch?v=MpmV-MehtWs"
+    }
   },
   {
     "id": "pgconf-2024-pgvector-oltp",
@@ -319,7 +340,9 @@
     "format": "webinar",
     "date": "2024-03-20",
     "location": "Virtual",
-    "links": { "video": "https://www.youtube.com/watch?v=CzeTgNoHXN0" }
+    "links": {
+      "video": "https://www.youtube.com/watch?v=CzeTgNoHXN0"
+    }
   },
   {
     "id": "json-postgresql-2023",
@@ -328,7 +351,9 @@
     "format": "talk",
     "date": "2023-06-15",
     "location": "Virtual",
-    "links": { "video": "https://www.youtube.com/watch?v=oEy1a0qDaKk" }
+    "links": {
+      "video": "https://www.youtube.com/watch?v=oEy1a0qDaKk"
+    }
   },
   {
     "id": "pgconf-nyc-2022-finserv",
@@ -337,7 +362,9 @@
     "format": "talk",
     "date": "2022-09-22",
     "location": "New York, NY",
-    "links": { "video": "https://www.youtube.com/watch?v=TsY7E-LJIRk" }
+    "links": {
+      "video": "https://www.youtube.com/watch?v=TsY7E-LJIRk"
+    }
   },
   {
     "id": "pgconf-sv-2022-aurora-ha-dr",
@@ -368,6 +395,8 @@
     "format": "talk",
     "date": "2021-04-10",
     "location": "Los Angeles, CA (virtual)",
-    "links": { "video": "https://www.youtube.com/watch?v=iUaSd-hDdaM" }
+    "links": {
+      "video": "https://www.youtube.com/watch?v=iUaSd-hDdaM"
+    }
   }
 ]

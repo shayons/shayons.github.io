@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { FORMAT_LABELS } from "@/lib/dates.mjs";
+
+interface Props {
+  talk: CollectionEntry<"talks">["data"];
+}
+
+const { talk } = Astro.props;
+const LINK_LABELS = { video: "Video", page: "Session page", code: "Code" } as const;
+const links = (Object.keys(LINK_LABELS) as Array<keyof typeof LINK_LABELS>).flatMap((key) => {
+  const href = talk.links[key];
+  return href ? [{ label: LINK_LABELS[key], href }] : [];
+});
+const formatLabel = (FORMAT_LABELS as Record<string, string>)[talk.format];
+---
+
+<p class="how meta">
+  <span class="format">{formatLabel}</span>
+  {talk.sessionId && <span class="session">{talk.sessionId}</span>}
+  {links.map((link) => (
+    <a href={link.href}>
+      {link.label}
+      <span class="visually-hidden">
+        {" "}
+        for {talk.title}, {talk.event}
+      </span>
+    </a>
+  ))}
+</p>
+
+<style>
+  .how {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    align-items: center;
+  }
+  .session {
+    letter-spacing: 0.04em;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+</style>

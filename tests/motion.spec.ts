@@ -309,15 +309,16 @@ test.describe("phone", () => {
 
 test("with JavaScript disabled, content settles and case studies still open", async ({
   browser,
+  baseURL,
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
     const page = await context.newPage();
-    await page.goto("http://localhost:4321/#contact");
+    await page.goto(`${baseURL}/#contact`);
     await expect(page.locator("#contact .stack")).toBeInViewport();
     await expect.poll(() => unsettled(page)).toEqual([]);
-    await page.locator("#work summary").first().click();
-    await expect(page.locator("#work dd").first()).toBeVisible();
+    await page.locator("#work article a").first().click();
+    await expect(page.getByRole("heading", { name: "Challenge" })).toBeVisible();
   } finally {
     await context.close();
   }

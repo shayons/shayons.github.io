@@ -1,23 +1,153 @@
 ---
 import { getCollection } from "astro:content";
-import { newestFirst } from "@/lib/dates.mjs";
+import { formatDate, groupByEvent, isUpcoming, newestFirst } from "@/lib/dates.mjs";
 import SectionHeading from "./SectionHeading.astro";
-import TalkTimeline from "./TalkTimeline.astro";
+import TalkMeta from "./TalkMeta.astro";
+import Title from "./Title.astro";
 
 const talks = (await getCollection("talks")).map((entry) => entry.data);
-// The five newest sessions, oldest first, so time runs left to right along the line.
-const recent = newestFirst(talks).slice(0, 5).reverse();
+const featured = talks.find((talk) => talk.startHere === 1);
+if (!featured) throw new Error('No talk in src/data/talks.json has "startHere": 1.');
+const recent = newestFirst(talks.filter((talk) => talk !== featured)).slice(0, 5);
 ---
 
 <section id="on-stage" class="container on-stage" aria-labelledby="on-stage-title">
   <SectionHeading id="on-stage-title" title="On stage">
     <a href="/talks/">All {talks.length} sessions</a>
   </SectionHeading>
-  <TalkTimeline talks={recent} />
+  <div class="layout">
+    <article class="featured" data-reveal="scroll">
+      <p class="kicker">Start with this one</p>
+      <h3>
+        <Title text={featured.title} />
+      </h3>
+      <div>
+        <p class="meta">
+          {featured.event}, {featured.location}
+        </p>
+        <TalkMeta talk={featured} />
+      </div>
+    </article>
+    <div class="events">
+      {groupByEvent(recent).map((group) => (
+        <div class="event" data-reveal="scroll">
+          <h3>
+            {group.event} <span class="meta">{group.location}</span>
+          </h3>
+          <ul role="list">
+            {group.entries.map((talk) => (
+              <li class="talk">
+                <h4>
+                  <Title text={talk.title} />
+                </h4>
+                <p class="meta when">
+                  <time datetime={talk.date}>{formatDate(talk.date)}</time>
+                  {isUpcoming(talk.date) && <span class="upcoming">Upcoming</span>}
+                </p>
+                <TalkMeta talk={talk} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
 </section>
 
 <style>
   .on-stage {
     padding-top: var(--section-space);
+  }
+  .layout {
+    display: grid;
+    gap: 40px;
+  }
+  .featured {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: clamp(28px, 3.4vw, 44px);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .kicker {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .featured h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(30px, 3.2vw, 44px);
+    font-weight: 450;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .events {
+    display: grid;
+    gap: 40px;
+    align-content: start;
+    min-width: 0;
+  }
+  .event h3 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    align-items: baseline;
+    padding-bottom: 12px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .event h3 .meta {
+    font-weight: 400;
+  }
+  .talk {
+    display: grid;
+    gap: 2px;
+    padding-block: 16px 8px;
+    border-top: 1px solid var(--line);
+  }
+  h4 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 450;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .when {
+    display: flex;
+    gap: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .upcoming {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  @media (min-width: 900px) {
+    .layout {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(40px, 5vw, 72px);
+      align-items: start;
+    }
+    /* The featured talk keeps pace with the longer list beside it. */
+    .featured {
+      position: sticky;
+      top: calc(24px + var(--header-clearance));
+    }
+  }
+  @media (min-width: 1100px) {
+    .talk {
+      grid-template-columns: minmax(0, 1fr) 104px;
+      column-gap: 24px;
+    }
+    .when {
+      grid-column: 2;
+      grid-row: 1;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
   }
 </style>

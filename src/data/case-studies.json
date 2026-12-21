@@ -8,7 +8,12 @@
     "action": "Worked with the customer’s database team from database selection through the migration to Aurora PostgreSQL.",
     "result": "Up to 75% faster responses and 28% lower cost across critical applications.",
     "metrics": ["Up to 75% faster responses", "28% lower cost than licensed pricing"],
-    "writeUp": "netflix-aurora-consolidation"
+    "writeUp": "netflix-aurora-consolidation",
+    "figure": {
+      "lead": "Up to",
+      "value": "75%",
+      "label": "faster responses"
+    }
   },
   {
     "id": "consumer-devices-retrieval",
@@ -19,7 +24,12 @@
     "action": "Advised on the production vector architecture and its operational tradeoffs.",
     "result": "In production on PostgreSQL and pgvector at about 150 TB, built and run by the customer’s teams.",
     "metrics": ["100–200B embeddings", "About 150 TB across 9 Regions"],
-    "writeUp": "ring-billion-scale-pgvector"
+    "writeUp": "ring-billion-scale-pgvector",
+    "figure": {
+      "value": "100–200B",
+      "label": "embeddings, across 9 AWS Regions"
+    },
+    "diagram": "retrieval"
   },
   {
     "id": "construction-ai-search",
@@ -29,7 +39,13 @@
     "challenge": "AI search over hundreds of millions of vectors was too slow under tens of millions of writes a day.",
     "action": "Re-architected the retrieval path for read latency under constant write load.",
     "result": "Latency down from over 15 seconds to under one second.",
-    "metrics": ["15+ seconds to under 1 second"]
+    "metrics": ["15+ seconds to under 1 second"],
+    "figure": {
+      "lead": "Under",
+      "value": "1s",
+      "label": "per search, down from over 15 seconds"
+    },
+    "diagram": "latency"
   },
   {
     "id": "enterprise-software-semantic-layer",
@@ -43,7 +59,8 @@
       "Four-stage deterministic pipeline",
       "Evals before architecture",
       "Documented handoff"
-    ]
+    ],
+    "diagram": "pipeline"
   },
   {
     "id": "global-bank-adoption",
@@ -57,6 +74,10 @@
       "Thousands of instances",
       "Multi-region RPO/RTO design",
       "Per-cluster performance reviews"
-    ]
+    ],
+    "figure": {
+      "value": "Thousands",
+      "label": "of PostgreSQL instances"
+    }
   }
 ]

@@ -121,6 +121,11 @@ main:focus {
   white-space: nowrap;
 }
 
+/* Keeps a hyphenated word such as "multi-region" on one line. */
+.keep-together {
+  white-space: nowrap;
+}
+
 .page {
   padding-top: clamp(48px, 7vw, 96px);
 }

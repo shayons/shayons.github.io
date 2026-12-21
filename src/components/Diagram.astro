@@ -1,0 +1,219 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  kind: NonNullable<CollectionEntry<"caseStudies">["data"]["diagram"]>;
+}
+
+const { kind } = Astro.props;
+const STAGES = ["Intent", "Context", "Concept", "Tenant object"];
+const PATHS = [
+  {
+    name: "Ingest",
+    steps: [
+      { title: "Video frames", detail: "Sampled at regular intervals" },
+      { title: "CLIP", detail: "One 768-dimension vector per frame" },
+    ],
+  },
+  {
+    name: "Search",
+    steps: [
+      { title: "“A dog in my backyard”", detail: "Plain-language query" },
+      { title: "CLIP", detail: "The same model embeds the text" },
+    ],
+  },
+];
+const CAPTIONS = {
+  retrieval:
+    "Every user’s vectors live in their own partition, small enough to scan in full. That keeps recall at 100% with no vector index to build or maintain. From the public write-up.",
+  latency: "Search latency before and after the retrieval path was rebuilt, drawn to scale.",
+  pipeline:
+    "The model interprets language. Deterministic code resolves it to the tenant’s own objects.",
+};
+---
+
+<figure class="diagram">
+  {kind === "pipeline" && (
+    <ol class="stages" role="list">
+      {STAGES.map((stage) => (
+        <li class="box">
+          <strong>{stage}</strong>
+        </li>
+      ))}
+    </ol>
+  )}
+  {kind === "latency" && (
+    <dl class="bars">
+      <div>
+        <dt>Before</dt>
+        <dd>
+          <span class="bar" style="--share: 100%" />
+          Over 15 seconds
+        </dd>
+      </div>
+      <div class="after">
+        <dt>After</dt>
+        <dd>
+          <span class="bar" style="--share: 6.67%" />
+          Under 1 second
+        </dd>
+      </div>
+    </dl>
+  )}
+  {kind === "retrieval" && (
+    <div class="retrieval">
+      <div class="paths">
+        {PATHS.map((path) => (
+          <div class="path">
+            <p class="path-name">{path.name}</p>
+            <ol class="stages" role="list">
+              {path.steps.map((step) => (
+                <li class="box">
+                  <strong>{step.title}</strong>
+                  <span>{step.detail}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+      <div class="box store">
+        <strong>One user’s partition</strong>
+        <span>PostgreSQL and pgvector, about 1 GB</span>
+        <span>Parallel exact scan, no vector index</span>
+        <span class="outcome">Ranked results in under 2 seconds</span>
+      </div>
+    </div>
+  )}
+  <figcaption class="meta">{CAPTIONS[kind]}</figcaption>
+</figure>
+
+<style>
+  .diagram {
+    --arrow: 40px;
+    padding: clamp(20px, 3.4vw, 44px);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  figcaption {
+    max-width: 76ch;
+    margin-top: 24px;
+    line-height: 1.6;
+  }
+  .stages {
+    display: grid;
+    gap: var(--arrow);
+  }
+  .box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--raised);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .box strong {
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 450;
+    line-height: 1.25;
+  }
+  /* An arrow leads from each box to the next one: down on phones, across on wide screens. */
+  .stages .box:not(:last-child)::after,
+  .paths::after {
+    content: "↓";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: var(--arrow);
+    color: var(--accent);
+    font-size: 18px;
+    line-height: var(--arrow);
+    text-align: center;
+  }
+  .retrieval {
+    display: grid;
+    gap: var(--arrow);
+  }
+  .paths {
+    position: relative;
+    display: grid;
+    gap: 28px;
+  }
+  .path-name {
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .store {
+    border-color: var(--accent);
+  }
+  .outcome {
+    margin-top: 10px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .bars {
+    display: grid;
+    gap: 24px;
+  }
+  dt {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  dd {
+    margin-top: 8px;
+    font-family: var(--font-serif);
+    font-size: 24px;
+  }
+  .bar {
+    display: block;
+    width: var(--share);
+    height: 28px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--muted) 45%, transparent);
+  }
+  .after .bar {
+    background: var(--accent);
+  }
+  @media (min-width: 800px) {
+    .stages {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+    .stages .box:not(:last-child)::after {
+      content: "→";
+      top: 0;
+      bottom: 0;
+      left: 100%;
+      right: auto;
+      display: grid;
+      place-items: center;
+      width: var(--arrow);
+      height: auto;
+    }
+    .retrieval {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr);
+    }
+    .paths::after {
+      content: "→";
+      top: 0;
+      bottom: 0;
+      left: 100%;
+      right: auto;
+      display: grid;
+      place-items: center;
+      width: var(--arrow);
+      height: auto;
+    }
+  }
+</style>

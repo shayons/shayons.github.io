@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { groupByYear } from "@/lib/dates.mjs";
+import { groupByTitle, groupByYear } from "@/lib/dates.mjs";
 import { posts, talks } from "./support";
 
 test.describe("/talks/", () => {
@@ -7,17 +7,23 @@ test.describe("/talks/", () => {
     await page.goto("/talks/");
   });
 
-  test("lists every talk grouped by year, newest first", async ({ page }) => {
+  test("lists every session, with repeats under the newest delivery", async ({ page }) => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Talks");
-    await expect(page.locator(".talk")).toHaveCount(talks.length);
-    await expect(page.locator("h2.year")).toHaveText(groupByYear(talks).map((g) => g.year));
+    await expect(page.locator(".talk")).toHaveCount(groupByTitle(talks).length);
+    await expect(page.locator(".talk .when, .talk .earlier li")).toHaveCount(talks.length);
+    await expect(page.locator(".pick")).toHaveCount(3);
+    await expect(page.locator("h2.year")).toHaveText(
+      groupByYear(groupByTitle(talks)).map((g) => g.year),
+    );
   });
 
   test("labels links with their talk", async ({ page }) => {
     const row = page
       .locator(".talk", { hasText: "Postgres Conference 2026" })
       .filter({ has: page.getByRole("heading", { name: /^Hybrid Search in PostgreSQL/ }) });
-    await expect(row.getByRole("link", { name: /^Session page for Hybrid Search/ })).toHaveCount(1);
+    const names = row.getByRole("link", { name: /^Session page for Hybrid Search/ });
+    await expect(names).toHaveCount(3);
+    await expect(names.last()).toHaveAccessibleName(/, Postgres Conference 2026$/);
   });
 
   test("credits no co-presenters, since the site is about one speaker", async ({ page }) => {
@@ -26,8 +32,8 @@ test.describe("/talks/", () => {
 
   test("shows session codes on their own, not inside the location line", async ({ page }) => {
     const row = page.locator(".talk", { hasText: "DAT314" });
-    await expect(row.locator(".session")).toHaveText("DAT314");
-    await expect(row.locator(".what .meta")).not.toContainText("DAT314");
+    await expect(row.locator(".links .session")).toHaveText("DAT314");
+    await expect(row.locator(".what .place")).not.toContainText("DAT314");
   });
 
   test("marks Talks as the current page in the nav", async ({ page }) => {

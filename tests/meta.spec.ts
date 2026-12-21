@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { PAGES } from "./support";
+import { casePaths, PAGES } from "./support";
 
 function pngSize(file: URL) {
   const bytes = readFileSync(file);
@@ -54,12 +54,13 @@ test("the social card is served and is 1200 by 630", async ({ request }) => {
   });
 });
 
-test("the sitemap lists the three pages and not the 404", async ({ request }) => {
+test("the sitemap lists every page and not the 404", async ({ request }) => {
   const xml = await (await request.get("/sitemap-0.xml")).text();
   for (const loc of [
     "https://shayons.github.io/",
     "https://shayons.github.io/talks/",
     "https://shayons.github.io/blog/",
+    ...casePaths.map((path) => `https://shayons.github.io${path}`),
   ]) {
     expect(xml).toContain(`<loc>${loc}</loc>`);
   }

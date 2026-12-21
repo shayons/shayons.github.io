@@ -112,7 +112,7 @@ test("theme changes stay in sync between tabs", async ({ page, context }) => {
   await expect.poll(() => background(other)).toBe(LIGHT);
 });
 
-test("dark mode remains automatic without JavaScript", async ({ browser }) => {
+test("dark mode remains automatic without JavaScript", async ({ browser, baseURL }) => {
   const context = await browser.newContext({
     javaScriptEnabled: false,
     colorScheme: "dark",
@@ -120,7 +120,7 @@ test("dark mode remains automatic without JavaScript", async ({ browser }) => {
   });
   try {
     const page = await context.newPage();
-    await page.goto("http://localhost:4321/");
+    await page.goto(`${baseURL}/`);
     expect(await background(page)).toBe(DARK);
     await expect(page.getByRole("group", { name: "Color theme" })).toBeHidden();
     await expect(page.locator("h1")).toHaveText("Agents, retrieval, evals and PostgreSQL.");
@@ -157,11 +157,28 @@ test("the theme picker is keyboard accessible and fits on a small phone", async 
   expect(overflow).toBe(0);
 });
 
+test("on a phone one button steps through the themes", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const box = await page.locator(".theme-picker").boundingBox();
+  expect(box?.width).toBeLessThanOrEqual(48);
+  for (const choice of ["light", "dark", "system"] as const) {
+    await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await expect(themeChoice(page, choice)).toBeChecked();
+  }
+});
+
 test("the theme control keeps navigation on one row on a standard phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const rows = await page
-    .locator('nav[aria-label="Primary"] a')
-    .evaluateAll((links) => links.map((link) => Math.round(link.getBoundingClientRect().top)));
+    .locator('.wordmark, nav[aria-label="Primary"] a:visible, .theme-picker')
+    .evaluateAll((links) =>
+      links.map((link) => {
+        const box = link.getBoundingClientRect();
+        return Math.round(box.top + box.height / 2);
+      }),
+    );
   expect(new Set(rows).size).toBe(1);
 });

@@ -1,11 +1,17 @@
 ---
 import { getCollection } from "astro:content";
+import TalkMeta from "@/components/TalkMeta.astro";
 import TalkRow from "@/components/TalkRow.astro";
+import Title from "@/components/Title.astro";
 import Base from "@/layouts/Base.astro";
-import { groupByYear } from "@/lib/dates.mjs";
+import { groupByTitle, groupByYear } from "@/lib/dates.mjs";
 
 const talks = (await getCollection("talks")).map((entry) => entry.data);
-const years = groupByYear(talks);
+const topics = groupByTitle(talks);
+const years = groupByYear(topics);
+const picks = talks
+  .filter((talk) => talk.startHere)
+  .sort((a, b) => (a.startHere ?? 0) - (b.startHere ?? 0));
 ---
 
 <Base
@@ -16,8 +22,27 @@ const years = groupByYear(talks);
   <div class="container page">
     <header class="page-head" data-reveal="load">
       <h1>Talks</h1>
-      <p class="meta">{talks.length} sessions on agentic AI, retrieval, and PostgreSQL.</p>
+      <p class="meta">
+        {talks.length} sessions on agentic AI, retrieval, and PostgreSQL. Talks given more than once
+        are listed under their latest date.
+      </p>
     </header>
+    <section class="start" aria-labelledby="start-here">
+      <h2 id="start-here">Start here</h2>
+      <ul role="list">
+        {picks.map((talk) => (
+          <li class="pick" data-reveal="scroll">
+            <h3>
+              <Title text={talk.title} />
+            </h3>
+            <div class="pick-foot">
+              <p class="meta">{talk.event}</p>
+              <TalkMeta talk={talk} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
     {years.map(({ year, entries }) => (
       <section aria-labelledby={`year-${year}`}>
         <h2 id={`year-${year}`} class="year" data-rule>
@@ -32,3 +57,41 @@ const years = groupByYear(talks);
     ))}
   </div>
 </Base>
+
+<style>
+  .start h2 {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 450;
+    letter-spacing: -0.015em;
+  }
+  .start ul {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .pick {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 26px 28px 18px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .pick h3 {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 450;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .pick-foot {
+    margin-top: auto;
+  }
+  @media (min-width: 900px) {
+    .start ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

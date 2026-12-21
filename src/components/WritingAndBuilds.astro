@@ -1,5 +1,7 @@
 ---
+import type { ImageMetadata } from "astro";
 import { getCollection } from "astro:content";
+import { Picture } from "astro:assets";
 import { newestFirst } from "@/lib/dates.mjs";
 import PostRow from "./PostRow.astro";
 import SectionHeading from "./SectionHeading.astro";
@@ -7,6 +9,16 @@ const posts = newestFirst((await getCollection("posts")).map((entry) => entry.da
 const projects = (await getCollection("projects"))
   .map((entry) => entry.data)
   .sort((a, b) => a.order - b.order);
+const files = import.meta.glob<{ default: ImageMetadata }>("/src/assets/builds/*.jpg", {
+  eager: true,
+});
+const features = projects.flatMap((project) => {
+  if (!project.image) return [];
+  const file = files[`/src/assets/builds/${project.id}.jpg`];
+  if (!file) throw new Error(`Build "${project.id}" has no src/assets/builds/${project.id}.jpg.`);
+  return [{ project, src: file.default, ...project.image }];
+});
+const others = projects.filter((project) => !project.image);
 ---
 
 <section id="writing" class="container shelf" aria-labelledby="writing-title">
@@ -21,10 +33,35 @@ const projects = (await getCollection("projects"))
 </section>
 <section id="builds" class="container shelf" aria-labelledby="builds-title">
   <SectionHeading id="builds-title" title="Builds" />
-  <ul class="builds" role="list">
-    {projects.map((project) => (
-      <li class:list={["build", { linked: Boolean(project.url) }]} data-reveal="scroll">
+  <ul class="features" role="list">
+    {features.map(({ project, src, alt, caption }) => (
+      <li class="build feature linked" data-reveal="scroll">
+        <Picture
+          src={src}
+          formats={["avif", "webp"]}
+          widths={[480, 720, 1058]}
+          sizes="(min-width: 1280px) 584px, (min-width: 800px) 46vw, 92vw"
+          alt={alt}
+        />
         <div class="build-head">
+          <h3>
+            <a class="name" href={project.url}>
+              {project.name}
+            </a>
+          </h3>
+          <span class="tag" aria-hidden="true">
+            GitHub <span class="arrow">↗</span>
+          </span>
+        </div>
+        <p class="caption">{caption}</p>
+        <p class="meta">{project.description}</p>
+      </li>
+    ))}
+  </ul>
+  <ul class="others" role="list">
+    {others.map((project) => (
+      <li class:list={["build row", { linked: Boolean(project.url) }]} data-reveal="scroll">
+        <h3>
           {project.url ? (
             <a class="name" href={project.url}>
               {project.name}
@@ -32,15 +69,15 @@ const projects = (await getCollection("projects"))
           ) : (
             <span class="name">{project.name}</span>
           )}
-          {project.url ? (
-            <span class="tag" aria-hidden="true">
-              GitHub <span class="arrow">↗</span>
-            </span>
-          ) : (
-            <span class="tag internal">Internal</span>
-          )}
-        </div>
+        </h3>
         <p class="meta">{project.description}</p>
+        {project.url ? (
+          <span class="tag" aria-hidden="true">
+            GitHub <span class="arrow">↗</span>
+          </span>
+        ) : (
+          <span class="tag internal">Internal</span>
+        )}
       </li>
     ))}
   </ul>
@@ -54,17 +91,19 @@ const projects = (await getCollection("projects"))
     display: grid;
     gap: 4px;
   }
-  .builds {
+  .features {
     display: grid;
     gap: 16px;
   }
   .build {
     position: relative;
+    min-width: 0;
+  }
+  .feature {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    min-width: 0;
-    padding: 24px 26px 28px;
+    gap: 6px;
+    padding: 12px 12px 28px;
     border-radius: var(--radius-lg);
     background: var(--surface);
     transition:
@@ -72,19 +111,57 @@ const projects = (await getCollection("projects"))
       box-shadow var(--duration-state) var(--ease-out),
       transform var(--duration-state) var(--ease-out);
   }
-  .build.linked:hover,
-  .build.linked:focus-within {
+  .feature > :not(:global(picture)) {
+    margin-inline: 16px;
+  }
+  .feature:hover,
+  .feature:focus-within {
     background: var(--raised);
     box-shadow:
       0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent),
       0 24px 48px -28px color-mix(in oklab, var(--ink) 40%, transparent);
   }
-  /* The tag sits beside the name's first line, so a name that wraps keeps it at the top. */
+  .feature :global(picture) {
+    overflow: clip;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+  }
+  .feature :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top left;
+  }
+  .caption {
+    color: var(--ink-2);
+    font-size: 17px;
+    text-wrap: pretty;
+  }
   .build-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
+  }
+  h3 {
+    font: inherit;
+  }
+  .others {
+    margin-top: 24px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 16px;
+    padding-block: 14px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .row .meta {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .row .name {
+    font-size: 24px;
   }
   .name {
     display: inline-flex;
@@ -118,6 +195,7 @@ const projects = (await getCollection("projects"))
   }
   .tag {
     flex: none;
+    align-self: start;
     margin-top: 10px;
     padding: 3px 10px;
     border-radius: var(--radius-pill);
@@ -140,8 +218,8 @@ const projects = (await getCollection("projects"))
     transition: transform var(--duration-state) var(--ease-out);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .build.linked:hover,
-    .build.linked:focus-within {
+    .feature:hover,
+    .feature:focus-within {
       transform: translateY(-3px);
     }
     .build.linked:hover .tag .arrow,
@@ -149,15 +227,23 @@ const projects = (await getCollection("projects"))
       transform: translate(2px, -2px);
     }
   }
-  @media (min-width: 640px) {
-    .builds {
+  @media (min-width: 800px) {
+    .features {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    /* YADA leads on its own row and the workshop's long title takes the last, so the four builds
-       between them pair up. */
-    .build:first-child,
-    .build:last-child {
-      grid-column: 1 / -1;
+    .row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 88px;
+      gap: 0 32px;
+      padding-block: 14px;
+    }
+    .row .meta {
+      grid-column: 2;
+      grid-row: 1;
+      padding-top: 10px;
+    }
+    .row .tag {
+      justify-self: end;
+      align-self: start;
     }
   }
   @media (min-width: 760px) {
@@ -179,22 +265,6 @@ const projects = (await getCollection("projects"))
     }
     .home-posts :global(.post:not(:first-child)) {
       grid-column: 2;
-    }
-  }
-  /* The two database-operations agents share the first row, the three search and agent-state
-     samples the second, and the workshop the third. */
-  @media (min-width: 1160px) {
-    .builds {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-    .build {
-      grid-column: span 2;
-    }
-    .builds > .build:nth-child(-n + 2) {
-      grid-column: span 3;
-    }
-    .builds > .build:last-child {
-      grid-column: 1 / -1;
     }
   }
 </style>

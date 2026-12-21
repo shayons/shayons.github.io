@@ -84,6 +84,31 @@
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+  /* Phones show one button. The three choices are stacked: the checked one is visible, and the
+     next one lies on top of it unseen, so each tap moves on to the next theme. Screen readers
+     and keyboards still get the full group. */
+  @media (max-width: 799px) {
+    .theme-picker {
+      padding: 0;
+    }
+    .theme-picker:not([hidden]) {
+      display: inline-grid;
+    }
+    label {
+      grid-area: 1 / 1;
+    }
+    label:not(:has(input:checked)) svg {
+      opacity: 0;
+    }
+    label:has(input:checked) {
+      background: transparent;
+      box-shadow: none;
+    }
+    label:has(input:checked) + label,
+    .theme-picker:has(label:last-child input:checked) label:nth-of-type(1) {
+      z-index: 1;
+    }
+  }
   @media print {
     .theme-picker:not([hidden]) {
       display: none;

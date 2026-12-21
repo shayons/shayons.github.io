@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { newestFirst } from "@/lib/dates.mjs";
-import { caseStudies, posts, talks } from "./support";
+import { caseStudies, casePaths, posts, talks } from "./support";
 
 test.describe("home hero", () => {
   test.beforeEach(async ({ page }) => {
@@ -102,53 +102,53 @@ for (const viewport of [
 }
 
 test.describe("selected work", () => {
-  test("lists five engagements in order with the three-part structure", async ({ page }) => {
+  test("links five engagements in order to their own pages", async ({ page }) => {
     await page.goto("/");
     const studies = page.locator("#work article");
     await expect(studies).toHaveCount(5);
     await expect(studies.first().locator(".industry")).toHaveText("Global media company");
     await expect(studies.last().locator(".industry")).toHaveText("Global bank");
-    for (const term of ["Challenge", "Approach", "Result"]) {
-      await expect(page.locator("#work dt", { hasText: term })).toHaveCount(5);
-    }
-  });
-
-  test("a card opens to show its full story and closes again", async ({ page }) => {
-    await page.goto("/");
-    const card = page.locator("#work article").first();
-    const challenge = card.locator("dd").first();
-    await expect(challenge).toBeHidden();
-    await card.locator("summary").click();
-    await expect(challenge).toBeVisible();
-    await card.locator("summary").click();
-    await expect(challenge).toBeHidden();
-  });
-
-  test("names no customers and links only to write-ups the site lists", async ({ page }) => {
-    await page.goto("/");
-    const text = await page.locator("#work").innerText();
-    expect(text).not.toMatch(/\b(Netflix|Ring)\b/);
-    const hrefs = await page
-      .locator("#work a")
+    const hrefs = await studies
+      .getByRole("link")
       .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
-    const expected = [...caseStudies]
-      .sort((a, b) => a.order - b.order)
-      .flatMap((study) => posts.filter((post) => post.id === study.writeUp))
-      .map((post) => post.url);
-    expect(expected.length).toBeGreaterThan(0);
-    expect(hrefs).toEqual(expected);
+    expect(hrefs).toEqual(casePaths);
+  });
+
+  test("the whole card opens the case study", async ({ page }) => {
+    await page.goto("/");
+    const card = page.locator("#work article").nth(1);
+    await card.locator(".figure").click();
+    await expect(page).toHaveURL(casePaths[1]);
   });
 });
 
+test.describe("case study pages", () => {
+  for (const [index, study] of [...caseStudies].sort((a, b) => a.order - b.order).entries()) {
+    test(`${study.id} tells its story and names no customer`, async ({ page }) => {
+      await page.goto(casePaths[index]);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(study.headline);
+      await expect(page.locator(".story h2")).toHaveText(["Challenge", "Approach", "Result"]);
+      expect(await page.locator("main").innerText()).not.toMatch(/\b(Netflix|Ring)\b/);
+      const expected = posts.filter((post) => post.id === study.writeUp).map((post) => post.url);
+      const links = page.locator(".story a");
+      await expect(links).toHaveCount(expected.length);
+      if (expected.length) await expect(links).toHaveAttribute("href", expected[0]);
+      await expect(page.locator(".next a")).toHaveAttribute(
+        "href",
+        casePaths[(index + 1) % casePaths.length],
+      );
+    });
+  }
+});
+
 test.describe("on stage", () => {
-  test("shows the five newest sessions, oldest first, and links to all of them", async ({
-    page,
-  }) => {
+  test("leads with the first pick, then the five newest other sessions", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#on-stage .talk h3")).toHaveText(
-      newestFirst(talks)
+    const featured = talks.find((talk) => talk.startHere === 1);
+    await expect(page.locator("#on-stage .featured h3")).toHaveText(featured!.title);
+    await expect(page.locator("#on-stage .talk h4")).toHaveText(
+      newestFirst(talks.filter((talk) => talk !== featured))
         .slice(0, 5)
-        .reverse()
         .map((talk) => talk.title),
     );
     const all = page
@@ -168,25 +168,20 @@ test.describe("writing, builds, and contact", () => {
     );
   });
 
-  test("lists the internal build first, then the public repositories", async ({ page }) => {
+  test("shows two builds with screenshots, then the rest as rows", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#builds .builds .name")).toHaveText([
+    await expect(page.locator("#builds .features .name")).toHaveText(["AgentEats", "Meridian"]);
+    for (const image of await page.locator("#builds .features img").all()) {
+      await expect(image).toHaveAttribute("alt", /\w{4,}/);
+    }
+    await expect(page.locator("#builds .others .name")).toHaveText([
       "YADA",
-      "AgentEats",
       "Pellier",
       "Mosaic",
-      "Meridian",
       "Build Agentic AI Applications with pgvector on Amazon Aurora PostgreSQL",
     ]);
-    await expect(page.locator("#builds .builds span.name")).toHaveText(["YADA"]);
-    await expect(page.locator("#builds .builds .tag")).toHaveText([
-      "Internal",
-      "GitHub ↗",
-      "GitHub ↗",
-      "GitHub ↗",
-      "GitHub ↗",
-      "GitHub ↗",
-    ]);
+    await expect(page.locator("#builds span.name")).toHaveText(["YADA"]);
+    await expect(page.locator("#builds .tag.internal")).toHaveCount(1);
   });
 
   test("offers both email addresses as mail links", async ({ page }) => {

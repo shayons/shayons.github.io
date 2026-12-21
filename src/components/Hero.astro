@@ -9,42 +9,43 @@ const postCount = (await getCollection("posts")).length;
 
 <section class="hero container" aria-labelledby="hero-title">
   <div class="hero-main">
-    <div class="copy">
-      <h1 id="hero-title" data-reveal="load" style="--reveal-index: 0">
-        <span>Agents, retrieval, evals</span>{" "}
-        <span>
-          and <em>PostgreSQL.</em>
-        </span>
-      </h1>
-      <p class="lede" data-reveal="load" style="--reveal-index: 1">
-        I’m Shayon, a Principal Solutions Architect and agentic AI tech lead at AWS.
-      </p>
-      <p class="links" data-reveal="load" style="--reveal-index: 2">
-        <a class="primary-link" href="/#work">
-          Selected work
-        </a>
-        <a href="/#contact">Get in touch</a>
-      </p>
-    </div>
+    <h1 id="hero-title" data-reveal="load" style="--reveal-index: 0">
+      <span>Agents, retrieval, evals</span>{" "}
+      <span>
+        and <em>PostgreSQL.</em>
+      </span>
+    </h1>
     <figure data-zoom>
       <Picture
         src={portrait}
         formats={["avif", "webp"]}
-        widths={[420, 840]}
-        sizes="(min-width: 1440px) 360px, (min-width: 1152px) 25vw, (min-width: 900px) 288px, 128px"
+        widths={[192, 420, 840]}
+        sizes="(min-width: 1440px) 360px, (min-width: 1152px) 25vw, (min-width: 900px) 288px, 96px"
         alt="Portrait of Shayon Sanyal"
         loading="eager"
         fetchpriority="high"
       />
     </figure>
-    <p class="bio-copy" data-reveal="scroll">
-      My work spans PostgreSQL retrieval over 100–200 billion embeddings, semantic data layers with
-      the LLM at the edges and determinism in the core, and DBA agents that act only with human
-      approval and verify every change they make. For 16 years, I’ve worked alongside engineers and
-      executives to ship systems their teams can operate, extend, and own. I’ve given{" "}
-      <a href="/talks/">{talkCount} talks and workshops</a> and written{" "}
-      <a href="/blog/">{postCount} posts for AWS blogs</a>.
+    <p class="lede" data-reveal="load" style="--reveal-index: 1">
+      I’m Shayon, a Principal Solutions Architect and agentic AI tech lead at AWS.
     </p>
+    <div class="rest">
+      <p class="proof" data-reveal="load" style="--reveal-index: 2">
+        I work on PostgreSQL retrieval over <strong>100–200 billion embeddings</strong>, and on
+        agents that act only with human approval and <strong>verify every change</strong> they make.
+      </p>
+      <p class="links" data-reveal="load" style="--reveal-index: 3">
+        <a class="primary-link" href="/#work">
+          Selected work
+        </a>
+        <a href="/#contact">Get in touch</a>
+      </p>
+      <p class="bio-copy" data-reveal="scroll">
+        For 16 years, I’ve worked alongside engineers and executives to ship systems their teams can
+        operate, extend, and own. I’ve given <a href="/talks/">{talkCount} talks and workshops</a>{" "}
+        and written <a href="/blog/">{postCount} posts for AWS blogs</a>.
+      </p>
+    </div>
   </div>
 </section>
 
@@ -54,11 +55,13 @@ const postCount = (await getCollection("posts")).length;
   }
   .hero-main {
     display: grid;
-    gap: 32px;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 24px 20px;
     align-items: center;
   }
-  .copy {
-    min-width: 0;
+  h1,
+  .rest {
+    grid-column: 1 / -1;
   }
   h1 {
     font-family: var(--font-serif);
@@ -76,11 +79,21 @@ const postCount = (await getCollection("posts")).length;
   }
   .lede {
     max-width: 41ch;
-    margin-top: 26px;
     font-size: clamp(18px, 1.6vw, 21px);
     line-height: 1.6;
     color: var(--ink-2);
     text-wrap: pretty;
+  }
+  .proof {
+    max-width: 46ch;
+    color: var(--ink-2);
+    font-size: clamp(18px, 1.6vw, 21px);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .proof strong {
+    color: var(--ink);
+    font-weight: 600;
   }
   .links {
     display: flex;
@@ -123,13 +136,7 @@ const postCount = (await getCollection("posts")).length;
       transform: scale(0.97);
     }
   }
-  figure {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
   figure :global(picture) {
-    flex: 0 0 128px;
     overflow: clip;
     border-radius: var(--radius-md);
   }
@@ -141,23 +148,35 @@ const postCount = (await getCollection("posts")).length;
   }
   .bio-copy {
     max-width: var(--measure);
+    margin-top: 36px;
     color: var(--ink-2);
     font-size: 16px;
     line-height: 1.7;
     text-wrap: pretty;
   }
   @media (min-width: 900px) {
-    /* The bio joins the copy column under the buttons, and the portrait column grows with the
-       screen, so the portrait reaches down beside the bio instead of ending a row above it. */
+    /* The portrait gets its own column beside all of the copy, and grows with the screen. The
+       last row takes the spare height, so the copy keeps its own rhythm. */
     .hero-main {
       grid-template-columns: minmax(0, 1fr) clamp(288px, 25vw, 360px);
+      grid-template-rows: auto auto 1fr;
       align-items: start;
-      gap: clamp(32px, 4vw, 56px) clamp(40px, 5vw, 72px);
+      gap: 0 clamp(40px, 5vw, 72px);
+    }
+    h1,
+    .lede,
+    .rest {
+      grid-column: 1;
+    }
+    .lede {
+      margin-top: 26px;
+    }
+    .rest {
+      margin-top: 12px;
     }
     figure {
-      display: block;
       grid-column: 2;
-      grid-row: 1 / span 2;
+      grid-row: 1 / span 3;
     }
     .bio-copy {
       font-size: 17px;

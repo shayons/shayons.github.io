@@ -54,6 +54,20 @@ describe("data files", () => {
   });
 });
 
+describe("curated picks", () => {
+  it("start-here talks are ranked 1 to 3 and each has something to open", async () => {
+    const picks = (await load("talks")).filter((talk) => talk.startHere);
+    assert.deepEqual(picks.map((talk) => talk.startHere).sort(), [1, 2, 3]);
+    for (const talk of picks) assert.ok(Object.keys(talk.links).length > 0, talk.id);
+  });
+
+  it("every case study has a figure or a diagram to lead its card", async () => {
+    for (const study of await load("case-studies")) {
+      assert.ok(study.figure ?? study.diagram, study.id);
+    }
+  });
+});
+
 const validCase = {
   id: "x",
   order: 1,

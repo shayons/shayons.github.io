@@ -1,37 +1,45 @@
 [
   {
-    "id": "yada",
+    "id": "agenteats",
     "order": 1,
+    "name": "AgentEats",
+    "description": "Eval-driven agent skills for Aurora PostgreSQL incidents: frozen rubrics, paired agent trials, calibrated graders, and proof the customer recovered.",
+    "url": "https://github.com/aws-samples/sample-eval-driven-agent-skills-for-aurora-postgresql",
+    "image": {
+      "alt": "AgentEats evaluation screen: with the skill the agent passed 7 of 7 checks, without it 3 of 7.",
+      "caption": "Same agent, same incident: 7 of 7 checks with the skill, 3 of 7 without."
+    }
+  },
+  {
+    "id": "meridian",
+    "order": 2,
+    "name": "Meridian",
+    "description": "Durable agent state: Aurora checkpoints, MCP, AgentCore, LangGraph, and a live recovery path.",
+    "url": "https://github.com/aws-samples/sample-stateful-agentic-ai-workflows-aurora-mcp-agentcore",
+    "image": {
+      "alt": "Meridian recovery desk: a canceled JFK to Tokyo trip, with four completed steps from finding alternatives to verifying the receipt.",
+      "caption": "The session stopped. The saved plan resumed from Aurora."
+    }
+  },
+  {
+    "id": "yada",
+    "order": 3,
     "name": "YADA",
     "description": "A multi-agent DBA: fleet monitoring, next-best actions, human-approved writes, post-change verification, and a full audit trail."
   },
   {
-    "id": "agenteats",
-    "order": 2,
-    "name": "AgentEats",
-    "description": "Eval-driven agent skills for Aurora PostgreSQL incidents: frozen rubrics, paired agent trials, calibrated graders, and proof the customer recovered.",
-    "url": "https://github.com/aws-samples/sample-eval-driven-agent-skills-for-aurora-postgresql"
-  },
-  {
     "id": "pellier",
-    "order": 3,
+    "order": 4,
     "name": "Pellier",
     "description": "Agentic search concierge on Aurora PostgreSQL: pgvector, hybrid retrieval, Strands specialists, and Bedrock AgentCore.",
     "url": "https://github.com/aws-samples/sample-pellier-agentic-search-apg"
   },
   {
     "id": "mosaic",
-    "order": 4,
+    "order": 5,
     "name": "Mosaic",
     "description": "Production-shaped hybrid search over a 500k-product catalog: full-text, trigram, HNSW, RRF, and rerank.",
     "url": "https://github.com/aws-samples/sample-agentic-hybrid-retrieval-aurora-postgresql"
-  },
-  {
-    "id": "meridian",
-    "order": 5,
-    "name": "Meridian",
-    "description": "Durable agent state: Aurora checkpoints, MCP, AgentCore, LangGraph, and a live recovery path.",
-    "url": "https://github.com/aws-samples/sample-stateful-agentic-ai-workflows-aurora-mcp-agentcore"
   },
   {
     "id": "pgvector-workshop",

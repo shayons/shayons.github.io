@@ -8,7 +8,8 @@ import {
   groupByYear,
   isUpcoming,
   newestFirst,
-  newestPerTitle,
+  groupByEvent,
+  groupByTitle,
 } from "./dates.mjs";
 
 const items = [
@@ -33,35 +34,49 @@ describe("newestFirst", () => {
   });
 });
 
-describe("newestPerTitle", () => {
+describe("groupByTitle", () => {
   const talks = [
-    { id: "a", date: "2026-04-22", title: "X" },
-    { id: "b", date: "2026-10-20", title: "X" },
+    { id: "a", date: "2026-04-22", title: "Agentic search" },
+    { id: "b", date: "2026-10-20", title: "agentic Search" },
     { id: "c", date: "2026-04-21", title: "Y" },
+    { id: "d", date: "2025-04-21", title: "Agentic search" },
   ];
 
-  it("keeps only the newest entry per title, newest first", () => {
+  it("keeps the newest delivery and folds the earlier ones under it", () => {
     assert.deepEqual(
-      newestPerTitle(talks).map((talk) => talk.id),
-      ["b", "c"],
-    );
-  });
-
-  it("keeps different titles that share a date", () => {
-    const sameDay = [
-      { id: "p", date: "2026-05-01", title: "X" },
-      { id: "q", date: "2026-05-01", title: "Y" },
-    ];
-    assert.deepEqual(
-      newestPerTitle(sameDay).map((talk) => talk.id),
-      ["p", "q"],
+      groupByTitle(talks).map((talk) => [talk.id, talk.earlier.map((e) => e.id)]),
+      [
+        ["b", ["a", "d"]],
+        ["c", []],
+      ],
     );
   });
 
   it("does not mutate its input", () => {
-    const copy = talks.map((talk) => ({ ...talk }));
-    newestPerTitle(talks);
+    const copy = structuredClone(talks);
+    groupByTitle(talks);
     assert.deepEqual(talks, copy);
+  });
+});
+
+describe("groupByEvent", () => {
+  it("separates the same event held in two places and puts the newest first", () => {
+    const talks = [
+      { id: "a", date: "2026-06-03", event: "Summit", location: "Toronto" },
+      { id: "b", date: "2026-06-17", event: "Summit", location: "New York" },
+      { id: "c", date: "2026-06-17", event: "Summit", location: "New York" },
+    ];
+    assert.deepEqual(
+      groupByEvent(talks).map((group) => [group.location, group.entries.map((e) => e.id)]),
+      [
+        ["New York", ["b", "c"]],
+        ["Toronto", ["a"]],
+      ],
+    );
+  });
+
+  it("returns no groups for no talks", () => {
+    assert.deepEqual(groupByEvent([]), []);
   });
 });
 

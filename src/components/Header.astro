@@ -19,7 +19,7 @@ const currentHref = current === "talks" || current === "blog" ? CURRENT_HREF[cur
     <nav aria-label="Primary">
       <ul class="nav-list" role="list">
         {NAV.map((item) => (
-          <li>
+          <li class:list={{ "wide-only": item.label === "Contact" }}>
             <a href={item.href} aria-current={item.href === currentHref ? "page" : undefined}>
               {item.label}
             </a>
@@ -34,19 +34,10 @@ const currentHref = current === "talks" || current === "blog" ? CURRENT_HREF[cur
 <style>
   .bar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 12px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: 12px;
     align-items: center;
-    justify-content: space-between;
-    padding-block: 12px;
-  }
-  nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-  .bar :global(.theme-picker) {
-    grid-column: 2;
-    grid-row: 1;
+    padding-block: 10px;
   }
   .wordmark {
     display: inline-flex;
@@ -60,8 +51,7 @@ const currentHref = current === "talks" || current === "blog" ? CURRENT_HREF[cur
   }
   .nav-list {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0 16px;
+    gap: 0 14px;
     font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 500;
@@ -123,25 +113,32 @@ const currentHref = current === "talks" || current === "blog" ? CURRENT_HREF[cur
   }
   @media (min-width: 800px) {
     .bar {
-      grid-template-columns: auto minmax(0, 1fr) auto;
       column-gap: 32px;
-    }
-    nav {
-      grid-column: 2;
-      grid-row: 1;
-      justify-self: end;
-    }
-    .bar :global(.theme-picker) {
-      grid-column: 3;
     }
     .nav-list {
       gap: 0 24px;
       font-size: 15px;
     }
   }
-  @media (max-width: 400px) {
+  /* Phones keep the header to one row. Contact stays one tap away in the hero. */
+  @media (max-width: 479px) {
     .wordmark {
       font-size: 19px;
+    }
+    .wide-only {
+      display: none;
+    }
+  }
+  @media (max-width: 359px) {
+    .bar {
+      column-gap: 4px;
+    }
+    .wordmark {
+      font-size: 17px;
+    }
+    .nav-list {
+      gap: 0 10px;
+      font-size: 13px;
     }
   }
 </style>

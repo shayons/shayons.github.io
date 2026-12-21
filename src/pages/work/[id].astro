@@ -1,0 +1,196 @@
+---
+import { getCollection } from "astro:content";
+import Diagram from "@/components/Diagram.astro";
+import Title from "@/components/Title.astro";
+import Base from "@/layouts/Base.astro";
+
+export async function getStaticPaths() {
+  const studies = (await getCollection("caseStudies"))
+    .map((entry) => entry.data)
+    .sort((a, b) => a.order - b.order);
+  const posts = new Map((await getCollection("posts")).map((entry) => [entry.data.id, entry.data]));
+  return studies.map((study, index) => {
+    const writeUp = study.writeUp ? posts.get(study.writeUp) : undefined;
+    if (study.writeUp && !writeUp) {
+      throw new Error(
+        `Case study "${study.id}" cites write-up "${study.writeUp}", which src/data/posts.json does not list.`,
+      );
+    }
+    const next = studies[(index + 1) % studies.length];
+    return { params: { id: study.id }, props: { study, writeUp, next } };
+  });
+}
+
+const { study, writeUp, next } = Astro.props;
+const rows = study.metrics.length;
+const PARTS = [
+  { title: "Challenge", text: study.challenge },
+  { title: "Approach", text: study.action },
+  { title: "Result", text: study.result },
+];
+---
+
+<Base title={`${study.headline} | Shayon Sanyal`} description={study.result}>
+  <article class="container page">
+    <header class="head" data-reveal="load">
+      <a class="back" href="/#work">
+        <span aria-hidden="true">←</span> Selected work
+      </a>
+      <h1>
+        <Title text={study.headline} />
+      </h1>
+      <p class="industry">{study.industry}</p>
+    </header>
+    {study.diagram && <Diagram kind={study.diagram} />}
+    <div class="body">
+      {/* The key results print the way psql prints a one-column query: the column name centred
+          over a rule, one row per result, then the row count. */}
+      <div class="result">
+        <span class="column" aria-hidden="true">
+          key_results
+        </span>
+        <ul class="metrics" role="list" aria-label="Key results">
+          {study.metrics.map((metric) => (
+            <li>{metric}</li>
+          ))}
+        </ul>
+        <span class="row-count" aria-hidden="true">
+          ({rows} {rows === 1 ? "row" : "rows"})
+        </span>
+      </div>
+      <div class="story">
+        {PARTS.map((part) => (
+          <section aria-labelledby={part.title.toLowerCase()}>
+            <h2 id={part.title.toLowerCase()}>{part.title}</h2>
+            <p>{part.text}</p>
+          </section>
+        ))}
+        {writeUp && (
+          <a class="write-up" href={writeUp.url}>
+            Read the public write-up on the{" "}
+            <span class="keep-together">
+              {writeUp.publication} <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        )}
+      </div>
+    </div>
+    <nav class="next" aria-label="Next case study">
+      <a href={`/work/${next.id}/`}>
+        <span class="meta">Next</span>
+        <span class="next-title">
+          <Title text={next.headline} /> <span aria-hidden="true">→</span>
+        </span>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(24px, 4vw, 56px);
+  }
+  .head {
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+  .back {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 550;
+    text-decoration: none;
+  }
+  h1 {
+    max-width: 22ch;
+    margin-top: 16px;
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 5vw, 68px);
+    font-weight: 450;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .industry {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 17px;
+  }
+  .body {
+    display: grid;
+    gap: 40px;
+    margin-top: clamp(36px, 4.5vw, 64px);
+  }
+  .result {
+    display: grid;
+    align-self: start;
+    width: fit-content;
+    max-width: 100%;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .column {
+    padding-inline: 1ch;
+    border-bottom: 1px solid color-mix(in oklab, var(--muted) 45%, transparent);
+    color: var(--muted);
+    text-align: center;
+  }
+  /* A row that wraps indents its continuation, so it never reads as a second row. */
+  .metrics li {
+    padding-inline: 3ch 1ch;
+    text-indent: -2ch;
+    text-wrap: pretty;
+  }
+  .row-count {
+    color: var(--muted);
+  }
+  .story {
+    display: grid;
+    gap: 32px;
+    justify-items: start;
+  }
+  h2 {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 450;
+    letter-spacing: -0.015em;
+  }
+  .story p {
+    max-width: 62ch;
+    margin-top: 8px;
+    color: var(--ink-2);
+    font-size: 18px;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .write-up {
+    padding-block: 12px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .next {
+    margin-top: var(--section-space);
+    border-top: 1px solid var(--line);
+  }
+  .next a {
+    display: grid;
+    gap: 6px;
+    padding-block: 28px;
+    text-decoration: none;
+  }
+  .next-title {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 2.6vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  @media (min-width: 900px) {
+    .body {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(40px, 5vw, 72px);
+    }
+  }
+</style>

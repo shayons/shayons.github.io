@@ -30,6 +30,8 @@ export const talkSchema = z.strictObject({
     .string()
     .regex(/^[A-Z]{3}\d{3}$/)
     .optional(),
+  // Places a session in the "Start here" set on /talks/. The first one also leads On stage.
+  startHere: z.number().int().min(1).max(3).optional(),
   links: z.strictObject({
     video: httpsUrl.optional(),
     page: httpsUrl.optional(),
@@ -45,6 +47,9 @@ export const postSchema = z.strictObject({
   url: httpsUrl,
 });
 
+/** @type {["retrieval", "latency", "pipeline"]} */
+export const DIAGRAMS = ["retrieval", "latency", "pipeline"];
+
 export const caseStudySchema = z.strictObject({
   id,
   order: z.number().int().positive(),
@@ -54,6 +59,9 @@ export const caseStudySchema = z.strictObject({
   action: copy,
   result: copy,
   metrics: z.array(copy).min(1).max(3),
+  // The one number a card leads with. A study without one shows its diagram instead.
+  figure: z.strictObject({ lead: copy.optional(), value: copy, label: copy }).optional(),
+  diagram: z.enum(DIAGRAMS).optional(),
   writeUp: id.optional(),
 });
 
@@ -63,4 +71,6 @@ export const projectSchema = z.strictObject({
   name: copy,
   description: copy,
   url: httpsUrl.optional(),
+  // A build with an image gets a large card; its file is src/assets/builds/<id>.jpg.
+  image: z.strictObject({ alt: copy, caption: copy }).optional(),
 });

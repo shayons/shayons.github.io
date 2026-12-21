@@ -20,18 +20,38 @@ export function newestFirst(items) {
 }
 
 /**
- * Keeps the newest entry for each exact title, so repeat deliveries of one talk appear once.
+ * Folds repeat deliveries of a talk into its newest one, matching titles without regard to case.
  * @template {{id: string, date: string, title: string}} T
  * @param {T[]} items Entries with ISO `YYYY-MM-DD` dates and titles.
- * @returns {T[]} A new array in newestFirst order; the input is not mutated.
+ * @returns {(T & {earlier: T[]})[]} One entry per title, newest first, each with its earlier
+ *   deliveries, also newest first; the input is not mutated.
  */
-export function newestPerTitle(items) {
-  const seen = new Set();
-  return newestFirst(items).filter((item) => {
-    if (seen.has(item.title)) return false;
-    seen.add(item.title);
-    return true;
-  });
+export function groupByTitle(items) {
+  const groups = new Map();
+  for (const item of newestFirst(items)) {
+    const key = item.title.toLowerCase();
+    if (groups.has(key)) groups.get(key).earlier.push(item);
+    else groups.set(key, { ...item, earlier: [] });
+  }
+  return [...groups.values()];
+}
+
+/**
+ * Groups entries by event and location, newest event first, entries sorted with newestFirst.
+ * @template {{id: string, date: string, event: string, location: string}} T
+ * @param {T[]} items Entries with ISO `YYYY-MM-DD` dates.
+ * @returns {{event: string, location: string, entries: T[]}[]} One group per event.
+ */
+export function groupByEvent(items) {
+  const groups = new Map();
+  for (const item of newestFirst(items)) {
+    const key = `${item.event}, ${item.location}`;
+    if (!groups.has(key)) {
+      groups.set(key, { event: item.event, location: item.location, entries: [] });
+    }
+    groups.get(key).entries.push(item);
+  }
+  return [...groups.values()];
 }
 
 /**

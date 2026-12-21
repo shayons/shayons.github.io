@@ -21,8 +21,8 @@ for (const width of [768, 1024]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     for (const [description, supporting] of [
-      [".study h3", ".study .metrics"],
-      [".talk h3", ".talk .how"],
+      [".study h3", ".study .figure"],
+      [".talk h4", ".talk .how"],
     ]) {
       const main = await page.locator(description).first().boundingBox();
       const details = await page.locator(supporting).first().boundingBox();
@@ -37,13 +37,30 @@ test("nav, hero, and contact links are at least 44px tall on a phone", async ({ 
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/");
   const selector =
-    '.wordmark, nav[aria-label="Primary"] a, .hero .links a, #contact .emails a, #contact .socials a, #builds .builds a.name';
+    '.wordmark, nav[aria-label="Primary"] a:visible, .hero .links a, #contact .emails a, #contact .socials a, #builds a.name';
   const heights = await page
     .locator(selector)
     .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height));
-  expect(heights).toHaveLength(17);
+  expect(heights).toHaveLength(16);
   for (const height of heights) expect(height).toBeGreaterThanOrEqual(44);
 });
+
+for (const width of [320, 390, 768, 1100, 1440]) {
+  test(`case study figures fit inside their cards at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const spills = await page.locator(".study").evaluateAll((cards) =>
+      cards.flatMap((card) => {
+        const value = card.querySelector(".value");
+        if (!value) return [];
+        const edge = card.getBoundingClientRect().right - 16;
+        return value.getBoundingClientRect().right > edge ? [value.textContent] : [];
+      }),
+    );
+    expect(spills).toEqual([]);
+  });
+}
 
 test.describe("sticky header on wide screens", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
