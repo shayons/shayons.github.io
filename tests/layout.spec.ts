@@ -50,10 +50,15 @@ test.describe("sticky header on wide screens", () => {
 
   test("stays in view and leaves anchor targets uncovered", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
+    // A body font that arrives after the jump can rewrap the hero bio by a line, which moves
+    // #work up by that line. The fonts load first so the check measures the settled page.
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
     for (const hash of ["#work", "#on-stage-title", "#builds-title", "#contact"]) {
       await page.goto(`/${hash}`);
       const header = await page.locator(".site-header").boundingBox();
       const target = await page.locator(hash).boundingBox();
+      expect(await page.evaluate(() => scrollY), `${hash}: scrolled`).toBeGreaterThan(0);
       expect(header?.y, `${hash}: header top`).toBe(0);
       expect(target?.y ?? 0, `${hash}: target top`).toBeGreaterThanOrEqual(header?.height ?? 0);
     }
