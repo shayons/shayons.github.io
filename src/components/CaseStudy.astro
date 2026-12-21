@@ -127,9 +127,12 @@ const rows = study.metrics.length;
   /* The key results print the way psql prints a one-column query: the column name centred
      over a rule, one row per result, then the row count. The block is as wide as its
      longest row, and rows wrap on narrow cards. */
+  /* The results and the toggle sit at the foot of the card, so cards in a row line up their
+     results and any spare height falls under the heading instead of above the toggle. */
   .result {
     display: grid;
     width: fit-content;
+    margin-top: auto;
     max-width: 100%;
     padding-top: 4px;
     font-family: var(--font-mono);
@@ -159,7 +162,6 @@ const rows = study.metrics.length;
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    margin-top: auto;
     padding-top: 8px;
     font-size: 14px;
     font-weight: 600;
