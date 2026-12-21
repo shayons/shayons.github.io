@@ -147,8 +147,8 @@ const postCount = (await getCollection("posts")).length;
     text-wrap: pretty;
   }
   @media (min-width: 900px) {
-    /* The bio joins the copy column under the buttons, and the portrait grows with the screen
-       until it reaches the bio, so no empty half row sits under the portrait. */
+    /* The bio joins the copy column under the buttons, and the portrait column grows with the
+       screen, so the portrait reaches down beside the bio instead of ending a row above it. */
     .hero-main {
       grid-template-columns: minmax(0, 1fr) clamp(288px, 25vw, 360px);
       align-items: start;
