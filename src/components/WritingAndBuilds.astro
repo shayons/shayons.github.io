@@ -149,7 +149,10 @@ const projects = (await getCollection("projects"))
     .builds {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .build:first-child:nth-last-child(odd) {
+    /* YADA leads on its own row and the workshop's long title takes the last, so the four builds
+       between them pair up. */
+    .build:first-child,
+    .build:last-child {
       grid-column: 1 / -1;
     }
   }
@@ -174,8 +177,8 @@ const projects = (await getCollection("projects"))
       grid-column: 2;
     }
   }
-  /* Five builds: the two database-operations agents share the first row, the three search and
-     agent-state samples the second. */
+  /* The two database-operations agents share the first row, the three search and agent-state
+     samples the second, and the workshop the third. */
   @media (min-width: 1160px) {
     .builds {
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -185,6 +188,9 @@ const projects = (await getCollection("projects"))
     }
     .builds > .build:nth-child(-n + 2) {
       grid-column: span 3;
+    }
+    .builds > .build:last-child {
+      grid-column: 1 / -1;
     }
   }
 </style>

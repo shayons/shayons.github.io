@@ -41,7 +41,7 @@ test("nav, hero, and contact links are at least 44px tall on a phone", async ({ 
   const heights = await page
     .locator(selector)
     .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height));
-  expect(heights).toHaveLength(16);
+  expect(heights).toHaveLength(17);
   for (const height of heights) expect(height).toBeGreaterThanOrEqual(44);
 });
 

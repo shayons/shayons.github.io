@@ -32,5 +32,12 @@
     "name": "Meridian",
     "description": "Durable agent state: Aurora checkpoints, MCP, AgentCore, LangGraph, and a live recovery path.",
     "url": "https://github.com/aws-samples/sample-stateful-agentic-ai-workflows-aurora-mcp-agentcore"
+  },
+  {
+    "id": "pgvector-workshop",
+    "order": 6,
+    "name": "Build Agentic AI Applications with pgvector on Amazon Aurora PostgreSQL",
+    "description": "Six labs in four hours: pgvector search, agentic RAG, Aurora ML, MCP, Valkey caching and memory, and a Strands multi-agent capstone.",
+    "url": "https://github.com/aws-samples/aurora-postgresql-pgvector"
   }
 ]

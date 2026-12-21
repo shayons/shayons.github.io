@@ -173,10 +173,12 @@ test.describe("writing, builds, and contact", () => {
       "Pellier",
       "Mosaic",
       "Meridian",
+      "Build Agentic AI Applications with pgvector on Amazon Aurora PostgreSQL",
     ]);
     await expect(page.locator("#builds .builds span.name")).toHaveText(["YADA"]);
     await expect(page.locator("#builds .builds .tag")).toHaveText([
       "Internal",
+      "GitHub ↗",
       "GitHub ↗",
       "GitHub ↗",
       "GitHub ↗",
