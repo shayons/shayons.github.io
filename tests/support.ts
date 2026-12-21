@@ -15,6 +15,13 @@ export const talks = load<TalkData>("talks");
 export const posts = load<PostData>("posts");
 export const caseStudies = load<CaseStudyData>("case-studies");
 
+// A fixed sample of the site's own words, long enough for letter widths to average out.
+export const sampleText = [
+  ...talks.map((talk) => talk.title),
+  ...posts.map((post) => post.title),
+  ...caseStudies.map((study) => study.headline),
+].join(" ");
+
 export const casePaths = [...caseStudies]
   .sort((a, b) => a.order - b.order)
   .map((study) => `/work/${study.id}/`);
