@@ -117,7 +117,8 @@ test.describe("selected work", () => {
   test("the whole card opens the case study", async ({ page }) => {
     await page.goto("/");
     const card = page.locator("#work article").nth(1);
-    await card.locator(".figure").click();
+    const box = await card.boundingBox();
+    await card.click({ position: { x: box!.width - 24, y: box!.height - 24 } });
     await expect(page).toHaveURL(casePaths[1]);
   });
 });

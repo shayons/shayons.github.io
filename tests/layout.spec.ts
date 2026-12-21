@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { PAGES, WIDTHS } from "./support";
+import { casePaths, PAGES, WIDTHS } from "./support";
 
 for (const path of PAGES) {
   for (const width of WIDTHS) {
@@ -15,7 +15,9 @@ for (const path of PAGES) {
   }
 }
 
-for (const path of PAGES) {
+// The width ratio is an average over a page's own words, and a case study has too few of them to
+// average out. Those pages use the same fonts, so the longer pages cover them.
+for (const path of PAGES.filter((page) => !casePaths.includes(page))) {
   test(`${path} sets its body text in a fallback with Inter Tight's metrics`, async ({ page }) => {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
