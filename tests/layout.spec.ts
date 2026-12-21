@@ -19,6 +19,9 @@ for (const path of PAGES) {
   test(`${path} sets its body text in a fallback with Inter Tight's metrics`, async ({ page }) => {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(
+      /^"Inter Tight Variable", "Inter Tight Fallback",/,
+    );
     const weights = await page.evaluate(async () => {
       const used = new Set(
         [...document.querySelectorAll("body *")]
