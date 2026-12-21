@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { casePaths, PAGES, WIDTHS } from "./support";
+import { PAGES, sampleText, WIDTHS } from "./support";
 
 for (const path of PAGES) {
   for (const width of WIDTHS) {
@@ -15,22 +15,19 @@ for (const path of PAGES) {
   }
 }
 
-// The width ratio is an average over a page's own words, and a case study has too few of them to
-// average out. Those pages use the same fonts, so the longer pages cover them.
-for (const path of PAGES.filter((page) => !casePaths.includes(page))) {
+for (const path of PAGES) {
   test(`${path} sets its body text in a fallback with Inter Tight's metrics`, async ({ page }) => {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(
       /^"Inter Tight Variable", "Inter Tight Fallback",/,
     );
-    const weights = await page.evaluate(async () => {
+    const weights = await page.evaluate(async (text) => {
       const used = new Set(
         [...document.querySelectorAll("body *")]
           .filter((element) => getComputedStyle(element).fontFamily.startsWith('"Inter Tight'))
           .map((element) => getComputedStyle(element).fontWeight),
       );
-      const text = document.body.innerText.replace(/\s+/g, " ");
       const probe = document.createElement("span");
       probe.style.cssText = "position: absolute; white-space: nowrap; visibility: hidden";
       probe.textContent = text;
@@ -55,19 +52,18 @@ for (const path of PAGES.filter((page) => !casePaths.includes(page))) {
         results.push({ weight, font, fallback });
       }
       return results;
-    });
+    }, sampleText);
     expect(weights.length).toBeGreaterThan(0);
     for (const { weight, font, fallback } of weights) {
-      expect(Math.abs(fallback.width / font.width - 1), `${path} width at ${weight}`).toBeLessThan(
-        0.01,
-      );
-      expect(Math.abs(fallback.ascent - font.ascent), `${path} ascent at ${weight}`).toBeLessThan(
-        3,
-      );
-      expect(
-        Math.abs(fallback.descent - font.descent),
-        `${path} descent at ${weight}`,
-      ).toBeLessThan(3);
+      expect
+        .soft(Math.abs(fallback.width / font.width - 1), `${path} width at ${weight}`)
+        .toBeLessThan(0.01);
+      expect
+        .soft(Math.abs(fallback.ascent - font.ascent), `${path} ascent at ${weight}`)
+        .toBeLessThan(3);
+      expect
+        .soft(Math.abs(fallback.descent - font.descent), `${path} descent at ${weight}`)
+        .toBeLessThan(3);
     }
   });
 }
