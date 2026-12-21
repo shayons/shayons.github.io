@@ -25,7 +25,7 @@ databases. Talks, writing, and code live at **[shayons.github.io](https://shayon
   [billion-scale vectors with S3 Vectors and Aurora PostgreSQL](https://aws.amazon.com/blogs/database/query-billion-scale-vectors-with-sql-integrating-amazon-s3-vectors-and-aurora-postgresql/).
   [All writing](https://shayons.github.io/blog/)
 - **Production work.** [Case studies](https://shayons.github.io/#work) on large migrations,
-  retrieval at 100B+ embeddings, and multi-region PostgreSQL design.
+  retrieval over 100–200B embeddings, and multi-region PostgreSQL design.
 
 ## Contact
 
