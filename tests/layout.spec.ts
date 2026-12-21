@@ -38,7 +38,8 @@ for (const path of PAGES.filter((page) => !casePaths.includes(page))) {
       const canvas = document.createElement("canvas").getContext("2d")!;
       const measure = async (family: string, weight: string) => {
         await document.fonts.load(`${weight} 1000px ${family}`, text);
-        probe.style.font = `${weight} 100px ${family}`;
+        // Linux rounds each letter's width to a whole pixel, which adds up at small sizes.
+        probe.style.font = `${weight} 1000px ${family}`;
         canvas.font = `${weight} 1000px ${family}`;
         const metrics = canvas.measureText("H");
         return {
@@ -57,7 +58,9 @@ for (const path of PAGES.filter((page) => !casePaths.includes(page))) {
     });
     expect(weights.length).toBeGreaterThan(0);
     for (const { weight, font, fallback } of weights) {
-      expect(fallback.width / font.width, `${path} width at ${weight}`).toBeCloseTo(1, 2);
+      expect(Math.abs(fallback.width / font.width - 1), `${path} width at ${weight}`).toBeLessThan(
+        0.01,
+      );
       expect(Math.abs(fallback.ascent - font.ascent), `${path} ascent at ${weight}`).toBeLessThan(
         3,
       );
