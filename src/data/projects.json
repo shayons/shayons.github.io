@@ -6,7 +6,7 @@
     "description": "Eval-driven agent skills for Aurora PostgreSQL incidents: frozen rubrics, paired agent trials, calibrated graders, and proof the customer recovered.",
     "url": "https://github.com/aws-samples/sample-eval-driven-agent-skills-for-aurora-postgresql",
     "image": {
-      "alt": "AgentEats evaluation screen: with the skill the agent passed 7 of 7 checks, without it 3 of 7.",
+      "alt": "AgentEats score grid in dark mode: with the skill the agent passed 7 of 7 checks, without it 3 of 7. Four checks flipped to Pass.",
       "caption": "Same agent, same incident: 7 of 7 checks with the skill, 3 of 7 without."
     }
   },
@@ -17,8 +17,8 @@
     "description": "Durable agent state: Aurora checkpoints, MCP, AgentCore, LangGraph, and a live recovery path.",
     "url": "https://github.com/aws-samples/sample-stateful-agentic-ai-workflows-aurora-mcp-agentcore",
     "image": {
-      "alt": "Meridian recovery desk: a canceled JFK to Tokyo trip, with four completed steps from finding alternatives to verifying the receipt.",
-      "caption": "The session stopped. The saved plan resumed from Aurora."
+      "alt": "Meridian journey record in dark mode: worker interrupted, session stopped mid-run, saved plan resumed and completed from the saved step.",
+      "caption": "A worker stopped mid-run. The saved plan resumed from Aurora."
     }
   },
   {
