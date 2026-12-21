@@ -10,9 +10,11 @@ const { study } = Astro.props;
 ---
 
 <article class="study">
-  <h3 data-reveal="scroll" style="--reveal-step: 0">
+  <h3>
     <a href={`/work/${study.id}/`}>
-      <Title text={study.headline} />
+      <span class="headline" data-reveal="scroll" style="--reveal-step: 0">
+        <Title text={study.headline} />
+      </span>
     </a>
   </h3>
   <p class="industry" data-reveal="scroll" style="--reveal-step: 1">
@@ -71,12 +73,18 @@ const { study } = Astro.props;
   h3 a {
     text-decoration: none;
   }
-  /* The whole card is the link target; the headline stays the accessible link text. */
+  /* The whole card is the link target; the headline stays the accessible link text. The reveal
+     runs on a span inside the link, because an animated transform on the heading would shrink
+     this overlay to the heading. */
   h3 a::after {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 1;
     border-radius: var(--radius-lg);
+  }
+  .headline {
+    display: block;
   }
   h3 a:focus-visible {
     outline: none;

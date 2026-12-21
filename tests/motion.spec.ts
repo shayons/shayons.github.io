@@ -183,7 +183,7 @@ test("timed reveal: a block waits until it is 100px into view, then plays once",
   await page.goto("/");
   test.skip(!(await usesTriggers(page)), "this browser reveals on a scroll-linked timeline");
   const row = page.locator("#work article").first();
-  const who = row.locator("h3");
+  const who = row.locator(".headline");
   expect(await poseWithTopInView(who, 40)).toMatchObject({ opacity: 0, rise: 16 });
   expect((await poseWithTopInView(who, 160)).opacity).toBeLessThan(0.9);
   // The reveal must still be perceptible after the reader stops scrolling.
@@ -215,7 +215,7 @@ test("scroll-linked reveal: blocks play out where the reader is looking", async 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   test.skip(await usesTriggers(page), "this browser plays timed reveals");
-  const column = page.locator("#work article").first().locator("h3");
+  const column = page.locator("#work article").first().locator(".headline");
   expect((await poseWithTopInView(column, 40)).opacity).toBeLessThan(0.35);
   const midway = await poseWithTopInView(column, 110);
   expect(midway.opacity).toBeGreaterThan(0.3);
