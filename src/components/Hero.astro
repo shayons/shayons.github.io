@@ -31,21 +31,21 @@ const postCount = (await getCollection("posts")).length;
         src={portrait}
         formats={["avif", "webp"]}
         widths={[420, 840]}
-        sizes="(min-width: 900px) 288px, 128px"
+        sizes="(min-width: 1440px) 360px, (min-width: 1152px) 25vw, (min-width: 900px) 288px, 128px"
         alt="Portrait of Shayon Sanyal"
         loading="eager"
         fetchpriority="high"
       />
     </figure>
+    <p class="bio-copy" data-reveal="scroll">
+      My work spans PostgreSQL retrieval over 100–200 billion embeddings, semantic data layers with
+      the LLM at the edges and determinism in the core, and DBA agents that act only with human
+      approval and verify every change they make. For 16 years, I’ve worked alongside engineers and
+      executives to ship systems their teams can operate, extend, and own. I’ve given{" "}
+      <a href="/talks/">{talkCount} talks and workshops</a> and written{" "}
+      <a href="/blog/">{postCount} posts for AWS blogs</a>.
+    </p>
   </div>
-  <p class="bio-copy" data-reveal="scroll">
-    My work spans PostgreSQL retrieval over 100–200 billion embeddings, semantic data layers with
-    the LLM at the edges and determinism in the core, and DBA agents that act only with human
-    approval and verify every change they make. For 16 years, I’ve worked alongside engineers and
-    executives to ship systems their teams can operate, extend, and own. I’ve given{" "}
-    <a href="/talks/">{talkCount} talks and workshops</a> and written{" "}
-    <a href="/blog/">{postCount} posts for AWS blogs</a>.
-  </p>
 </section>
 
 <style>
@@ -141,19 +141,26 @@ const postCount = (await getCollection("posts")).length;
   }
   .bio-copy {
     max-width: var(--measure);
-    margin-top: clamp(32px, 4vw, 56px);
     color: var(--ink-2);
     font-size: 16px;
     line-height: 1.7;
     text-wrap: pretty;
   }
   @media (min-width: 900px) {
+    /* The bio joins the copy column under the buttons, and the portrait grows with the screen
+       until it reaches the bio, so no empty half row sits under the portrait. */
     .hero-main {
-      grid-template-columns: minmax(0, 1fr) 288px;
-      gap: clamp(40px, 5vw, 72px);
+      grid-template-columns: minmax(0, 1fr) clamp(288px, 25vw, 360px);
+      align-items: start;
+      gap: clamp(32px, 4vw, 56px) clamp(40px, 5vw, 72px);
     }
     figure {
       display: block;
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    .bio-copy {
+      font-size: 17px;
     }
     figure :global(picture) {
       border-radius: var(--radius-lg);
