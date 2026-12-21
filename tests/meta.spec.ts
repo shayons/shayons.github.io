@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { PAGES } from "./support";
 
 function pngSize(file: URL) {
   const bytes = readFileSync(file);
@@ -20,6 +21,29 @@ test("the home page declares canonical, Open Graph, and card metadata", async ({
     "content",
     "summary_large_image",
   );
+});
+
+test("only the home page carries Person data, linking the profiles it shows", async ({ page }) => {
+  for (const path of PAGES) {
+    await page.goto(path);
+    const blocks = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluateAll((scripts) => scripts.map((script) => JSON.parse(script.textContent ?? "")));
+    if (path !== "/") {
+      expect(blocks, path).toEqual([]);
+      continue;
+    }
+    const profiles = await page
+      .locator("#contact .socials a")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    expect(blocks).toHaveLength(1);
+    expect(blocks[0]).toMatchObject({
+      "@type": "Person",
+      name: "Shayon Sanyal",
+      url: "https://shayons.github.io",
+    });
+    expect(blocks[0].sameAs).toEqual(profiles);
+  }
 });
 
 test("the social card is served and is 1200 by 630", async ({ request }) => {
