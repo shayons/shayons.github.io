@@ -8,10 +8,21 @@ const BANNED = [
 ];
 
 const LINK_ATTRIBUTE = /\s(?:href|src)="([^"]+)"/g;
+const STRUCTURED_DATA = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/;
 const THEME_SCRIPT = readFileSync(
   new URL("../src/scripts/theme.js", import.meta.url),
   "utf8",
 ).trim();
+
+function isJson(source) {
+  try {
+    JSON.parse(source);
+    return true;
+  } catch {
+    // Not JSON, so the block stays in the page and is reported as a script tag.
+    return false;
+  }
+}
 
 function stripCode(html) {
   return html.replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<script[\s\S]*?<\/script>/gi, " ");
@@ -110,13 +121,19 @@ async function checkPage(distDir, file, readCached) {
     /<script id="color-theme-controller">([\s\S]*?)<\/script>/,
     (tag, source) => (source.trim() === THEME_SCRIPT ? "" : tag),
   );
-  if (countScriptTags(withoutTheme) > 0) messages.push("<script> tag in page");
+  // Allow one JSON-LD block as well. Browsers never run it, and it must parse as JSON, so it
+  // cannot carry code.
+  const withoutData = withoutTheme.replace(STRUCTURED_DATA, (tag, source) =>
+    isJson(source) ? "" : tag,
+  );
+  if (countScriptTags(withoutData) > 0) messages.push("<script> tag in page");
   messages.push(...(await checkLinks(distDir, html, readCached)));
   return messages.map((message) => ({ file, message }));
 }
 
 /**
- * Runs every build-output check: no JavaScript assets, only the approved theme script, no banned characters,
+ * Runs every build-output check: no JavaScript assets, only the approved theme script and one
+ * JSON-LD block, no banned characters,
  * and every internal link resolves to a file (and to its #fragment when one is given).
  * @param {string} distDir Build output directory.
  * @returns {Promise<{file: string, message: string}[]>} Problems found; empty when clean.

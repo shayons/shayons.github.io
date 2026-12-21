@@ -68,6 +68,45 @@ describe("theme script allowance", () => {
   }
 });
 
+describe("structured data allowance", () => {
+  let dist;
+  let controller;
+
+  before(async () => {
+    dist = await mkdtemp(path.join(tmpdir(), "data-dist-checks-"));
+    const source = await readFile(new URL("../src/scripts/theme.js", import.meta.url), "utf8");
+    controller = `<script id="color-theme-controller">${source}</script>`;
+  });
+
+  after(async () => {
+    await rm(dist, { recursive: true, force: true });
+  });
+
+  const data = '<script type="application/ld+json">{"@type":"Person"}</script>';
+
+  it("allows one JSON-LD block beside the theme controller", async () => {
+    await writeFile(path.join(dist, "index.html"), controller + data);
+    assert.deepEqual(await checkDist(dist), []);
+  });
+
+  for (const [variant, block] of [
+    ["a second block", data + data],
+    ["a block that is not JSON", '<script type="application/ld+json">alert(1)</script>'],
+    [
+      "a block with a src",
+      '<script type="application/ld+json" src="https://example.com/x.json"></script>',
+    ],
+  ]) {
+    it(`rejects ${variant}`, async () => {
+      await writeFile(path.join(dist, "index.html"), controller + block);
+      assert.deepEqual(
+        (await checkDist(dist)).map((problem) => problem.message),
+        ["<script> tag in page"],
+      );
+    });
+  }
+});
+
 describe("internalTargets", () => {
   it("returns root-relative href and src values only", () => {
     const html =

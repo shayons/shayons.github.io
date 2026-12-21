@@ -9,7 +9,7 @@ import "@/styles/base.css";
 import "@/styles/motion.css";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
-import { SITE } from "@/lib/site";
+import { SITE, SOCIALS } from "@/lib/site";
 import themeScript from "@/scripts/theme.js?raw";
 
 interface Props {
@@ -27,6 +27,17 @@ const {
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const ogImage = new URL(SITE.ogImage, SITE.url).href;
+// Structured data that lets search engines tie the home page to the same person's profiles.
+// Escaping "<" keeps the serialized JSON from closing its script element early.
+const person = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: SITE.url,
+  jobTitle: SITE.jobTitle,
+  worksFor: { "@type": "Organization", name: SITE.employer },
+  sameAs: SOCIALS.map((social) => social.href),
+}).replaceAll("<", "\\u003c");
 ---
 
 <!doctype html>
@@ -59,6 +70,7 @@ const ogImage = new URL(SITE.ogImage, SITE.url).href;
     />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline id="color-theme-controller" set:html={themeScript}></script>
+    {current === "home" && <script is:inline type="application/ld+json" set:html={person} />}
   </head>
   <body>
     <a class="skip-link" href="#main">

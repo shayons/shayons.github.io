@@ -5,6 +5,8 @@ export const SITE = {
   description:
     "Shayon Sanyal, Principal Solutions Architect and agentic AI tech lead at AWS, in New York. Agents, retrieval, evals and PostgreSQL, built for production.",
   ogImage: "/og.png",
+  jobTitle: "Principal Solutions Architect",
+  employer: "AWS",
 } as const;
 
 export const NAV = [
