@@ -15,6 +15,58 @@ for (const path of PAGES) {
   }
 }
 
+for (const path of PAGES) {
+  test(`${path} sets its body text in a fallback with Inter Tight's metrics`, async ({ page }) => {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(
+      /^"Inter Tight Variable", "Inter Tight Fallback",/,
+    );
+    const weights = await page.evaluate(async () => {
+      const used = new Set(
+        [...document.querySelectorAll("body *")]
+          .filter((element) => getComputedStyle(element).fontFamily.startsWith('"Inter Tight'))
+          .map((element) => getComputedStyle(element).fontWeight),
+      );
+      const text = document.body.innerText.replace(/\s+/g, " ");
+      const probe = document.createElement("span");
+      probe.style.cssText = "position: absolute; white-space: nowrap; visibility: hidden";
+      probe.textContent = text;
+      document.body.append(probe);
+      const canvas = document.createElement("canvas").getContext("2d")!;
+      const measure = async (family: string, weight: string) => {
+        await document.fonts.load(`${weight} 1000px ${family}`, text);
+        probe.style.font = `${weight} 100px ${family}`;
+        canvas.font = `${weight} 1000px ${family}`;
+        const metrics = canvas.measureText("H");
+        return {
+          width: probe.getBoundingClientRect().width,
+          ascent: metrics.fontBoundingBoxAscent,
+          descent: metrics.fontBoundingBoxDescent,
+        };
+      };
+      const results = [];
+      for (const weight of used) {
+        const font = await measure('"Inter Tight Variable"', weight);
+        const fallback = await measure('"Inter Tight Fallback"', weight);
+        results.push({ weight, font, fallback });
+      }
+      return results;
+    });
+    expect(weights.length).toBeGreaterThan(0);
+    for (const { weight, font, fallback } of weights) {
+      expect(fallback.width / font.width, `${path} width at ${weight}`).toBeCloseTo(1, 2);
+      expect(Math.abs(fallback.ascent - font.ascent), `${path} ascent at ${weight}`).toBeLessThan(
+        3,
+      );
+      expect(
+        Math.abs(fallback.descent - font.descent),
+        `${path} descent at ${weight}`,
+      ).toBeLessThan(3);
+    }
+  });
+}
+
 for (const width of [768, 1024]) {
   test(`results and session links stay with their descriptions at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

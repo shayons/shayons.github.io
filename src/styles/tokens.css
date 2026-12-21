@@ -1,3 +1,44 @@
+/* Arial, or Liberation Sans where Arial is missing, scaled to Inter Tight's width at each weight
+   the site uses, so text wraps the same before and after Inter Tight loads and nothing moves.
+   Each size-adjust is Inter Tight's width over Arial's across the text of every page, and the
+   overrides give Inter Tight's ascent (0.969em) and descent (0.241em) once that scale applies. */
+@font-face {
+  font-family: "Inter Tight Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 400;
+  size-adjust: 95.7%;
+  ascent-override: 101.3%;
+  descent-override: 25.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Tight Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 500;
+  size-adjust: 97.9%;
+  ascent-override: 99%;
+  descent-override: 24.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Tight Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 550;
+  size-adjust: 99%;
+  ascent-override: 97.9%;
+  descent-override: 24.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Tight Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 600;
+  size-adjust: 100.1%;
+  ascent-override: 96.8%;
+  descent-override: 24.1%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #000000);
@@ -9,7 +50,8 @@
   --raised: light-dark(#ffffff, #27242a);
   --accent: light-dark(#8a1c2b, #e08792);
   --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter Tight Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans:
+    "Inter Tight Variable", "Inter Tight Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --container: 1280px;
   --gutter: clamp(20px, 4vw, 48px);
