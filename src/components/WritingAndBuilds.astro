@@ -79,16 +79,18 @@ const projects = (await getCollection("projects"))
       0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent),
       0 24px 48px -28px color-mix(in oklab, var(--ink) 40%, transparent);
   }
+  /* The tag sits beside the name's first line, so a name that wraps keeps it at the top. */
   .build-head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
   }
   .name {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     min-height: 44px;
+    padding-top: calc((44px - 1.2em) / 2);
     font-family: var(--font-serif);
     font-size: 28px;
     font-weight: 450;
@@ -116,6 +118,7 @@ const projects = (await getCollection("projects"))
   }
   .tag {
     flex: none;
+    margin-top: 10px;
     padding: 3px 10px;
     border-radius: var(--radius-pill);
     font-size: 12px;
@@ -128,6 +131,7 @@ const projects = (await getCollection("projects"))
     background: color-mix(in oklab, var(--muted) 12%, transparent);
   }
   .build .meta {
+    max-width: 68ch;
     font-size: 15px;
     line-height: 1.6;
   }
