@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 const exact = /^\d+\.\d+\.\d+$/;
@@ -24,5 +24,29 @@ describe("Node version", () => {
       nvmrc,
       `Node ${process.versions.node} is running, but .nvmrc pins ${nvmrc}. Run \`nvm install\`.`,
     );
+  });
+});
+
+describe("GitHub Actions", () => {
+  const workflows = new URL("../.github/workflows/", import.meta.url);
+  const steps = readdirSync(workflows)
+    .filter((name) => name.endsWith(".yml"))
+    .flatMap((name) =>
+      [...readFileSync(new URL(name, workflows), "utf8").matchAll(/uses:\s*(.+)/g)].map(
+        ([, action]) => ({ name, action: action.trim() }),
+      ),
+    );
+
+  it("finds the workflow steps it checks", () => {
+    assert.ok(steps.length > 0);
+  });
+  it("pins every action to a commit, with its exact release beside it", () => {
+    for (const { name, action } of steps) {
+      assert.match(
+        action,
+        /^[\w.-]+\/[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/,
+        `${name}: ${action}`,
+      );
+    }
   });
 });
