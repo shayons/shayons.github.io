@@ -39,7 +39,7 @@ Astro on Node.js 26. Content lives in [src/data](src/data), with schemas in
 [src/content/schemas.mjs](src/content/schemas.mjs).
 
 ```sh
-nvm use && npm ci
+nvm install && npm ci
 npm run dev      # http://localhost:4321
 npm run verify   # format, types, unit tests, build, browser and accessibility tests
 ```

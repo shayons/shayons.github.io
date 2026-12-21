@@ -18,4 +18,11 @@ describe("Node version", () => {
   it("matches .nvmrc in the lockfile, so npm ci and the pin agree", () => {
     assert.equal(lockedEngines?.node, nvmrc);
   });
+  it("runs on the pinned release, so local checks match CI", () => {
+    assert.equal(
+      process.versions.node,
+      nvmrc,
+      `Node ${process.versions.node} is running, but .nvmrc pins ${nvmrc}. Run \`nvm install\`.`,
+    );
+  });
 });
