@@ -5,7 +5,8 @@ import SectionHeading from "./SectionHeading.astro";
 import TalkTimeline from "./TalkTimeline.astro";
 
 const talks = (await getCollection("talks")).map((entry) => entry.data);
-const recent = newestFirst(talks).slice(0, 5);
+// The five newest sessions, oldest first, so time runs left to right along the line.
+const recent = newestFirst(talks).slice(0, 5).reverse();
 ---
 
 <section id="on-stage" class="container on-stage" aria-labelledby="on-stage-title">

@@ -141,11 +141,14 @@ test.describe("selected work", () => {
 });
 
 test.describe("on stage", () => {
-  test("shows the five newest sessions and links to all of them", async ({ page }) => {
+  test("shows the five newest sessions, oldest first, and links to all of them", async ({
+    page,
+  }) => {
     await page.goto("/");
     await expect(page.locator("#on-stage .talk h3")).toHaveText(
       newestFirst(talks)
         .slice(0, 5)
+        .reverse()
         .map((talk) => talk.title),
     );
     const all = page

@@ -9,7 +9,6 @@ interface Props {
 const { talks } = Astro.props;
 const LINK_LABELS = { video: "Video", page: "Session page", code: "Code" } as const;
 
-// Newest first, matching the talks page.
 const items = talks.map((talk) => ({
   talk,
   links: (Object.keys(LINK_LABELS) as Array<keyof typeof LINK_LABELS>).flatMap((key) => {
@@ -70,7 +69,7 @@ const items = talks.map((talk) => ({
     left: calc(var(--dot) / 2 - var(--axis-width) / 2);
     width: var(--axis-width);
     border-radius: var(--radius-pill);
-    background: linear-gradient(to bottom, var(--axis), transparent);
+    background: linear-gradient(to top, var(--axis), transparent);
     transform-origin: top center;
   }
   .talk {
@@ -91,7 +90,7 @@ const items = talks.map((talk) => ({
       background-color var(--duration-state) var(--ease-out),
       transform var(--duration-state) var(--ease-out);
   }
-  .talk:first-child .dot,
+  .talk:last-child .dot,
   .talk:hover .dot,
   .talk:focus-within .dot {
     background: var(--accent);
@@ -166,7 +165,7 @@ const items = talks.map((talk) => ({
       right: 0;
       width: auto;
       height: var(--axis-width);
-      background: linear-gradient(to right, var(--axis), transparent);
+      background: linear-gradient(to left, var(--axis), transparent);
       transform-origin: left center;
     }
     /* Sessions arrive left to right as the line draws through them. */
