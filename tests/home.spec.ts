@@ -37,6 +37,19 @@ test.describe("home hero", () => {
     await expect(picture.locator("img")).toHaveAttribute("alt", "Portrait of Shayon Sanyal");
   });
 
+  for (const width of [1280, 1440, 1920]) {
+    test(`the portrait ends level with the buttons at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/");
+      await page.evaluate(() => document.fonts.ready);
+      const portrait = (await page.locator(".hero picture").boundingBox())!;
+      const buttons = (await page.locator(".hero .links").boundingBox())!;
+      const gap = portrait.y + portrait.height - (buttons.y + buttons.height);
+      expect(Math.abs(gap)).toBeLessThan(20);
+    });
+  }
+
   test("primary nav links use trailing slashes", async ({ page }) => {
     const nav = page.getByRole("navigation", { name: "Primary" });
     const hrefs = await nav

@@ -19,8 +19,8 @@ const postCount = (await getCollection("posts")).length;
       <Picture
         src={portrait}
         formats={["avif", "webp"]}
-        widths={[192, 420, 840]}
-        sizes="(min-width: 1440px) 360px, (min-width: 1152px) 25vw, (min-width: 900px) 288px, 96px"
+        widths={[192, 450, 905]}
+        sizes="(min-width: 1324px) 450px, (min-width: 942px) 34vw, (min-width: 900px) 320px, 96px"
         alt="Portrait of Shayon Sanyal"
         loading="eager"
         fetchpriority="high"
@@ -70,7 +70,7 @@ const postCount = (await getCollection("posts")).length;
   }
   h1 {
     font-family: var(--font-serif);
-    font-size: clamp(44px, 5.4vw, 76px);
+    font-size: clamp(44px, 5.4vw, 71px);
     font-weight: 450;
     line-height: 1.08;
     letter-spacing: -0.035em;
@@ -163,10 +163,11 @@ const postCount = (await getCollection("posts")).length;
     text-wrap: pretty;
   }
   @media (min-width: 900px) {
-    /* The portrait gets its own column beside all of the copy, and grows with the screen. The
+    /* The portrait gets its own column beside all of the copy, and grows with the screen so
+       that it ends level with the buttons. The
        last row takes the spare height, so the copy keeps its own rhythm. */
     .hero-main {
-      grid-template-columns: minmax(0, 1fr) clamp(288px, 25vw, 360px);
+      grid-template-columns: minmax(0, 1fr) clamp(320px, 34vw, 450px);
       grid-template-rows: auto auto 1fr;
       align-items: start;
       gap: 0 clamp(40px, 5vw, 72px);
