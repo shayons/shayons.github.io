@@ -2,7 +2,7 @@
 
 [![Visit Shayon Sanyal’s site. Agents, retrieval, evals and PostgreSQL.](public/og.png)](https://shayons.github.io/)
 
-Principal Solutions Architect and agentic AI tech lead for databases at AWS. I build PostgreSQL
+Principal Solutions Architect and agentic AI tech lead for Databases at AWS. I build PostgreSQL
 retrieval systems that search billions of embeddings and AI agents that help teams operate
 databases. Talks, writing, and code live at **[shayons.github.io](https://shayons.github.io/)**.
 
