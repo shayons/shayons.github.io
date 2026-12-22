@@ -31,8 +31,13 @@ const postCount = (await getCollection("posts")).length;
     </p>
     <div class="rest">
       <p class="proof" data-reveal="load" style="--reveal-index: 2">
-        I work on PostgreSQL retrieval over <strong>100–200 billion embeddings</strong>, and on
-        agents that act only with human approval and <strong>verify every change</strong> they make.
+        I work on what AI agents need from PostgreSQL: hybrid search, semantic data layers, semantic
+        caching and agent memory, with vector search over{" "}
+        <strong>100–200 billion embeddings</strong>.
+      </p>
+      <p class="proof" data-reveal="load" style="--reveal-index: 2">
+        I also build database operations agents that act only with human approval and{" "}
+        <strong>verify every change</strong> they make.
       </p>
       <p class="links" data-reveal="load" style="--reveal-index: 3">
         <a class="primary-link" href="/#work">
@@ -90,6 +95,9 @@ const postCount = (await getCollection("posts")).length;
     font-size: clamp(18px, 1.6vw, 21px);
     line-height: 1.6;
     text-wrap: pretty;
+  }
+  .proof + .proof {
+    margin-top: 12px;
   }
   .proof strong {
     color: var(--ink);
