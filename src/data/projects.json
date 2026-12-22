@@ -17,8 +17,8 @@
     "description": "Durable agent state: Aurora checkpoints, MCP, AgentCore, LangGraph, and a live recovery path.",
     "url": "https://github.com/aws-samples/sample-stateful-agentic-ai-workflows-aurora-mcp-agentcore",
     "image": {
-      "alt": "Meridian journey record in dark mode: worker interrupted, session stopped mid-run, saved plan resumed and completed from the saved step.",
-      "caption": "A worker stopped mid-run. The saved plan resumed from Aurora."
+      "alt": "Meridian travel concierge in dark mode: a Tokyo neighborhood walk matched to the traveler’s saved plan, two more Tokyo trips, and a chat panel.",
+      "caption": "A travel concierge that picks up where it left off."
     }
   },
   {
