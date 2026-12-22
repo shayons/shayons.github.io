@@ -45,7 +45,7 @@
     "description": "Production-shaped hybrid search over 553,911 real products: full-text, trigram, HNSW, RRF, and rerank.",
     "url": "https://github.com/aws-samples/sample-agentic-hybrid-retrieval-aurora-postgresql",
     "image": {
-      "alt": "Mosaic home office scene: a monitor, laptop, and headphones on an oak desk beside a mesh chair.",
+      "alt": "Mosaic home office scene: two monitors, a laptop, and headphones on an oak desk, with a city skyline behind.",
       "caption": "Find out why the right monitor went missing from the results."
     }
   },
