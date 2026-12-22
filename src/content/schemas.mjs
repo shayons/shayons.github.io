@@ -41,12 +41,17 @@ export const talkSchema = z.strictObject({
   photo: z.strictObject({ alt: copy }).optional(),
 });
 
+/** @type {["search", "partitions", "consolidation", "graph"]} */
+export const POST_ART = ["search", "partitions", "consolidation", "graph"];
+
 export const postSchema = z.strictObject({
   id,
   title: copy,
   date: isoDate,
   publication: z.enum(["AWS Database Blog", "AWS Big Data Blog", "AWS Machine Learning Blog"]),
   url: httpsUrl,
+  // The drawing beside the post on the home page; see PostArt.astro.
+  art: z.enum(POST_ART).optional(),
 });
 
 /** @type {["retrieval", "latency", "pipeline"]} */

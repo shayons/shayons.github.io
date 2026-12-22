@@ -252,6 +252,19 @@ test("default motion: the portrait settles as soon as the page scrolls", async (
   expect(await scaleAt(300)).toBeGreaterThan(1.01);
 });
 
+test("default motion: each drawing plays as it arrives and finishes complete", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const lines = page.locator("#writing [data-draw] .link");
+  const offsets = () =>
+    lines.evaluateAll((elements) =>
+      elements.map((element) => parseFloat(getComputedStyle(element).strokeDashoffset)),
+    );
+  expect(new Set(await offsets())).toEqual(new Set([1]));
+  await scrollThrough(page, "/");
+  await expect.poll(async () => new Set(await offsets())).toEqual(new Set([0]));
+});
+
 for (const path of ["/", "/talks/", "/blog/"]) {
   test(`default motion: everything has settled after scrolling through ${path}`, async ({
     page,

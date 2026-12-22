@@ -27,7 +27,7 @@ const others = projects.filter((project) => !project.image);
   </SectionHeading>
   <ul class="home-posts" role="list">
     {posts.map((post) => (
-      <PostRow post={post} />
+      <PostRow post={post} illustrated />
     ))}
   </ul>
 </section>
@@ -90,6 +90,21 @@ const others = projects.filter((project) => !project.image);
   .home-posts {
     display: grid;
     gap: 4px;
+  }
+  /* The newest post leads with its drawing at full width. */
+  .home-posts :global(.post:first-child a:has(.art)) {
+    flex-wrap: wrap;
+  }
+  .home-posts :global(.post:first-child .art) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+  }
+  .home-posts :global(.post:first-child .text) {
+    flex: 1;
+  }
+  .home-posts :global(.post:first-child .art + .text .title) {
+    font-size: clamp(28px, 3vw, 40px);
   }
   .features {
     display: grid;
@@ -256,6 +271,7 @@ const others = projects.filter((project) => !project.image);
       grid-row: 1 / span 3;
     }
     .home-posts :global(.post:first-child a) {
+      align-content: flex-start;
       min-height: 100%;
     }
     .home-posts :global(.post:first-child .title) {

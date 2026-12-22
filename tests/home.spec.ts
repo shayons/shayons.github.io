@@ -170,6 +170,7 @@ test.describe("writing, builds, and contact", () => {
         .slice(0, 4)
         .map((post) => post.title),
     );
+    await expect(page.locator("#writing .post .art svg")).toHaveCount(4);
   });
 
   test("shows two builds with screenshots, then the rest as rows", async ({ page }) => {

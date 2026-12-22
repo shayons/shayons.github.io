@@ -34,6 +34,24 @@
   }
 }
 
+@keyframes line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mark-grow {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
 @keyframes header-frost {
   to {
     background-color: color-mix(in oklab, var(--bg) 74%, transparent);
@@ -81,7 +99,54 @@ a {
     animation-delay: calc(var(--reveal-index, 0) * 90ms);
   }
 
+  /* Drawings act out their idea once: lines run from the start point, then marks land. */
+  [data-draw] .link {
+    stroke-dasharray: 1;
+    animation-name: line-draw;
+  }
+  [data-draw] :is(.strong, .halo) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation-name: mark-grow;
+  }
+  [data-draw] .bar {
+    transform-origin: left center;
+    animation-name: rule-draw;
+  }
+  [data-draw] :is(.link, .strong, .halo, .bar) {
+    animation-fill-mode: both;
+    animation-timing-function: var(--ease-reveal);
+    animation-duration: 700ms;
+  }
+
   @supports (timeline-trigger: --reveal view() cover 100px cover calc(infinity * 1px)) {
+    [data-draw] {
+      timeline-trigger: --draw view() cover 100px cover calc(infinity * 1px);
+      trigger-scope: --draw;
+    }
+
+    [data-draw] :is(.link, .strong, .halo, .bar) {
+      animation-trigger: --draw play-once;
+    }
+
+    [data-draw] .link {
+      animation-delay: calc(300ms + var(--step, 0) * 70ms);
+    }
+
+    [data-draw] .strong {
+      animation-delay: calc(600ms + var(--step, 0) * 70ms);
+    }
+
+    /* The bars fill at a constant speed, so 15 seconds takes 15 times as long as 1. */
+    [data-draw] .bar {
+      animation-duration: 1800ms;
+      animation-timing-function: linear;
+    }
+
+    [data-draw] .after .bar {
+      animation-duration: 120ms;
+    }
+
     /* A gentle, timed entrance continues after scrolling stops. Keep the activation
        range open past the exit: End, anchor links, and restored scroll positions
        must reveal skipped blocks too. A finite range can be jumped over entirely.
@@ -133,6 +198,20 @@ a {
       animation-fill-mode: both;
       animation-timeline: view();
       animation-range: cover 40px cover calc(40px + min(240px, 30vh));
+    }
+  }
+
+  @supports (animation-timeline: view()) and
+    (not (timeline-trigger: --reveal view() cover 100px cover calc(infinity * 1px))) {
+    [data-draw] {
+      view-timeline-name: --draw;
+    }
+
+    [data-draw] :is(.link, .strong, .halo, .bar) {
+      --draw-from: calc(40px + var(--step, 0) * 8px);
+      animation-timing-function: linear;
+      animation-timeline: --draw;
+      animation-range: cover var(--draw-from) cover calc(var(--draw-from) + min(200px, 24vh));
     }
   }
 

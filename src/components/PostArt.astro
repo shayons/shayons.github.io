@@ -1,0 +1,130 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  kind: NonNullable<CollectionEntry<"posts">["data"]["art"]>;
+}
+
+const { kind } = Astro.props;
+
+// A fixed scatter of points, with the seven nearest to the query found by distance.
+const QUERY = { x: 300, y: 128 };
+const points = Array.from({ length: 110 }, (_, i) => ({
+  x: 14 + ((i * 0.7548776662) % 1) * 452,
+  y: 14 + ((i * 0.5698402909) % 1) * 212,
+}));
+const byDistance = points
+  .map((point) => ({ ...point, distance: Math.hypot(point.x - QUERY.x, point.y - QUERY.y) }))
+  .sort((a, b) => a.distance - b.distance);
+const nearest = byDistance.slice(0, 7);
+const others = byDistance.slice(7);
+// The ring falls between the seventh and eighth points, so it holds exactly the matches.
+const reach = (nearest[nearest.length - 1].distance + others[0].distance) / 2;
+
+const CELLS = Array.from({ length: 25 }, (_, i) => ({ x: i % 5, y: Math.floor(i / 5) }));
+const SOURCES = [18, 39, 60, 81, 102];
+const LAYERS = [
+  { y: 28, xs: [36, 84] },
+  { y: 60, xs: [24, 54, 84, 102] },
+  { y: 92, xs: [16, 34, 52, 70, 88, 106] },
+];
+---
+
+{kind === "search" && (
+  <svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {others.map(({ x, y }) => (
+      <circle class="quiet" cx={x} cy={y} r="3" />
+    ))}
+    <circle class="halo" cx={QUERY.x} cy={QUERY.y} r={reach} />
+    {nearest.map(({ x, y }, step) => (
+      <>
+        <line
+          class="link"
+          pathLength="1"
+          style={`--step: ${step}`}
+          x1={QUERY.x}
+          y1={QUERY.y}
+          x2={x}
+          y2={y}
+        />
+        <circle class="strong" style={`--step: ${step}`} cx={x} cy={y} r="4.5" />
+      </>
+    ))}
+    <circle class="query" cx={QUERY.x} cy={QUERY.y} r="7" />
+  </svg>
+)}
+{kind === "partitions" && (
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    {CELLS.map(({ x, y }) => (
+      <rect
+        class={x === 3 && y === 1 ? "strong" : "quiet"}
+        x={18 + x * 17.5}
+        y={18 + y * 17.5}
+        width="14"
+        height="14"
+        rx="3"
+      />
+    ))}
+  </svg>
+)}
+{kind === "consolidation" && (
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    {SOURCES.map((y, step) => (
+      <>
+        <path
+          class="link"
+          pathLength="1"
+          style={`--step: ${step}`}
+          d={`M24 ${y}C58 ${y} 56 60 88 60`}
+        />
+        <circle class="quiet" cx="22" cy={y} r="5" />
+      </>
+    ))}
+    <circle class="strong" style="--step: 4" cx="92" cy="60" r="13" />
+  </svg>
+)}
+{kind === "graph" && (
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    {LAYERS.map(({ y, xs }) => (
+      <>
+        <line class="rail" x1="10" x2="110" y1={y} y2={y} />
+        {xs.map((x) => (
+          <circle class="quiet" cx={x} cy={y} r="4" />
+        ))}
+      </>
+    ))}
+    <path class="link" pathLength="1" d="M36 28H84V60H102L88 92" />
+    <circle class="strong" style="--step: 5" cx="88" cy="92" r="7" />
+  </svg>
+)}
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+  }
+  .quiet {
+    fill: color-mix(in oklab, var(--muted) 50%, transparent);
+  }
+  .rail {
+    stroke: var(--line);
+    stroke-width: 1.5;
+  }
+  .link {
+    stroke: var(--accent);
+    stroke-width: 1.75;
+    stroke-linejoin: round;
+  }
+  .strong {
+    fill: var(--accent);
+  }
+  .halo {
+    fill: color-mix(in oklab, var(--accent) 12%, transparent);
+    stroke: color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+  .query {
+    fill: var(--ink);
+  }
+</style>

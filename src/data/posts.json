@@ -4,28 +4,32 @@
     "title": "Query billion-scale vectors with SQL: Integrating Amazon S3 Vectors and Aurora PostgreSQL",
     "date": "2026-05-08",
     "publication": "AWS Database Blog",
-    "url": "https://aws.amazon.com/blogs/database/query-billion-scale-vectors-with-sql-integrating-amazon-s3-vectors-and-aurora-postgresql/"
+    "url": "https://aws.amazon.com/blogs/database/query-billion-scale-vectors-with-sql-integrating-amazon-s3-vectors-and-aurora-postgresql/",
+    "art": "search"
   },
   {
     "id": "ring-billion-scale-pgvector",
     "title": "Ring’s Billion-Scale Semantic Video Search with Amazon RDS for PostgreSQL and pgvector",
     "date": "2026-04-21",
     "publication": "AWS Database Blog",
-    "url": "https://aws.amazon.com/blogs/database/rings-billion-scale-semantic-video-search-with-amazon-rds-for-postgresql-and-pgvector/"
+    "url": "https://aws.amazon.com/blogs/database/rings-billion-scale-semantic-video-search-with-amazon-rds-for-postgresql-and-pgvector/",
+    "art": "partitions"
   },
   {
     "id": "netflix-aurora-consolidation",
     "title": "Netflix consolidates relational database infrastructure on Amazon Aurora, achieving up to 75% improved performance",
     "date": "2025-11-26",
     "publication": "AWS Database Blog",
-    "url": "https://aws.amazon.com/blogs/database/netflix-consolidates-relational-database-infrastructure-on-amazon-aurora-achieving-up-to-75-improved-performance/"
+    "url": "https://aws.amazon.com/blogs/database/netflix-consolidates-relational-database-infrastructure-on-amazon-aurora-achieving-up-to-75-improved-performance/",
+    "art": "consolidation"
   },
   {
     "id": "pgvector-080-aurora",
     "title": "Supercharging vector search performance and relevance with pgvector 0.8.0 on Amazon Aurora PostgreSQL",
     "date": "2025-05-28",
     "publication": "AWS Database Blog",
-    "url": "https://aws.amazon.com/blogs/database/supercharging-vector-search-performance-and-relevance-with-pgvector-0-8-0-on-amazon-aurora-postgresql/"
+    "url": "https://aws.amazon.com/blogs/database/supercharging-vector-search-performance-and-relevance-with-pgvector-0-8-0-on-amazon-aurora-postgresql/",
+    "art": "graph"
   },
   {
     "id": "fundapps-babelfish-migration",

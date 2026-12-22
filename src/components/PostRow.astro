@@ -1,16 +1,24 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { formatMonth } from "@/lib/dates.mjs";
+import PostArt from "./PostArt.astro";
 
 interface Props {
   post: CollectionEntry<"posts">["data"];
+  illustrated?: boolean;
 }
 
-const { post } = Astro.props;
+const { post, illustrated = false } = Astro.props;
+const art = illustrated ? post.art : undefined;
 ---
 
 <li class="post" data-reveal="scroll">
   <a class="soft-row" href={post.url}>
+    {art && (
+      <span class="art" data-draw>
+        <PostArt kind={art} />
+      </span>
+    )}
     <span class="text">
       <span class="title">{post.title}</span>
       <span class="meta">
@@ -37,6 +45,15 @@ const { post } = Astro.props;
     flex-direction: column;
     gap: 12px;
     min-width: 0;
+    margin-right: auto;
+  }
+  .art {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    overflow: clip;
+    border-radius: var(--radius-md);
+    background: var(--surface);
   }
   .title {
     font-family: var(--font-serif);
@@ -45,6 +62,16 @@ const { post } = Astro.props;
     line-height: 1.3;
     text-wrap: balance;
     transition: color var(--duration-state) var(--ease-out);
+  }
+  @media (max-width: 599px) {
+    .art {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+    }
+    .art + .text .title {
+      font-size: 21px;
+    }
   }
   .meta {
     font-size: 13px;
@@ -64,6 +91,12 @@ const { post } = Astro.props;
     color: var(--accent);
   }
   @media (prefers-reduced-motion: no-preference) {
+    .art :global(:is(.strong, .halo)) {
+      transition: scale var(--duration-state) var(--ease-out);
+    }
+    .post a:is(:hover, :focus-visible) .art :global(:is(.strong, .halo)) {
+      scale: 1.18;
+    }
     .post a:hover .arrow,
     .post a:focus-visible .arrow {
       transform: translate(3px, -3px);
