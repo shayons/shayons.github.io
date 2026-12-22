@@ -37,6 +37,8 @@ export const talkSchema = z.strictObject({
     page: httpsUrl.optional(),
     code: httpsUrl.optional(),
   }),
+  // A stage photo for the talk that leads On stage; its file is src/assets/talks/<id>.jpg.
+  photo: z.strictObject({ alt: copy }).optional(),
 });
 
 export const postSchema = z.strictObject({

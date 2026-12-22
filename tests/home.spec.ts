@@ -147,6 +147,9 @@ test.describe("on stage", () => {
     await page.goto("/");
     const featured = talks.find((talk) => talk.startHere === 1);
     await expect(page.locator("#on-stage .featured h3")).toHaveText(featured!.title);
+    const photo = page.locator("#on-stage .featured .photo");
+    await expect(photo).toHaveAttribute("href", featured!.links.video!);
+    await expect(photo.locator("img")).toHaveAttribute("alt", featured!.photo!.alt);
     await expect(page.locator("#on-stage .talk h4")).toHaveText(
       newestFirst(talks.filter((talk) => talk !== featured))
         .slice(0, 5)

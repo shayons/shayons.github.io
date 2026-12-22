@@ -2,7 +2,14 @@ import { readFileSync } from "node:fs";
 
 export const WIDTHS = [320, 390, 768, 960, 1024, 1440] as const;
 
-export type TalkData = { id: string; title: string; date: string; startHere?: number };
+export type TalkData = {
+  id: string;
+  title: string;
+  date: string;
+  startHere?: number;
+  links: { video?: string };
+  photo?: { alt: string };
+};
 export type PostData = { id: string; title: string; date: string; url: string };
 export type CaseStudyData = { id: string; order: number; headline: string; writeUp?: string };
 
