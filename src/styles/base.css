@@ -181,3 +181,34 @@ main:focus {
     background: var(--surface);
   }
 }
+
+/* Small drawings: gray for context, the accent for the point being made. */
+.drawing {
+  display: block;
+  fill: none;
+}
+.drawing .quiet {
+  fill: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+.drawing .rail {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.drawing .link {
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+.drawing .strong {
+  fill: var(--accent);
+}
+.drawing .halo {
+  fill: color-mix(in oklab, var(--accent) 12%, transparent);
+  stroke: color-mix(in oklab, var(--accent) 45%, transparent);
+}
+.drawing .query {
+  fill: var(--ink);
+}
+.drawing .strong-fill {
+  fill: var(--accent);
+}

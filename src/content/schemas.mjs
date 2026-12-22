@@ -57,6 +57,9 @@ export const postSchema = z.strictObject({
 /** @type {["retrieval", "latency", "pipeline"]} */
 export const DIAGRAMS = ["retrieval", "latency", "pipeline"];
 
+/** @type {["migration", "regions", "latency", "pipeline", "fleet"]} */
+export const WORK_ART = ["migration", "regions", "latency", "pipeline", "fleet"];
+
 export const caseStudySchema = z.strictObject({
   id,
   order: z.number().int().positive(),
@@ -69,6 +72,8 @@ export const caseStudySchema = z.strictObject({
   // The one number a card leads with. A study without one shows its diagram instead.
   figure: z.strictObject({ lead: copy.optional(), value: copy, label: copy }).optional(),
   diagram: z.enum(DIAGRAMS).optional(),
+  // The small drawing on the study's card; see WorkArt.astro.
+  art: z.enum(WORK_ART).optional(),
   writeUp: id.optional(),
 });
 

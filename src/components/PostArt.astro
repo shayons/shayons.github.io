@@ -31,7 +31,12 @@ const LAYERS = [
 ---
 
 {kind === "search" && (
-  <svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg
+    class="drawing"
+    viewBox="0 0 480 240"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
     {others.map(({ x, y }) => (
       <circle class="quiet" cx={x} cy={y} r="3" />
     ))}
@@ -54,7 +59,7 @@ const LAYERS = [
   </svg>
 )}
 {kind === "partitions" && (
-  <svg viewBox="0 0 120 120" aria-hidden="true">
+  <svg class="drawing" viewBox="0 0 120 120" aria-hidden="true">
     {CELLS.map(({ x, y }) => (
       <rect
         class={x === 3 && y === 1 ? "strong" : "quiet"}
@@ -68,7 +73,7 @@ const LAYERS = [
   </svg>
 )}
 {kind === "consolidation" && (
-  <svg viewBox="0 0 120 120" aria-hidden="true">
+  <svg class="drawing" viewBox="0 0 120 120" aria-hidden="true">
     {SOURCES.map((y, step) => (
       <>
         <path
@@ -84,7 +89,7 @@ const LAYERS = [
   </svg>
 )}
 {kind === "graph" && (
-  <svg viewBox="0 0 120 120" aria-hidden="true">
+  <svg class="drawing" viewBox="0 0 120 120" aria-hidden="true">
     {LAYERS.map(({ y, xs }) => (
       <>
         <line class="rail" x1="10" x2="110" y1={y} y2={y} />
@@ -103,28 +108,5 @@ const LAYERS = [
     display: block;
     width: 100%;
     height: 100%;
-    fill: none;
-  }
-  .quiet {
-    fill: color-mix(in oklab, var(--muted) 50%, transparent);
-  }
-  .rail {
-    stroke: var(--line);
-    stroke-width: 1.5;
-  }
-  .link {
-    stroke: var(--accent);
-    stroke-width: 1.75;
-    stroke-linejoin: round;
-  }
-  .strong {
-    fill: var(--accent);
-  }
-  .halo {
-    fill: color-mix(in oklab, var(--accent) 12%, transparent);
-    stroke: color-mix(in oklab, var(--accent) 45%, transparent);
-  }
-  .query {
-    fill: var(--ink);
   }
 </style>

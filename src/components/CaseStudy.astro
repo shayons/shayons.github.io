@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import Title from "./Title.astro";
+import WorkArt from "./WorkArt.astro";
 
 interface Props {
   study: CollectionEntry<"caseStudies">["data"];
@@ -21,6 +22,11 @@ const { study } = Astro.props;
     {study.industry}
   </p>
   <div class="anchor" data-reveal="scroll" style="--reveal-step: 2">
+    {study.art && (
+      <div data-draw>
+        <WorkArt kind={study.art} />
+      </div>
+    )}
     {study.figure ? (
       <p class="figure">
         {study.figure.lead && <span class="lead">{study.figure.lead} </span>}

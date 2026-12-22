@@ -173,16 +173,19 @@ test.describe("writing, builds, and contact", () => {
     await expect(page.locator("#writing .post .art svg")).toHaveCount(4);
   });
 
-  test("shows two builds with screenshots, then the rest as rows", async ({ page }) => {
+  test("shows four builds with images, then the rest as rows", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("#builds .features .name")).toHaveText(["AgentEats", "Meridian"]);
+    await expect(page.locator("#builds .features .name")).toHaveText([
+      "AgentEats",
+      "Meridian",
+      "Pellier",
+      "Mosaic",
+    ]);
     for (const image of await page.locator("#builds .features img").all()) {
       await expect(image).toHaveAttribute("alt", /\w{4,}/);
     }
     await expect(page.locator("#builds .others .name")).toHaveText([
       "YADA",
-      "Pellier",
-      "Mosaic",
       "Build Agentic AI Applications with pgvector on Amazon Aurora PostgreSQL",
     ]);
     await expect(page.locator("#builds span.name")).toHaveText(["YADA"]);

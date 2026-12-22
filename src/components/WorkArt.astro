@@ -1,0 +1,76 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  kind: NonNullable<CollectionEntry<"caseStudies">["data"]["art"]>;
+}
+
+const { kind } = Astro.props;
+const REGIONS = Array.from({ length: 9 }, (_, i) => 12 + i * 29);
+const STAGES = [12, 84, 156, 228];
+const SOURCES = [6, 17, 28, 39, 50];
+const FLEET = Array.from({ length: 72 }, (_, i) => ({
+  x: 4 + Math.floor(i / 4) * 11 + (i >= 36 ? 60 : 0),
+  y: 11 + (i % 4) * 11,
+}));
+---
+
+<svg class="drawing" viewBox="0 0 260 56" aria-hidden="true">
+  {kind === "migration" && (
+    <>
+      {SOURCES.map((y, step) => (
+        <>
+          <path
+            class="link"
+            pathLength="1"
+            style={`--step: ${step}`}
+            d={`M8 ${y}C90 ${y} 90 28 170 28`}
+          />
+          <circle class="quiet" cx="7" cy={y} r="4" />
+        </>
+      ))}
+      <circle class="strong" style="--step: 4" cx="176" cy="28" r="12" />
+    </>
+  )}
+  {kind === "regions" && (
+    <>
+      <line class="rail" x1="12" x2="244" y1="28" y2="28" />
+      {REGIONS.map((x, step) => (
+        <circle class="strong" style={`--step: ${step}`} cx={x} cy="28" r="8" />
+      ))}
+    </>
+  )}
+  {kind === "latency" && (
+    <>
+      <rect class="bar quiet" x="0" y="12" width="255" height="12" rx="4" />
+      <g class="after">
+        <rect class="bar strong-fill" x="0" y="32" width="17" height="12" rx="4" />
+      </g>
+    </>
+  )}
+  {kind === "pipeline" && (
+    <>
+      <path class="link" pathLength="1" d="M12 28H228" />
+      {STAGES.map((x, step) => (
+        <circle class="strong" style={`--step: ${step * 2}`} cx={x} cy="28" r="9" />
+      ))}
+    </>
+  )}
+  {kind === "fleet" && (
+    <>
+      {FLEET.map(({ x, y }) => (
+        <circle class="quiet" cx={x} cy={y} r="3.2" />
+      ))}
+      <path class="link" pathLength="1" d="M106 28H146" />
+      <circle class="strong" cx="104" cy="28" r="5" />
+      <circle class="strong" style="--step: 5" cx="148" cy="28" r="5" />
+    </>
+  )}
+</svg>
+
+<style>
+  svg {
+    width: min(260px, 100%);
+    height: auto;
+  }
+</style>

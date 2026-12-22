@@ -13,7 +13,8 @@
       "lead": "Up to",
       "value": "75%",
       "label": "faster responses"
-    }
+    },
+    "art": "migration"
   },
   {
     "id": "consumer-devices-retrieval",
@@ -22,14 +23,19 @@
     "headline": "Retrieval architecture for semantic video search",
     "challenge": "Search 100–200B embeddings, growing about 2B a day, across 9 AWS Regions.",
     "action": "Advised on the production vector architecture and its operational tradeoffs.",
-    "result": "In production on PostgreSQL and pgvector at about 150 TB, built and run by the customer’s teams.",
-    "metrics": ["100–200B embeddings", "About 150 TB across 9 Regions"],
+    "result": "In production on PostgreSQL and pgvector at about 150 TB, built and run by the customer’s teams. 95% of searches finish in about 600 ms, against a two-second target.",
+    "metrics": [
+      "100–200B embeddings",
+      "About 150 TB across 9 Regions",
+      "95% of searches in about 600 ms"
+    ],
     "writeUp": "ring-billion-scale-pgvector",
     "figure": {
       "value": "100–200B",
       "label": "embeddings, across 9 AWS Regions"
     },
-    "diagram": "retrieval"
+    "diagram": "retrieval",
+    "art": "regions"
   },
   {
     "id": "construction-ai-search",
@@ -45,7 +51,8 @@
       "value": "1s",
       "label": "per search, down from over 15 seconds"
     },
-    "diagram": "latency"
+    "diagram": "latency",
+    "art": "latency"
   },
   {
     "id": "enterprise-software-semantic-layer",
@@ -60,7 +67,8 @@
       "Evals before architecture",
       "Documented handoff"
     ],
-    "diagram": "pipeline"
+    "diagram": "pipeline",
+    "art": "pipeline"
   },
   {
     "id": "global-bank-adoption",
@@ -78,6 +86,7 @@
     "figure": {
       "value": "Thousands",
       "label": "of PostgreSQL instances"
-    }
+    },
+    "art": "fleet"
   }
 ]

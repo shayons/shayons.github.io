@@ -18,7 +18,7 @@
     "url": "https://github.com/aws-samples/sample-stateful-agentic-ai-workflows-aurora-mcp-agentcore",
     "image": {
       "alt": "Meridian travel concierge in dark mode: a Tokyo neighborhood walk matched to the traveler’s saved plan, two more Tokyo trips, and a chat panel.",
-      "caption": "A travel concierge that picks up where it left off."
+      "caption": "When a reply is lost, the restart finds the same hold, not a second one."
     }
   },
   {
@@ -32,14 +32,22 @@
     "order": 4,
     "name": "Pellier",
     "description": "Agentic search concierge on Aurora PostgreSQL: pgvector, hybrid retrieval, Strands specialists, and Bedrock AgentCore.",
-    "url": "https://github.com/aws-samples/sample-pellier-agentic-search-apg"
+    "url": "https://github.com/aws-samples/sample-pellier-agentic-search-apg",
+    "image": {
+      "alt": "Pellier storefront scene: a wooden bench with a speckled vase, a leather tote, a bowl, and a linen throw.",
+      "caption": "A person approves each store credit. At $100.01, policy blocks it."
+    }
   },
   {
     "id": "mosaic",
     "order": 5,
     "name": "Mosaic",
-    "description": "Production-shaped hybrid search over a 500k-product catalog: full-text, trigram, HNSW, RRF, and rerank.",
-    "url": "https://github.com/aws-samples/sample-agentic-hybrid-retrieval-aurora-postgresql"
+    "description": "Production-shaped hybrid search over 553,911 real products: full-text, trigram, HNSW, RRF, and rerank.",
+    "url": "https://github.com/aws-samples/sample-agentic-hybrid-retrieval-aurora-postgresql",
+    "image": {
+      "alt": "Mosaic home office scene: a monitor, laptop, and headphones on an oak desk beside a mesh chair.",
+      "caption": "Find out why the right monitor went missing from the results."
+    }
   },
   {
     "id": "pgvector-workshop",
