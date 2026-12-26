@@ -2,15 +2,15 @@
 
 [![Visit Shayon Sanyal’s site. Agents, retrieval, evals and PostgreSQL.](public/og.png)](https://shayons.github.io/)
 
-Principal Solutions Architect and agentic AI tech lead for Databases at AWS. I build PostgreSQL
-retrieval systems that search billions of embeddings and AI agents that help teams operate
-databases. Talks, writing, and code live at **[shayons.github.io](https://shayons.github.io/)**.
+Principal Solutions Architect and agentic AI tech lead for Databases at AWS. I work at
+the intersection of AI and databases, helping teams turn ambitious ideas into production systems
+that are reliable, measurable, and safe to operate. Talks, writing, and code live at **[shayons.github.io](https://shayons.github.io/)**.
 
 ## Highlights
 
-- **AWS re:Invent 2026.** Four sessions: agentic hybrid retrieval (DAT410), governed agentic AI
-  search (DAT416), eval-driven skills for Aurora PostgreSQL operations (DAT432), and stateful
-  agentic AI workflows (DAT307). [All talks](https://shayons.github.io/talks/)
+- **AWS re:Invent 2026.** I presented four sessions: agentic hybrid retrieval (DAT410), governed
+  agentic AI search (DAT416), eval-driven skills for Aurora PostgreSQL operations (DAT432), and
+  stateful agentic AI workflows (DAT307). [All talks](https://shayons.github.io/talks/)
 - **Open-source builds.**
   [AgentEats](https://github.com/aws-samples/sample-eval-driven-agent-skills-for-aurora-postgresql),
   [Pellier](https://github.com/aws-samples/sample-pellier-agentic-search-apg),
@@ -37,8 +37,9 @@ Email [shayons@amazon.com](mailto:shayons@amazon.com) or
 
 ## Develop
 
-Astro on Node.js 26. Content lives in [src/data](src/data), with schemas in
-[src/content/schemas.mjs](src/content/schemas.mjs).
+Astro on Node.js 26. Notebook articles are Markdown files in
+[src/content/notes](src/content/notes). Everything else lives in [src/data](src/data), with schemas
+in [src/content/schemas.mjs](src/content/schemas.mjs).
 
 ```sh
 nvm install && npm ci
