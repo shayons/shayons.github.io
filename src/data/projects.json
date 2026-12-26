@@ -7,8 +7,9 @@
     "url": "https://github.com/aws-samples/sample-eval-driven-agent-skills-for-aurora-postgresql",
     "image": {
       "alt": "AgentEats score grid in dark mode: with the skill the agent passed 7 of 7 checks, without it 3 of 7. Four checks flipped to Pass.",
-      "caption": "Same agent, same incident: 7 of 7 checks with the skill, 3 of 7 without."
-    }
+      "caption": "Good advice is one result. A recovered customer is another."
+    },
+    "demo": "agenteats"
   },
   {
     "id": "meridian",
@@ -19,7 +20,8 @@
     "image": {
       "alt": "Meridian travel concierge in dark mode: a Tokyo neighborhood walk matched to the traveler’s saved plan, two more Tokyo trips, and a chat panel.",
       "caption": "When a reply is lost, the restart finds the same hold, not a second one."
-    }
+    },
+    "demo": "meridian"
   },
   {
     "id": "yada",
@@ -35,8 +37,9 @@
     "url": "https://github.com/aws-samples/sample-pellier-agentic-search-apg",
     "image": {
       "alt": "Pellier storefront scene: a wooden bench with a speckled vase, a leather tote, a bowl, and a linen throw.",
-      "caption": "A person approves each store credit. At $100.01, policy blocks it."
-    }
+      "caption": "A person approves each store credit. One cent over the limit, policy blocks it."
+    },
+    "demo": "pellier"
   },
   {
     "id": "mosaic",
@@ -46,8 +49,9 @@
     "url": "https://github.com/aws-samples/sample-agentic-hybrid-retrieval-aurora-postgresql",
     "image": {
       "alt": "Mosaic home office scene: two monitors, a laptop, and headphones on an oak desk, with a city skyline behind.",
-      "caption": "Find out why the right monitor went missing from the results."
-    }
+      "caption": "Two letters swapped in a listing ID, and only one search still finds it."
+    },
+    "demo": "mosaic"
   },
   {
     "id": "pgvector-workshop",

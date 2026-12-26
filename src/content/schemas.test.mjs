@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { describe, it } from "node:test";
-import { caseStudySchema, postSchema, projectSchema, talkSchema } from "./schemas.mjs";
+import { caseStudySchema, noteSchema, postSchema, projectSchema, talkSchema } from "./schemas.mjs";
 
 async function load(name) {
   return JSON.parse(await readFile(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
@@ -73,13 +73,35 @@ const validCase = {
   order: 1,
   industry: "Global bank",
   headline: "Headline",
+  brief: "Because of this.",
   challenge: "Challenge",
   action: "Action",
   result: "Result",
   metrics: ["Metric"],
 };
 
+describe("noteSchema", () => {
+  const note = { title: "A note", date: "2026-12-26", summary: "What it argues." };
+
+  it("accepts a title, date and summary, and nothing else", () => {
+    assert.ok(noteSchema.safeParse(note).success);
+    assert.equal(noteSchema.safeParse({ ...note, author: "Someone" }).success, false);
+  });
+
+  it("rejects an unquoted YAML date, which arrives as a Date", () => {
+    assert.equal(noteSchema.safeParse({ ...note, date: new Date() }).success, false);
+  });
+});
+
 describe("caseStudySchema", () => {
+  it("accepts the reasoning fields and rejects an alternative with no verdict", () => {
+    const alternatives = [{ option: "An index", verdict: "It lost recall." }];
+    const full = { ...validCase, alternatives, decision: "a", tradeoffs: "b", lesson: "c" };
+    assert.ok(caseStudySchema.safeParse(full).success);
+    const bare = { ...validCase, alternatives: [{ option: "An index" }] };
+    assert.equal(caseStudySchema.safeParse(bare).success, false);
+  });
+
   it("accepts a valid case study", () => {
     assert.ok(caseStudySchema.safeParse(validCase).success);
   });

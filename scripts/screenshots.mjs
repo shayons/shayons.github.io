@@ -2,7 +2,14 @@ import { chromium } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:4321";
-const PAGES = { home: "/", talks: "/talks/", blog: "/blog/", "not-found": "/404.html" };
+const PAGES = {
+  home: "/",
+  talks: "/talks/",
+  blog: "/blog/",
+  case: "/work/consumer-devices-retrieval/",
+  note: "/notes/exact-scan-beats-vector-index/",
+  "not-found": "/404.html",
+};
 const WIDTHS = [390, 1440];
 const OUT = ".local/screenshots";
 

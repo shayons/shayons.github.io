@@ -54,25 +54,38 @@ export const postSchema = z.strictObject({
   art: z.enum(POST_ART).optional(),
 });
 
-/** @type {["retrieval", "latency", "pipeline"]} */
-export const DIAGRAMS = ["retrieval", "latency", "pipeline"];
+/** @type {["retrieval", "consolidation", "latency", "pipeline"]} */
+export const DIAGRAMS = ["retrieval", "consolidation", "latency", "pipeline"];
 
-/** @type {["migration", "regions", "latency", "pipeline", "fleet"]} */
-export const WORK_ART = ["migration", "regions", "latency", "pipeline", "fleet"];
+/** @type {["migration", "latency", "pipeline", "fleet"]} */
+export const WORK_ART = ["migration", "latency", "pipeline", "fleet"];
+
+/** @type {["agenteats", "meridian", "pellier", "mosaic"]} */
+export const DEMOS = ["agenteats", "meridian", "pellier", "mosaic"];
 
 export const caseStudySchema = z.strictObject({
   id,
   order: z.number().int().positive(),
   industry: copy,
   headline: copy,
+  // One or two sentences of reasoning for the home page.
+  brief: copy,
   challenge: copy,
+  // The reasoning behind the work, told only where a public source supports it.
+  alternatives: z
+    .array(z.strictObject({ option: copy, verdict: copy }))
+    .min(1)
+    .optional(),
+  decision: copy.optional(),
+  tradeoffs: copy.optional(),
   action: copy,
   result: copy,
+  lesson: copy.optional(),
   metrics: z.array(copy).min(1).max(3),
-  // The one number a card leads with. A study without one shows its diagram instead.
+  // The headline result a supporting story shows on the home page.
   figure: z.strictObject({ lead: copy.optional(), value: copy, label: copy }).optional(),
   diagram: z.enum(DIAGRAMS).optional(),
-  // The small drawing on the study's card; see WorkArt.astro.
+  // The small drawing beside a supporting story; see WorkArt.astro.
   art: z.enum(WORK_ART).optional(),
   writeUp: id.optional(),
 });
@@ -85,4 +98,9 @@ export const projectSchema = z.strictObject({
   url: httpsUrl.optional(),
   // A build with an image gets a large card; its file is src/assets/builds/<id>.jpg.
   image: z.strictObject({ alt: copy, caption: copy }).optional(),
+  // The worked example on a build's card; see BuildDemo.astro.
+  demo: z.enum(DEMOS).optional(),
 });
+
+// Front matter for the notebook; each note is a Markdown file in src/content/notes/.
+export const noteSchema = z.strictObject({ title: copy, date: isoDate, summary: copy });

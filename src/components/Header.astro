@@ -7,6 +7,8 @@ interface Props {
 }
 
 const { current } = Astro.props;
+// The hero links to both on phones, so the header keeps to one row without them.
+const PHONE_HIDDEN = new Set(["Work", "Contact"]);
 const CURRENT_HREF = { talks: "/talks/", blog: "/blog/" } as const;
 const currentHref = current === "talks" || current === "blog" ? CURRENT_HREF[current] : undefined;
 ---
@@ -19,7 +21,7 @@ const currentHref = current === "talks" || current === "blog" ? CURRENT_HREF[cur
     <nav aria-label="Primary">
       <ul class="nav-list" role="list">
         {NAV.map((item) => (
-          <li class:list={{ "wide-only": item.label === "Contact" }}>
+          <li class:list={{ "wide-only": PHONE_HIDDEN.has(item.label) }}>
             <a href={item.href} aria-current={item.href === currentHref ? "page" : undefined}>
               {item.label}
             </a>
@@ -120,7 +122,7 @@ const currentHref = current === "talks" || current === "blog" ? CURRENT_HREF[cur
       font-size: 15px;
     }
   }
-  /* Phones keep the header to one row. Contact stays one tap away in the hero. */
+  /* Phones keep the header to one row. Work and Contact stay one tap away in the hero. */
   @media (max-width: 479px) {
     .wordmark {
       font-size: 19px;

@@ -1,0 +1,238 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  kind: NonNullable<CollectionEntry<"projects">["data"]["demo"]>;
+}
+
+const { kind } = Astro.props;
+
+const GRADES = [
+  { name: "Advice without the skill", passed: 3, total: 7 },
+  { name: "Advice with the skill", passed: 7, total: 7 },
+  { name: "Recovery, checked separately", passed: 15, total: 15 },
+];
+const RECOVERY = [
+  { title: "Hold saved", detail: "Request ID on file" },
+  { title: "Reply lost", detail: "Outcome unknown", broken: true },
+  { title: "Worker restarts", detail: "Same request ID" },
+  { title: "Same hold", detail: "Still only one", done: true },
+];
+const CREDITS = [
+  { amount: "$100.00", verdict: "Allowed", rows: "1 credit row" },
+  { amount: "$100.01", verdict: "Denied", rows: "0 credit rows", denied: true },
+];
+// The shopper swaps two letters of the listing ID.
+const TYPED = { before: "B0C2WW", swapped: "FC", after: "QB" };
+const SEARCHES = [
+  { name: "Full-text", outcome: "Missed" },
+  { name: "Semantic", outcome: "Missed" },
+  { name: "Fuzzy", outcome: "Found, ranked first", found: true },
+];
+---
+
+<div class:list={["demo", kind]}>
+  {kind === "agenteats" && (
+    <dl class="rows">
+      {GRADES.map(({ name, passed, total }) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>
+            <span class="pips" aria-hidden="true">
+              {Array.from({ length: total }, (_, index) => (
+                <span class:list={["pip", { on: index < passed }]} />
+              ))}
+            </span>
+            <span class="score">
+              {passed} of {total}
+            </span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  {kind === "meridian" && (
+    <ol class="track" role="list">
+      {RECOVERY.map(({ title, detail, broken, done }) => (
+        <li class:list={{ broken, done }}>
+          <strong>{title}</strong>
+          <span>{detail}</span>
+        </li>
+      ))}
+    </ol>
+  )}
+  {kind === "pellier" && (
+    <dl class="credits">
+      {CREDITS.map(({ amount, verdict, rows, denied }) => (
+        <div class:list={{ denied }}>
+          <dt>{amount}</dt>
+          <dd>
+            <strong>{verdict}</strong>
+            <span>{rows}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  {kind === "mosaic" && (
+    <>
+      <p class="ids">
+        <span>
+          Typed{" "}
+          <code>
+            {TYPED.before}
+            <mark>{TYPED.swapped}</mark>
+            {TYPED.after}
+          </code>
+        </span>
+        <span>
+          Listed <code>B0C2WWCFQB</code>
+        </span>
+      </p>
+      <dl class="rows">
+        {SEARCHES.map(({ name, outcome, found }) => (
+          <div class:list={{ found }}>
+            <dt>{name}</dt>
+            <dd>{outcome}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  )}
+</div>
+
+<style>
+  .demo {
+    padding-block: 14px;
+    border-block: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .demo strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .rows > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px 16px;
+    padding-block: 4px;
+  }
+  .rows dd {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .pips {
+    display: flex;
+    gap: 3px;
+  }
+  .pip {
+    width: 7px;
+    height: 14px;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--muted) 35%, transparent);
+  }
+  .pip.on {
+    background: var(--accent);
+  }
+  .score {
+    min-width: 8ch;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-align: right;
+  }
+  /* A line of steps that breaks where the reply is lost and picks up at the restart. */
+  .track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .track li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 10px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .track li::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 0;
+    z-index: 1;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .track li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 11px;
+    right: 0;
+    border-top: 2px solid var(--accent);
+  }
+  .track .broken::before {
+    background: var(--surface);
+  }
+  .track .broken::after {
+    border-top-style: dotted;
+    opacity: 0.6;
+  }
+  .credits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .credits .denied {
+    padding-left: 20px;
+    border-left: 2px solid var(--accent);
+  }
+  .credits dt {
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .credits dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+  .credits .denied strong,
+  .found dd {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .ids {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 24px;
+    margin-bottom: 6px;
+  }
+  code {
+    margin-left: 6px;
+    color: var(--ink);
+    font-family: var(--font-mono);
+  }
+  mark {
+    background: none;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 479px) {
+    .track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 14px;
+    }
+  }
+</style>

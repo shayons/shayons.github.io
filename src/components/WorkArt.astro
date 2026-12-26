@@ -6,7 +6,6 @@ interface Props {
 }
 
 const { kind } = Astro.props;
-const REGIONS = Array.from({ length: 9 }, (_, i) => 12 + i * 29);
 const STAGES = [12, 84, 156, 228];
 const SOURCES = [6, 17, 28, 39, 50];
 const FLEET = Array.from({ length: 72 }, (_, i) => ({
@@ -30,14 +29,6 @@ const FLEET = Array.from({ length: 72 }, (_, i) => ({
         </>
       ))}
       <circle class="strong" style="--step: 4" cx="176" cy="28" r="12" />
-    </>
-  )}
-  {kind === "regions" && (
-    <>
-      <line class="rail" x1="12" x2="244" y1="28" y2="28" />
-      {REGIONS.map((x, step) => (
-        <circle class="strong" style={`--step: ${step}`} cx={x} cy="28" r="8" />
-      ))}
     </>
   )}
   {kind === "latency" && (

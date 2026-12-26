@@ -1,12 +1,50 @@
 [
   {
-    "id": "global-media-migration",
+    "id": "consumer-devices-retrieval",
     "order": 1,
+    "industry": "Consumer devices company",
+    "headline": "How do you search 100–200 billion embeddings without a vector index?",
+    "brief": "Give each user a partition of about 1 GB. That is small enough to compare the query with every row, so no match is missed and there is no index to maintain.",
+    "challenge": "Search 100–200B embeddings, growing about 2B a day, across 9 AWS Regions. Results had to arrive in under two seconds, and every match had to be found: missing a moment in someone’s own footage breaks trust in the feature.",
+    "alternatives": [
+      {
+        "option": "A purpose-built vector database",
+        "verdict": "The cost was prohibitive at this scale. These systems are tuned for mixed keyword and vector search, and this workload is almost entirely dense vectors."
+      },
+      {
+        "option": "Approximate search over object storage",
+        "verdict": "A prototype worked, but fetching vectors at query time kept missing the two-second target. The data and the query had to run in the same place."
+      },
+      {
+        "option": "An HNSW or IVFFlat index in PostgreSQL",
+        "verdict": "Approximate indexes give up some recall for speed. This search needed all of it, and an index would also have to absorb 2B new embeddings a day."
+      }
+    ],
+    "decision": "Partition by user, device and model version, then scan the whole partition. With no index to prefer, PostgreSQL chooses a parallel scan. Raising the limit to 16 workers per query took storage throughput from about 50 MB/s to 489–590 MB/s.",
+    "tradeoffs": "An exact scan reads everything, so its speed depends on storage throughput and on what is already in memory. Early tests ran on warm caches and hid that. After two months in production, some queries took over 10 seconds. Loading partitions into memory ahead of time brought them under 300 ms. The slowest searches can still spike to 7–8 seconds.",
+    "action": "Advised on the production vector architecture and its operational trade-offs.",
+    "result": "In production on PostgreSQL and pgvector at about 150 TB, built and run by the customer’s teams. 95% of searches finish in about 600 ms, against a two-second target.",
+    "lesson": "Before choosing an index, ask how much data one query really has to look at. If a filter such as the user cuts billions of vectors to a small set, an exact scan can be simpler to run and miss nothing. Then test it with a cold cache.",
+    "metrics": [
+      "100–200B embeddings",
+      "About 150 TB across 9 Regions",
+      "95% of searches in about 600 ms"
+    ],
+    "writeUp": "ring-billion-scale-pgvector",
+    "diagram": "retrieval"
+  },
+  {
+    "id": "global-media-migration",
+    "order": 2,
     "industry": "Global media company",
     "headline": "Production database migration from distributed SQL to Aurora PostgreSQL",
-    "challenge": "Move production applications off a self-managed distributed SQL engine without disruption.",
+    "brief": "Most workloads ran in one Region, so they were paying for write coordination they did not need.",
+    "challenge": "Move production applications off a self-managed distributed SQL engine without disruption. The team was deploying, patching and scaling it by hand, and licensing costs were rising.",
+    "decision": "The team judged databases on developer productivity, operations, reliability and total cost, then chose Aurora PostgreSQL. Most workloads needed only one Region. For those, shared storage removes the consensus round between database nodes on every write, and an instance answers reads itself instead of redirecting them to nodes in other Availability Zones.",
+    "tradeoffs": "Workloads that do need several Regions read from asynchronous replicas. Those can trail the writer, typically by less than a second.",
     "action": "Worked with the customer’s database team from database selection through the migration to Aurora PostgreSQL.",
-    "result": "Up to 75% faster responses and 28% lower cost across critical applications.",
+    "result": "Up to 75% faster responses and 28% lower cost across critical applications. The largest gain was in one service, where average latency fell from 26.72 ms to 6.51 ms.",
+    "lesson": "A distributed database coordinates on every write. Find out which workloads need that before every workload pays for it.",
     "metrics": ["Up to 75% faster responses", "28% lower cost than licensed pricing"],
     "writeUp": "netflix-aurora-consolidation",
     "figure": {
@@ -14,34 +52,15 @@
       "value": "75%",
       "label": "faster responses"
     },
+    "diagram": "consolidation",
     "art": "migration"
-  },
-  {
-    "id": "consumer-devices-retrieval",
-    "order": 2,
-    "industry": "Consumer devices company",
-    "headline": "Retrieval architecture for semantic video search",
-    "challenge": "Search 100–200B embeddings, growing about 2B a day, across 9 AWS Regions.",
-    "action": "Advised on the production vector architecture and its operational tradeoffs.",
-    "result": "In production on PostgreSQL and pgvector at about 150 TB, built and run by the customer’s teams. 95% of searches finish in about 600 ms, against a two-second target.",
-    "metrics": [
-      "100–200B embeddings",
-      "About 150 TB across 9 Regions",
-      "95% of searches in about 600 ms"
-    ],
-    "writeUp": "ring-billion-scale-pgvector",
-    "figure": {
-      "value": "100–200B",
-      "label": "embeddings, across 9 AWS Regions"
-    },
-    "diagram": "retrieval",
-    "art": "regions"
   },
   {
     "id": "construction-ai-search",
     "order": 3,
     "industry": "Construction technology company",
     "headline": "AI search in under a second",
+    "brief": "The retrieval path was rebuilt to keep reads fast while tens of millions of writes a day keep arriving.",
     "challenge": "AI search over hundreds of millions of vectors was too slow under tens of millions of writes a day.",
     "action": "Re-architected the retrieval path for read latency under constant write load.",
     "result": "Latency down from over 15 seconds to under one second.",
@@ -59,14 +78,20 @@
     "order": 4,
     "industry": "Enterprise software company",
     "headline": "A semantic data layer: LLM at the edges, determinism in the core",
+    "brief": "The model interprets the question. Deterministic code decides which business object it means.",
     "challenge": "Answer natural-language business questions against a tenant’s own objects, reliably.",
-    "action": "Built the proof of value end to end as a forward-deployed engineer: a four-stage pipeline (intent, context, concept, tenant object) where the model interprets language and deterministic code resolves it, on Python, FastAPI, LangGraph, and pgvector.",
+    "decision": "Keep the model at the edges. It interprets the language of the question, and deterministic code resolves it through four stages: intent, context, concept and tenant object.",
+    "action": "Built the proof of value end to end as a forward-deployed engineer, on Python, FastAPI, LangGraph, and pgvector.",
     "result": "Fixed a delivery-blocking agent state defect, stood up the evaluation framework, and handed over a documented repository.",
     "metrics": [
       "Four-stage deterministic pipeline",
       "Evals before architecture",
       "Documented handoff"
     ],
+    "figure": {
+      "value": "Four stages",
+      "label": "from question to tenant object"
+    },
     "diagram": "pipeline",
     "art": "pipeline"
   },
@@ -75,6 +100,7 @@
     "order": 5,
     "industry": "Global bank",
     "headline": "Performance and multi-region resilience at fleet scale",
+    "brief": "A multi-region design for a global deposits platform: sizing, failover, recovery objectives and upgrade paths.",
     "challenge": "Keep thousands of PostgreSQL instances fast and recoverable, including a global deposits platform with strict recovery objectives.",
     "action": "Ran per-cluster performance analysis and a two-day onsite performance review, then designed the deposits platform’s multi-region topology: sizing, failover, recovery point and time objectives, and upgrade paths. Reviewed write forwarding, driver-level failover, and streaming-write patterns with the platform engineers.",
     "result": "A multi-region design the bank’s engineers own, and an internal database Center of Excellence that carries the practices forward.",

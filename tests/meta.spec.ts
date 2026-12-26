@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
-import { casePaths, PAGES } from "./support";
+import { casePaths, notePaths, PAGES } from "./support";
 
 function pngSize(file: URL) {
   const bytes = readFileSync(file);
@@ -60,6 +60,7 @@ test("the sitemap lists every page and not the 404", async ({ request }) => {
     "https://shayons.github.io/",
     "https://shayons.github.io/talks/",
     "https://shayons.github.io/blog/",
+    ...notePaths.map((path) => `https://shayons.github.io${path}`),
     ...casePaths.map((path) => `https://shayons.github.io${path}`),
   ]) {
     expect(xml).toContain(`<loc>${loc}</loc>`);

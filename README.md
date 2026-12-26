@@ -19,6 +19,8 @@ databases. Talks, writing, and code live at **[shayons.github.io](https://shayon
   and the
   [Build Agentic AI Applications with pgvector on Amazon Aurora PostgreSQL](https://github.com/aws-samples/aurora-postgresql-pgvector)
   workshop on aws-samples.
+- **Notebook.** Short pieces on engineering decisions, starting with
+  [when an exact scan beats a vector index](https://shayons.github.io/notes/exact-scan-beats-vector-index/).
 - **Writing.** AWS Database Blog posts, including
   [Ring’s billion-scale semantic video search](https://aws.amazon.com/blogs/database/rings-billion-scale-semantic-video-search-with-amazon-rds-for-postgresql-and-pgvector/)
   and

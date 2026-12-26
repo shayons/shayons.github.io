@@ -1,0 +1,194 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Title from "./Title.astro";
+
+interface Props {
+  study: CollectionEntry<"caseStudies">["data"];
+}
+
+const { study } = Astro.props;
+
+// Every square is one user's partition. The accented one is the only one a search reads.
+const COLUMNS = 13;
+const TARGET = { column: 9, row: 4 };
+const CELLS = Array.from({ length: COLUMNS * 11 }, (_, index) => ({
+  column: index % COLUMNS,
+  row: Math.floor(index / COLUMNS),
+}));
+const isTarget = (cell: { column: number; row: number }) =>
+  cell.column === TARGET.column && cell.row === TARGET.row;
+// The rows of that partition. All of them are compared, and the accented ones match.
+const ROWS = Array.from({ length: 9 }, (_, index) => ({ y: 52 + index * 18, index }));
+const MATCHES = new Set([2, 6]);
+const STEPS = [
+  { value: "100–200B", label: "embeddings in total" },
+  { value: "About 1 GB", label: "in one user’s partition" },
+  { value: "Every row", label: "compared, so nothing is missed" },
+];
+---
+
+<article class="study lead">
+  <div class="words">
+    <p class="industry" data-reveal="scroll" style="--reveal-step: 0">
+      {study.industry}
+    </p>
+    <h3>
+      <a href={`/work/${study.id}/`}>
+        <span class="headline" data-reveal="scroll" style="--reveal-step: 1">
+          <Title text={study.headline} />
+        </span>
+      </a>
+    </h3>
+    <p class="brief" data-reveal="scroll" style="--reveal-step: 2">
+      {study.brief}
+    </p>
+    <span class="more" aria-hidden="true">
+      Read how it works <span class="arrow">→</span>
+    </span>
+  </div>
+  <div class="picture">
+    <svg class="drawing" viewBox="0 0 520 240" aria-hidden="true" data-draw>
+      {CELLS.map((cell) => (
+        <rect
+          class={isTarget(cell) ? "strong" : "quiet"}
+          x={4 + cell.column * 21}
+          y={6 + cell.row * 21}
+          width="15"
+          height="15"
+          rx="3"
+        />
+      ))}
+      <path class="link" pathLength="1" d="M208 90L338 30" />
+      <path class="link" pathLength="1" d="M208 105L338 222" />
+      <rect class="panel" x="338" y="30" width="178" height="192" rx="14" />
+      {ROWS.map(({ y, index }) => (
+        <rect
+          class={MATCHES.has(index) ? "bar strong-fill" : "bar quiet"}
+          x="356"
+          y={y - 4}
+          width="142"
+          height="8"
+          rx="4"
+        />
+      ))}
+    </svg>
+    <ol class="steps" role="list">
+      {STEPS.map((step) => (
+        <li>
+          <strong>{step.value}</strong> <span>{step.label}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</article>
+
+<style>
+  .study {
+    position: relative;
+    display: grid;
+    gap: 32px;
+    padding: clamp(24px, 3.4vw, 48px);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+  .words {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .industry {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(30px, 3.2vw, 44px);
+    font-weight: 450;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  h3 a {
+    text-decoration: none;
+  }
+  /* The whole card is the link target; see CaseStudy.astro for why the reveal is on a span. */
+  h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: var(--radius-lg);
+  }
+  .headline {
+    display: block;
+  }
+  h3 a:focus-visible {
+    outline: none;
+  }
+  .study:has(a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .study:hover h3 a {
+    color: var(--accent);
+  }
+  .brief {
+    max-width: 48ch;
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .more {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .arrow {
+    display: inline-block;
+    transition: transform var(--duration-state) var(--ease-out);
+  }
+  .picture {
+    align-self: center;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+  }
+  .panel {
+    fill: var(--raised);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .steps strong {
+    display: block;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(17px, 1.7vw, 21px);
+    font-weight: 450;
+    font-variant-numeric: lining-nums;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .study:hover .arrow {
+      transform: translateX(3px);
+    }
+  }
+  @media (min-width: 900px) {
+    .study {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(40px, 5vw, 72px);
+    }
+    .more {
+      margin-top: auto;
+    }
+  }
+</style>

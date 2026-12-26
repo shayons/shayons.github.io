@@ -3,8 +3,8 @@ interface Props {
   text: string;
 }
 
-// Odd parts are hyphenated words, which must not break at their hyphen.
-const parts = Astro.props.text.split(/([\w’]+(?:-[\w’]+)+)/);
+// Odd parts are hyphenated words and number ranges, which must not break at their dash.
+const parts = Astro.props.text.split(/([\w’]+(?:[-–][\w’]+)+)/);
 ---
 
 {parts.map((part, index) => (index % 2 ? <span class="keep-together">{part}</span> : part))}

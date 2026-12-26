@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { newestFirst } from "@/lib/dates.mjs";
-import { caseStudies, casePaths, posts, talks } from "./support";
+import { caseStudies, casePaths, notePaths, posts, talks } from "./support";
 
 test.describe("home hero", () => {
   test.beforeEach(async ({ page }) => {
@@ -55,7 +55,14 @@ test.describe("home hero", () => {
     const hrefs = await nav
       .getByRole("link")
       .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
-    expect(hrefs).toEqual(["/#work", "/talks/", "/blog/", "/#contact"]);
+    expect(hrefs).toEqual(["/#work", "/#builds", "/blog/", "/talks/", "/#contact"]);
+  });
+
+  test("the page runs work, builds, writing, talks, then contact", async ({ page }) => {
+    const ids = await page
+      .locator("main > section[id]")
+      .evaluateAll((sections) => sections.map((section) => section.id));
+    expect(ids).toEqual(["work", "builds", "writing", "on-stage", "contact"]);
   });
 
   test("the skip link moves focus to the main content", async ({ page }) => {
@@ -119,13 +126,24 @@ test.describe("selected work", () => {
     await page.goto("/");
     const studies = page.locator("#work article");
     await expect(studies).toHaveCount(5);
-    await expect(studies.first().locator(".industry")).toHaveText("Global media company");
+    await expect(studies.first()).toHaveClass(/\blead\b/);
+    await expect(studies.first().locator(".industry")).toHaveText("Consumer devices company");
     await expect(studies.last().locator(".industry")).toHaveText("Global bank");
     const hrefs = await studies
       .getByRole("link")
       .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
     expect(hrefs).toEqual(casePaths);
   });
+
+  for (const width of [390, 768, 1440]) {
+    test(`a number range never splits across lines at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const range = page.locator("#work .lead h3 .keep-together", { hasText: "100–200" });
+      await expect(range).toHaveCount(1);
+      expect(await range.evaluate((element) => element.getClientRects().length)).toBe(1);
+    });
+  }
 
   test("the whole card opens the case study", async ({ page }) => {
     await page.goto("/");
@@ -141,7 +159,15 @@ test.describe("case study pages", () => {
     test(`${study.id} tells its story and names no customer`, async ({ page }) => {
       await page.goto(casePaths[index]);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(study.headline);
-      await expect(page.locator(".story h2")).toHaveText(["Challenge", "Approach", "Result"]);
+      await expect(page.locator(".story h2")).toHaveText([
+        "The challenge",
+        ...(study.alternatives ? ["What was ruled out"] : []),
+        ...(study.decision ? ["The decision"] : []),
+        ...(study.tradeoffs ? ["The trade-off"] : []),
+        "My part",
+        "The result",
+        ...(study.lesson ? ["What carries over"] : []),
+      ]);
       expect(await page.locator("main").innerText()).not.toMatch(/\b(Netflix|Ring)\b/);
       const expected = posts.filter((post) => post.id === study.writeUp).map((post) => post.url);
       const links = page.locator(".story a");
@@ -176,6 +202,22 @@ test.describe("on stage", () => {
 });
 
 test.describe("writing, builds, and contact", () => {
+  test("leads writing with the notebook, on this site", async ({ page }) => {
+    await page.goto("/");
+    const hrefs = await page
+      .locator("#writing .home-notes a")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    expect(hrefs).toEqual(notePaths.slice(0, 3));
+  });
+
+  test("gives each illustrated build its own worked example", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#builds .feature .demo")).toHaveCount(4);
+    await expect(page.locator("#builds .demo.pellier .denied")).toHaveText(
+      /\$100\.01\s*Denied\s*0 credit rows/,
+    );
+  });
+
   test("shows the four newest posts", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#writing .post .title")).toHaveText(

@@ -1,25 +1,40 @@
 ---
 import { getCollection } from "astro:content";
+import NoteRow from "@/components/NoteRow.astro";
 import PostRow from "@/components/PostRow.astro";
 import Base from "@/layouts/Base.astro";
-import { groupByYear } from "@/lib/dates.mjs";
+import { groupByYear, newestFirst } from "@/lib/dates.mjs";
 
 const posts = (await getCollection("posts")).map((entry) => entry.data);
+const notes = newestFirst(
+  (await getCollection("notes")).map((entry) => ({ id: entry.id, ...entry.data })),
+);
 const years = groupByYear(posts);
 ---
 
 <Base
   title="Writing | Shayon Sanyal"
-  description="Articles on vector search, agentic AI, and PostgreSQL on the AWS blogs."
+  description="Notes on engineering decisions, and articles on vector search, agentic AI, and PostgreSQL on the AWS blogs."
   current="blog"
 >
   <div class="container page">
     <header class="page-head" data-reveal="load">
       <h1>Writing</h1>
       <p class="meta">
-        {posts.length} articles on the AWS Database, Big Data, and Machine Learning blogs.
+        A notebook of short pieces, then {posts.length} articles on the AWS Database, Big Data, and
+        Machine Learning blogs.
       </p>
     </header>
+    <section aria-labelledby="notebook">
+      <h2 id="notebook" class="year" data-rule>
+        Notebook
+      </h2>
+      <ul role="list">
+        {notes.map((note) => (
+          <NoteRow note={note} />
+        ))}
+      </ul>
+    </section>
     {years.map(({ year, entries }) => (
       <section aria-labelledby={`year-${year}`}>
         <h2 id={`year-${year}`} class="year" data-rule>

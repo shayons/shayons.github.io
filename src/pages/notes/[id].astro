@@ -1,0 +1,122 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import { formatDate } from "@/lib/dates.mjs";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("notes");
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<Base title={`${note.data.title} | Shayon Sanyal`} description={note.data.summary} current="blog">
+  <article class="container page">
+    <header data-reveal="load">
+      <a class="back" href="/blog/#notebook">
+        <span aria-hidden="true">←</span> Notebook
+      </a>
+      <h1>{note.data.title}</h1>
+      <p class="summary">{note.data.summary}</p>
+      <p class="meta">
+        <time datetime={note.data.date}>{formatDate(note.data.date)}</time>
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .page {
+    max-width: calc(720px + 2 * var(--gutter));
+    padding-top: clamp(24px, 4vw, 56px);
+  }
+  .back {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 550;
+    text-decoration: none;
+  }
+  h1 {
+    margin-top: 16px;
+    font-family: var(--font-serif);
+    font-size: clamp(38px, 4.6vw, 60px);
+    font-weight: 450;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .summary {
+    margin-top: 20px;
+    color: var(--ink-2);
+    font-size: clamp(18px, 1.6vw, 21px);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .meta {
+    margin-top: 16px;
+  }
+  .prose {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+  .prose :global(> * + *) {
+    margin-top: 20px;
+  }
+  .prose :global(h2) {
+    margin-top: 48px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 450;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .prose :global(h2 + *) {
+    margin-top: 12px;
+  }
+  .prose :global(strong) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .prose :global(:is(ul, ol)) {
+    padding-left: 24px;
+  }
+  .prose :global(ul) {
+    list-style: disc;
+  }
+  .prose :global(ol) {
+    list-style: decimal;
+  }
+  .prose :global(li + li) {
+    margin-top: 10px;
+  }
+  .prose :global(li::marker) {
+    color: var(--accent);
+  }
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    overflow-wrap: anywhere;
+  }
+  .prose :global(pre) {
+    padding: 20px 24px;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import { getCollection } from "astro:content";
+import { newestFirst } from "@/lib/dates.mjs";
+import NoteRow from "./NoteRow.astro";
+import PostRow from "./PostRow.astro";
+import SectionHeading from "./SectionHeading.astro";
+const posts = newestFirst((await getCollection("posts")).map((entry) => entry.data)).slice(0, 4);
+const notes = newestFirst(
+  (await getCollection("notes")).map((entry) => ({ id: entry.id, ...entry.data })),
+).slice(0, 3);
+---
+
+<section id="writing" class="container shelf" aria-labelledby="writing-title">
+  <SectionHeading id="writing-title" title="Writing">
+    <a href="/blog/">All writing</a>
+  </SectionHeading>
+  <h3 class="group">Notebook</h3>
+  <ul class="home-notes" role="list">
+    {notes.map((note) => (
+      <NoteRow note={note} />
+    ))}
+  </ul>
+  <h3 class="group">On the AWS blogs</h3>
+  <ul class="home-posts" role="list">
+    {posts.map((post) => (
+      <PostRow post={post} illustrated />
+    ))}
+  </ul>
+</section>
+<style>
+  .shelf {
+    padding-top: var(--section-space);
+    scroll-margin-top: calc(24px + var(--header-clearance));
+  }
+  .group {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .home-notes {
+    display: grid;
+    margin-bottom: 40px;
+  }
+  .home-posts {
+    display: grid;
+    gap: 4px;
+  }
+  /* The newest post leads with its drawing at full width. */
+  .home-posts :global(.post:first-child a:has(.art)) {
+    flex-wrap: wrap;
+  }
+  .home-posts :global(.post:first-child .art) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+  }
+  .home-posts :global(.post:first-child .text) {
+    flex: 1;
+  }
+  .home-posts :global(.post:first-child .art + .text .title) {
+    font-size: clamp(28px, 3vw, 40px);
+  }
+  @media (min-width: 760px) {
+    .home-posts {
+      grid-template-columns: 1fr 1.25fr;
+      column-gap: 48px;
+    }
+    .home-posts :global(.post:first-child) {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+    }
+    .home-posts :global(.post:first-child a) {
+      align-content: flex-start;
+      min-height: 100%;
+    }
+    .home-posts :global(.post:first-child .title) {
+      font-size: clamp(30px, 3vw, 40px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .home-posts :global(.post:not(:first-child)) {
+      grid-column: 2;
+    }
+  }
+  @media (max-width: 599px) {
+    .home-notes :global(.summary) {
+      display: none;
+    }
+  }
+  @media (min-width: 900px) {
+    .home-notes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 48px;
+      margin-bottom: 56px;
+    }
+  }
+</style>

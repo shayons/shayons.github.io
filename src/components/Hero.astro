@@ -19,8 +19,8 @@ const postCount = (await getCollection("posts")).length;
       <Picture
         src={portrait}
         formats={["avif", "webp"]}
-        widths={[192, 450, 905]}
-        sizes="(min-width: 1324px) 450px, (min-width: 942px) 34vw, (min-width: 900px) 320px, 96px"
+        widths={[192, 380, 760]}
+        sizes="(min-width: 1310px) 380px, (min-width: 966px) 29vw, (min-width: 900px) 280px, 96px"
         alt="Portrait of Shayon Sanyal"
         loading="eager"
         fetchpriority="high"
@@ -31,13 +31,9 @@ const postCount = (await getCollection("posts")).length;
     </p>
     <div class="rest">
       <p class="proof" data-reveal="load" style="--reveal-index: 2">
-        I work on what AI agents need from PostgreSQL, from hybrid search and semantic data layers
-        to semantic caching and agent memory. That includes vector search across{" "}
-        <strong>100–200 billion embeddings</strong>.
-      </p>
-      <p class="proof" data-reveal="load" style="--reveal-index: 2">
-        I also build database operations agents that act only with human approval and{" "}
-        <strong>verify every change</strong> they make.
+        I work on what AI agents need from PostgreSQL, including vector search across{" "}
+        <strong>100–200 billion embeddings</strong>. I also build database operations agents that
+        act only with human approval and <strong>verify every change</strong>.
       </p>
       <p class="links" data-reveal="load" style="--reveal-index: 3">
         <a class="primary-link" href="/#work">
@@ -95,9 +91,6 @@ const postCount = (await getCollection("posts")).length;
     font-size: clamp(18px, 1.6vw, 21px);
     line-height: 1.6;
     text-wrap: pretty;
-  }
-  .proof + .proof {
-    margin-top: 12px;
   }
   .proof strong {
     color: var(--ink);
@@ -167,7 +160,7 @@ const postCount = (await getCollection("posts")).length;
        that it ends level with the buttons. The
        last row takes the spare height, so the copy keeps its own rhythm. */
     .hero-main {
-      grid-template-columns: minmax(0, 1fr) clamp(320px, 34vw, 450px);
+      grid-template-columns: minmax(0, 1fr) clamp(280px, 29vw, 380px);
       grid-template-rows: auto auto 1fr;
       align-items: start;
       gap: 0 clamp(40px, 5vw, 72px);

@@ -56,7 +56,7 @@
   --container: 1280px;
   --gutter: clamp(20px, 4vw, 48px);
   --bleed: clamp(16px, 2.2vw, 28px);
-  --section-space: clamp(80px, 9vw, 136px);
+  --section-space: clamp(64px, 9vw, 136px);
   --column-gap: 32px;
   --aside-width: 160px;
   --radius-md: 20px;

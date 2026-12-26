@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { groupByTitle, groupByYear } from "@/lib/dates.mjs";
-import { posts, talks } from "./support";
+import { notePaths, posts, talks } from "./support";
 
 test.describe("/talks/", () => {
   test.beforeEach(async ({ page }) => {
@@ -43,6 +43,20 @@ test.describe("/talks/", () => {
 });
 
 test.describe("/blog/", () => {
+  test("opens with the notebook, each entry a page on this site", async ({ page }) => {
+    await page.goto("/blog/");
+    await expect(page.locator("h2").first()).toHaveText("Notebook");
+    const rows = page.locator(".note-row a");
+    expect(
+      await rows.evaluateAll((links) => links.map((link) => link.getAttribute("href"))),
+    ).toEqual(notePaths);
+    const title = await rows.first().locator(".title").innerText();
+    await rows.first().click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await page.getByRole("link", { name: "Notebook" }).click();
+    await expect(page).toHaveURL("/blog/#notebook");
+  });
+
   test("lists every post grouped by year with https links", async ({ page }) => {
     await page.goto("/blog/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Writing");

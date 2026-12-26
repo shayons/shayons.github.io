@@ -74,7 +74,7 @@ for (const width of [768, 1024]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     for (const [description, supporting] of [
-      [".study h3", ".study .figure"],
+      [".supporting .study h3", ".supporting .study .figure"],
       [".talk h4", ".talk .how"],
     ]) {
       const main = await page.locator(description).first().boundingBox();
@@ -124,7 +124,7 @@ test.describe("sticky header on wide screens", () => {
     // #work up by that line. The fonts load first so the check measures the settled page.
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
-    for (const hash of ["#work", "#on-stage-title", "#builds-title", "#contact"]) {
+    for (const hash of ["#work", "#builds-title", "#on-stage-title", "#contact"]) {
       await page.goto(`/${hash}`);
       const header = await page.locator(".site-header").boundingBox();
       const target = await page.locator(hash).boundingBox();

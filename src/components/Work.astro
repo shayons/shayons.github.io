@@ -1,8 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import CaseStudy from "./CaseStudy.astro";
+import LeadStudy from "./LeadStudy.astro";
 import SectionHeading from "./SectionHeading.astro";
-const studies = (await getCollection("caseStudies"))
+const [lead, ...supporting] = (await getCollection("caseStudies"))
   .map((entry) => entry.data)
   .sort((a, b) => a.order - b.order);
 ---
@@ -10,17 +11,17 @@ const studies = (await getCollection("caseStudies"))
 <section id="work" class="container work" aria-labelledby="work-title">
   <SectionHeading id="work-title" title="Selected work" />
   <p class="meta note" data-reveal="scroll">
-    Selected engagements across data platforms and applied AI. Open a card for the full story.
-    Organizations are described by industry, with a link to the public{" "}
-    <span class="keep-together">write-up</span> where one exists.
+    The problems, and the reasoning behind each answer. Organizations are described by industry,
+    with a link to the public <span class="keep-together">write-up</span> where one exists.
   </p>
-  <ol class="grid" role="list">
-    {studies.map((study) => (
+  <LeadStudy study={lead} />
+  <ul class="supporting" role="list">
+    {supporting.map((study) => (
       <li>
         <CaseStudy study={study} />
       </li>
     ))}
-  </ol>
+  </ul>
 </section>
 <style>
   .work {
@@ -30,30 +31,15 @@ const studies = (await getCollection("caseStudies"))
     max-width: 60ch;
     margin-bottom: 28px;
   }
-  .grid {
+  .supporting {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    margin-top: 40px;
   }
-  /* Five studies fill every row: one over two pairs on tablets, two over three on wide
-     screens. */
   @media (min-width: 720px) {
-    .grid {
+    .supporting {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .grid > li:first-child {
-      grid-column: 1 / -1;
-    }
-  }
-  @media (min-width: 1100px) {
-    .grid {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-    .grid > li {
-      grid-column: span 2;
-    }
-    .grid > li:nth-child(-n + 2) {
-      grid-column: span 3;
+      column-gap: clamp(32px, 5vw, 72px);
+      row-gap: 12px;
     }
   }
 </style>

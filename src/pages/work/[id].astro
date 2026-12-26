@@ -24,10 +24,18 @@ export async function getStaticPaths() {
 const { study, writeUp, next } = Astro.props;
 const rows = study.metrics.length;
 const PARTS = [
-  { title: "Challenge", text: study.challenge },
-  { title: "Approach", text: study.action },
-  { title: "Result", text: study.result },
-];
+  { id: "challenge", title: "The challenge", text: study.challenge },
+  {
+    id: "alternatives",
+    title: "What was ruled out",
+    alternatives: study.alternatives,
+  },
+  { id: "decision", title: "The decision", text: study.decision },
+  { id: "tradeoffs", title: "The trade-off", text: study.tradeoffs },
+  { id: "part", title: "My part", text: study.action },
+  { id: "result", title: "The result", text: study.result },
+  { id: "lesson", title: "What carries over", text: study.lesson },
+].filter((part) => part.text || part.alternatives);
 ---
 
 <Base title={`${study.headline} | Shayon Sanyal`} description={study.result}>
@@ -60,9 +68,19 @@ const PARTS = [
       </div>
       <div class="story">
         {PARTS.map((part) => (
-          <section aria-labelledby={part.title.toLowerCase()}>
-            <h2 id={part.title.toLowerCase()}>{part.title}</h2>
-            <p>{part.text}</p>
+          <section aria-labelledby={part.id}>
+            <h2 id={part.id}>{part.title}</h2>
+            {part.text && <p>{part.text}</p>}
+            {part.alternatives && (
+              <dl class="alternatives">
+                {part.alternatives.map(({ option, verdict }) => (
+                  <div>
+                    <dt>{option}</dt>
+                    <dd>{verdict}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </section>
         ))}
         {writeUp && (
@@ -163,6 +181,26 @@ const PARTS = [
     color: var(--ink-2);
     font-size: 18px;
     line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .alternatives {
+    max-width: 62ch;
+    margin-top: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .alternatives > div {
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .alternatives dt {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .alternatives dd {
+    margin-top: 4px;
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.65;
     text-wrap: pretty;
   }
   .write-up {

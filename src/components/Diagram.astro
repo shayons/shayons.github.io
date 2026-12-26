@@ -7,7 +7,7 @@ interface Props {
 
 const { kind } = Astro.props;
 const STAGES = ["Intent", "Context", "Concept", "Tenant object"];
-const PATHS = [
+const RETRIEVAL_PATHS = [
   {
     name: "Ingest",
     steps: [
@@ -23,13 +23,32 @@ const PATHS = [
     ],
   },
 ];
+const READ_PATHS = [
+  {
+    name: "Before",
+    steps: [
+      { title: "Coordinator node", detail: "Takes the query" },
+      { title: "Other nodes", detail: "Often in another Availability Zone" },
+    ],
+  },
+  {
+    name: "After",
+    steps: [
+      { title: "One instance", detail: "Answers from its own memory first" },
+      { title: "Shared storage", detail: "Spans three Availability Zones" },
+    ],
+  },
+];
 const CAPTIONS = {
   retrieval:
     "Every user’s vectors live in their own partition, small enough to scan in full. That keeps recall at 100% with no vector index to build or maintain. From the public write-up.",
+  consolidation: "How a simple read travels, before and after. From the public write-up.",
   latency: "Search latency before and after the retrieval path was rebuilt, drawn to scale.",
   pipeline:
     "The model interprets language. Deterministic code resolves it to the tenant’s own objects.",
 };
+const PATHS = { retrieval: RETRIEVAL_PATHS, consolidation: READ_PATHS };
+const paths = kind === "retrieval" || kind === "consolidation" ? PATHS[kind] : [];
 ---
 
 <figure class="diagram">
@@ -60,10 +79,10 @@ const CAPTIONS = {
       </div>
     </dl>
   )}
-  {kind === "retrieval" && (
-    <div class="retrieval">
+  {paths.length > 0 && (
+    <div class:list={{ retrieval: kind === "retrieval" }}>
       <div class="paths">
-        {PATHS.map((path) => (
+        {paths.map((path) => (
           <div class="path">
             <p class="path-name">{path.name}</p>
             <ol class="stages" role="list">
@@ -77,12 +96,14 @@ const CAPTIONS = {
           </div>
         ))}
       </div>
-      <div class="box store">
-        <strong>One user’s partition</strong>
-        <span>PostgreSQL and pgvector, about 1 GB</span>
-        <span>Parallel exact scan, no vector index</span>
-        <span class="outcome">Ranked results in under 2 seconds</span>
-      </div>
+      {kind === "retrieval" && (
+        <div class="box store">
+          <strong>One user’s partition</strong>
+          <span>PostgreSQL and pgvector, about 1 GB</span>
+          <span>Parallel exact scan, no vector index</span>
+          <span class="outcome">Ranked results in under 2 seconds</span>
+        </div>
+      )}
     </div>
   )}
   <figcaption class="meta">{CAPTIONS[kind]}</figcaption>
@@ -127,7 +148,7 @@ const CAPTIONS = {
   }
   /* An arrow leads from each box to the next one: down on phones, across on wide screens. */
   .stages .box:not(:last-child)::after,
-  .paths::after {
+  .retrieval .paths::after {
     content: "↓";
     position: absolute;
     top: 100%;
@@ -204,7 +225,7 @@ const CAPTIONS = {
     .retrieval {
       grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr);
     }
-    .paths::after {
+    .retrieval .paths::after {
       content: "→";
       top: 0;
       bottom: 0;

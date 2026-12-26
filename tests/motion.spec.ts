@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { notePaths } from "./support";
 
 type Pose = { opacity: number; rise: number; ruleScale: number };
 
@@ -265,7 +266,7 @@ test("default motion: each drawing plays as it arrives and finishes complete", a
   await expect.poll(async () => new Set(await offsets())).toEqual(new Set([0]));
 });
 
-for (const path of ["/", "/talks/", "/blog/"]) {
+for (const path of ["/", "/talks/", "/blog/", notePaths[0]]) {
   test(`default motion: everything has settled after scrolling through ${path}`, async ({
     page,
   }) => {
@@ -281,7 +282,7 @@ for (const viewport of [
   test.describe(`jump navigation at ${viewport.width}px`, () => {
     test.use({ viewport });
 
-    for (const path of ["/", "/talks/", "/blog/"]) {
+    for (const path of ["/", "/talks/", "/blog/", notePaths[0]]) {
       test(`${path} reveals skipped blocks after an instant jump to the bottom`, async ({
         page,
       }) => {
@@ -310,7 +311,7 @@ for (const viewport of [
 test.describe("phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  for (const path of ["/", "/talks/", "/blog/"]) {
+  for (const path of ["/", "/talks/", "/blog/", notePaths[0]]) {
     test(`default motion: everything has settled after scrolling through ${path}`, async ({
       page,
     }) => {
@@ -331,7 +332,7 @@ test("with JavaScript disabled, content settles and case studies still open", as
     await expect(page.locator("#contact .stack")).toBeInViewport();
     await expect.poll(() => unsettled(page)).toEqual([]);
     await page.locator("#work article a").first().click();
-    await expect(page.getByRole("heading", { name: "Challenge" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "The challenge" })).toBeVisible();
   } finally {
     await context.close();
   }
