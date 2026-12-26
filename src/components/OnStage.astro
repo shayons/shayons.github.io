@@ -44,7 +44,6 @@ if (photo && !video) throw new Error(`Talk "${featured.id}" has a photo but no v
           <span class="watch">Watch the talk</span>
         </a>
       )}
-      <p class="kicker">Start with this one</p>
       <h3>
         <Title text={featured.title} />
       </h3>
@@ -125,11 +124,6 @@ if (photo && !video) throw new Error(`Talk "${featured.id}" has a photo but no v
   }
   .photo:hover .watch {
     color: var(--accent);
-  }
-  .kicker {
-    color: var(--accent);
-    font-size: 14px;
-    font-weight: 600;
   }
   .featured h3 {
     font-family: var(--font-serif);
