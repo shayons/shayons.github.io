@@ -17,6 +17,9 @@ test.describe("home hero", () => {
     const hero = (await page.locator(".hero").textContent()) ?? "";
     expect(hero.match(/Principal Solutions Architect/g)).toHaveLength(1);
     expect(hero.match(/tech lead/g)).toHaveLength(1);
+    await expect(page.locator(".hero .proof")).toHaveText(
+      "I work at the intersection of AI and databases, helping teams turn ambitious ideas into production systems. From retrieval across hundreds of billions of embeddings to stateful AI agents and human-approved database operations, my focus is on building systems that are reliable, measurable, and safe to operate.",
+    );
     await expect(page.locator(".hero .bio-copy")).toContainText(
       `I’ve given ${talks.length} talks and workshops and written ${posts.length} posts for AWS blogs.`,
     );
